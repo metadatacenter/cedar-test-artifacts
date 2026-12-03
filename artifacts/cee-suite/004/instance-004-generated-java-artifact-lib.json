@@ -1,6 +1,7 @@
 {
   "@id": null,
   "schema:name": "cee-instance-004",
+  "schema:description": "",
   "Number 1": {
     "@value": "123.456",
     "@type": "xsd:decimal"
@@ -60,7 +61,6 @@
     "Number 2": "https://schema.metadatacenter.org/properties/9a27ed0a-43a5-4de2-b198-8e5d7832b7ef"
   },
   "schema:isBasedOn": "https://repo.metadatacenter.org/templates/d5ec9ed6-9f8c-42ad-8af9-121bed68662f",
-  "schema:description": "",
   "pav:createdOn": null,
   "pav:createdBy": null,
   "pav:lastUpdatedOn": null,

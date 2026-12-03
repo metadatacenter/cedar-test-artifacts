@@ -1,6 +1,7 @@
 {
   "@id": null,
   "schema:name": "cee-instance-015",
+  "schema:description": "",
   "Rich Text Element": [
     {
       "@id": null,
@@ -82,7 +83,6 @@
     "Paragraph Field": "https://schema.metadatacenter.org/properties/486354e5-6150-4732-bfb2-1e31e288c13e"
   },
   "schema:isBasedOn": "https://repo.metadatacenter.org/templates/db2cc723-ba5c-4f35-9f00-de7c830a26d9",
-  "schema:description": "",
   "pav:createdOn": null,
   "pav:createdBy": null,
   "pav:lastUpdatedOn": null,

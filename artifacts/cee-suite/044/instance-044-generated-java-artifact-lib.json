@@ -1,6 +1,7 @@
 {
   "@id": null,
   "schema:name": "cee-instance-044",
+  "schema:description": "",
   "Spatial Box and keyword": {
     "@id": null,
     "SpatialCoverage": [
@@ -115,7 +116,6 @@
     "eDNA Sampling": "https://schema.metadatacenter.org/properties/25c19fa9-5a05-4472-85c2-ce3b26662daf"
   },
   "schema:isBasedOn": "https://repo.metadatacenter.org/templates/30f40c2b-0fe2-4ad5-a130-d7329d0e6b50",
-  "schema:description": "",
   "pav:createdOn": null,
   "pav:createdBy": null,
   "pav:lastUpdatedOn": null,

@@ -1,6 +1,7 @@
 {
   "@id": null,
   "schema:name": "cee-instance-008",
+  "schema:description": "",
   "Multiple Choice Element": [
     {
       "@id": null,
@@ -101,7 +102,6 @@
     "Multiple Choice Standalone": "https://schema.metadatacenter.org/properties/f20f5e4e-f65b-4ee9-9ee8-d332f17cbc43"
   },
   "schema:isBasedOn": "https://repo.metadatacenter.org/templates/a1bcf67e-b497-43ab-bebb-32f8cfb11a4a",
-  "schema:description": "",
   "pav:createdOn": null,
   "pav:createdBy": null,
   "pav:lastUpdatedOn": null,

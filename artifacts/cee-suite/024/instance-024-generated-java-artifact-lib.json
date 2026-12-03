@@ -1,6 +1,7 @@
 {
   "@id": null,
   "schema:name": "cee-instance-024",
+  "schema:description": "",
   "Single Text Element": [
     {
       "@id": null,
@@ -79,7 +80,6 @@
     "Single Text Element": "https://schema.metadatacenter.org/properties/c651f360-612c-4664-9d11-175819245c8b"
   },
   "schema:isBasedOn": "https://repo.metadatacenter.org/templates/9e19835f-dada-41a2-9808-e40163b0eb5f",
-  "schema:description": "",
   "pav:createdOn": null,
   "pav:createdBy": null,
   "pav:lastUpdatedOn": null,

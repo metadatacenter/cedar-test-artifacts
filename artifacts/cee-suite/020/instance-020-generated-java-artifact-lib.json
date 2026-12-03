@@ -1,6 +1,7 @@
 {
   "@id": null,
   "schema:name": "cee-instance-020",
+  "schema:description": "",
   "Sample Standalone Text": [
     {
       "@value": "My sample default value"
@@ -104,7 +105,6 @@
     "Link Field": "https://schema.metadatacenter.org/properties/4607d58f-f7dc-4c79-afa0-249deb1ea651"
   },
   "schema:isBasedOn": "https://repo.metadatacenter.org/templates/fcf8728b-57d6-49ef-9366-84f56c7a7ece",
-  "schema:description": "",
   "pav:createdOn": null,
   "pav:createdBy": null,
   "pav:lastUpdatedOn": null,

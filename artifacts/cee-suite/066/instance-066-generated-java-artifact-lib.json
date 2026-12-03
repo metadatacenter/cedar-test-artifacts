@@ -1,6 +1,7 @@
 {
   "@id": null,
   "schema:name": "cee-instance-066",
+  "schema:description": "",
   "prefix": {
     "@value": "10.82658"
   },
@@ -167,7 +168,6 @@
     "relatedItem": "https://schema.metadatacenter.org/properties/9454a8c9-9e97-4707-a816-76bafa70bacc"
   },
   "schema:isBasedOn": "https://repo.metadatacenter.orgx/templates/9378d41b-c557-4932-8c62-9976db822cbf",
-  "schema:description": "",
   "pav:createdOn": null,
   "pav:createdBy": null,
   "pav:lastUpdatedOn": null,
