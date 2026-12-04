@@ -1,6 +1,7 @@
 {
   "@id": null,
   "schema:name": "cee-instance-044",
+  "schema:description": "",
   "Spatial Box and keyword": {
     "@id": null,
     "SpatialCoverage": [
@@ -108,14 +109,13 @@
     "skos:notation": {
       "@type": "xsd:string"
     },
+    "Collection DateTime": "https://schema.metadatacenter.org/properties/47ad2ae5-8f3a-4709-aae4-7adf608406e9",
     "Spatial Box and keyword": "https://schema.metadatacenter.org/properties/989fa9e7-7387-4760-b867-ae40dee43159",
     "Species Targeted": "https://schema.metadatacenter.org/properties/b73dfade-5608-41a6-85f2-9221638401b0",
     "Software": "https://schema.metadatacenter.org/properties/b2d231cb-e585-49e4-b5ff-3000a9a17fde",
-    "eDNA Sampling": "https://schema.metadatacenter.org/properties/25c19fa9-5a05-4472-85c2-ce3b26662daf",
-    "Collection DateTime": "https://schema.metadatacenter.org/properties/47ad2ae5-8f3a-4709-aae4-7adf608406e9"
+    "eDNA Sampling": "https://schema.metadatacenter.org/properties/25c19fa9-5a05-4472-85c2-ce3b26662daf"
   },
   "schema:isBasedOn": "https://repo.metadatacenter.org/templates/30f40c2b-0fe2-4ad5-a130-d7329d0e6b50",
-  "schema:description": "",
   "pav:createdOn": null,
   "pav:createdBy": null,
   "pav:lastUpdatedOn": null,

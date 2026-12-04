@@ -1,6 +1,7 @@
 {
   "@id": null,
   "schema:name": "cee-instance-060",
+  "schema:description": "",
   "Element with attribute-value": [
     {
       "@id": null,
@@ -77,7 +78,6 @@
     "Element with attribute-value": "https://schema.metadatacenter.orgx/properties/bbd2e7ca-88bb-4dbe-958c-06ec81b6ee2d"
   },
   "schema:isBasedOn": "https://repo.metadatacenter.orgx/templates/60976d38-b88d-4fed-b15f-f30794977b48",
-  "schema:description": "",
   "pav:createdOn": null,
   "pav:createdBy": null,
   "pav:lastUpdatedOn": null,

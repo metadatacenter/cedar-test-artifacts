@@ -1,6 +1,7 @@
 {
   "@id": null,
   "schema:name": "cee-instance-057",
+  "schema:description": "",
   "Data acquisition technique": [
     {},
     {
@@ -54,7 +55,6 @@
     "Data acquisition technique": "https://schema.metadatacenter.orgx/properties/229b010e-5981-4d37-bff4-d615f2306dc7"
   },
   "schema:isBasedOn": "https://repo.metadatacenter.orgx/templates/2a06c576-bb48-4e87-b88c-ae40aa2b5a94",
-  "schema:description": "",
   "pav:createdOn": null,
   "pav:createdBy": null,
   "pav:lastUpdatedOn": null,

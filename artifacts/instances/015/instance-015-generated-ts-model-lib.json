@@ -77,10 +77,10 @@
     "skos:notation": {
       "@type": "xsd:string"
     },
-    "Rich Text Element": "https://schema.metadatacenter.org/properties/e9258304-14fe-4274-9bf5-6d887ae273c8",
-    "Paragraph Field": "https://schema.metadatacenter.org/properties/486354e5-6150-4732-bfb2-1e31e288c13e",
     "Text Box Standalone Top": "https://schema.metadatacenter.org/properties/5d1cd98b-eeda-4a78-80b0-9fb26e7c1d4c",
-    "Text Box Standalone Bottom": "https://schema.metadatacenter.org/properties/8977adf3-8c9b-493c-9bb2-3d8b9e488f65"
+    "Text Box Standalone Bottom": "https://schema.metadatacenter.org/properties/8977adf3-8c9b-493c-9bb2-3d8b9e488f65",
+    "Rich Text Element": "https://schema.metadatacenter.org/properties/e9258304-14fe-4274-9bf5-6d887ae273c8",
+    "Paragraph Field": "https://schema.metadatacenter.org/properties/486354e5-6150-4732-bfb2-1e31e288c13e"
   },
   "schema:isBasedOn": "https://repo.metadatacenter.org/templates/d9d52596-1a0e-464b-9207-b848faf2205d",
   "pav:createdOn": "2020-07-17T15:36:46-07:00",

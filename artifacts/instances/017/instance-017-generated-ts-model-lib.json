@@ -61,10 +61,10 @@
     "skos:notation": {
       "@type": "xsd:string"
     },
-    "Datetime Field 1 (month/year)": "https://schema.metadatacenter.org/properties/8a8ece1e-4328-46df-84c8-c92f1bf0a071",
     "Datetime Field 2 (time)": "https://schema.metadatacenter.org/properties/2047eba8-6958-47de-b168-dfb8f6faf861",
-    "Datetime Field 3 (datetime no timezone)": "https://schema.metadatacenter.org/properties/b9625bd5-a9ab-4360-a1f1-5eaaf81695ba",
-    "Datetime Field 4 (datetime multiple)": "https://schema.metadatacenter.org/properties/eb3c0942-3dba-4464-91ab-d7221f342de0"
+    "Datetime Field 1 (month/year)": "https://schema.metadatacenter.org/properties/8a8ece1e-4328-46df-84c8-c92f1bf0a071",
+    "Datetime Field 4 (datetime multiple)": "https://schema.metadatacenter.org/properties/eb3c0942-3dba-4464-91ab-d7221f342de0",
+    "Datetime Field 3 (datetime no timezone)": "https://schema.metadatacenter.org/properties/b9625bd5-a9ab-4360-a1f1-5eaaf81695ba"
   },
   "schema:isBasedOn": "https://repo.metadatacenter.org/templates/d9d52596-1a0e-464b-9207-b848faf2205d",
   "pav:createdOn": "2020-07-17T15:36:46-07:00",

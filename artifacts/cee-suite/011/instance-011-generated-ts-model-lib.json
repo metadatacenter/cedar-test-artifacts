@@ -1,6 +1,7 @@
 {
   "@id": null,
   "schema:name": "cee-instance-011",
+  "schema:description": "",
   "Single Select Element": [
     {
       "@id": null,
@@ -74,7 +75,6 @@
     "Single Select Standalone": "https://schema.metadatacenter.org/properties/21f1d309-fcb7-48bb-8b48-0aa171f57ff9"
   },
   "schema:isBasedOn": "https://repo.metadatacenter.org/templates/e7e3c0ef-2b59-443c-816b-af72176d7aeb",
-  "schema:description": "",
   "pav:createdOn": null,
   "pav:createdBy": null,
   "pav:lastUpdatedOn": null,

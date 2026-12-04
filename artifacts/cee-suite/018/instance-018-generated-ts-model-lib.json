@@ -1,6 +1,7 @@
 {
   "@id": null,
   "schema:name": "cee-instance-018",
+  "schema:description": "",
   "Datetime Element": [
     {
       "@id": null,
@@ -112,7 +113,6 @@
     "Date and Time": "https://schema.metadatacenter.org/properties/e6ccdf27-4964-4109-a9ac-dd51301bac8c"
   },
   "schema:isBasedOn": "https://repo.metadatacenter.org/templates/ac4d1764-133e-4451-ac61-0d46d63d6534",
-  "schema:description": "",
   "pav:createdOn": null,
   "pav:createdBy": null,
   "pav:lastUpdatedOn": null,

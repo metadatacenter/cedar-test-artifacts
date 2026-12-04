@@ -1,6 +1,7 @@
 {
   "@id": null,
   "schema:name": "cee-instance-026",
+  "schema:description": "",
   "Multiple Text Field": [
     {
       "@id": null,
@@ -129,7 +130,6 @@
     "Multiple Text Field": "https://schema.metadatacenter.org/properties/16c2163e-3612-4fa1-b5be-d5760bcb70bb"
   },
   "schema:isBasedOn": "https://repo.metadatacenter.org/templates/aa54d587-38c0-40de-9aa6-406eb90be214",
-  "schema:description": "",
   "pav:createdOn": null,
   "pav:createdBy": null,
   "pav:lastUpdatedOn": null,
