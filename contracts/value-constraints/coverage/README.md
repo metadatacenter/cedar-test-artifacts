@@ -44,3 +44,7 @@ Before the temporal extension, both installed converters matched all ten inline 
 | TypeScript entry | `7a7a2cce0daf26a66cad74e3675962a2c060280499bff9ffcff6b19d887aa34d` |
 | Java bridge | `f7f192fe827515dc6bd0bea7db9baf5ba964c734f1d6d3935f293f746608f171` |
 | TypeScript bridge | `fe3792090efaae5ef6d0f7849609dce7e87e99762bc9a1b4a55e888a41ff16ac` |
+
+## Terminology versions in standalone definitions
+
+[Source versions](source-versions.json) exercises a single change to the branch in the full definition. The model readers consume both parsed JSON and parsed YAML. Both validators check the JSON form. An omitted source version and the exact string `latest` round-trip without a pin. A version object retains its identifier and supplied metadata. Malformed values must never silently switch to the active release. The definition's own version and the exact revision referenced by a field remain unchanged.

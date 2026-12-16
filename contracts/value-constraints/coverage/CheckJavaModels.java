@@ -81,6 +81,35 @@ class CheckJavaModels {
     }
   }
 
+  private void sourceVersions() throws IOException {
+    for (var test : read("coverage/source-versions.json")) {
+      String name = test.required("name").asText();
+      boolean valid = test.required("valid").asBoolean();
+      for (boolean json : List.of(true, false)) {
+        ObjectNode body = json ? (ObjectNode) read("definitions/branch.json")
+            : mapper.valueToTree(yaml("definitions/branch.yaml"));
+        var entry = (ObjectNode) body.at(json ? "/_valueConstraints/values/0" : "/values/0");
+        if (test.has("version")) entry.set("version", test.get("version"));
+        else entry.remove("version");
+        String label = name + (json ? " JSON" : " YAML");
+        ValueConstraintArtifact artifact;
+        try {
+          artifact = json ? new JsonValueConstraintReader().readValueConstraintArtifact(body)
+              : new YamlValueConstraintReader().readValueConstraintArtifact(
+                  mapper.convertValue(body, new TypeReference<LinkedHashMap<String, Object>>() {}));
+        } catch (ValueConstraintException | ArtifactParseException refused) {
+          if (valid) throw refused;
+          ++checks;
+          continue;
+        }
+        if (!valid) throw new AssertionError("Accepted " + label);
+        var rendered = new JsonValueConstraintRenderer().renderValueConstraintArtifact(artifact);
+        var stored = rendered.at("/_valueConstraints/values/0").get("version");
+        same(label, test.path("version").isObject() ? test.get("version") : null, stored);
+      }
+    }
+  }
+
   private void negatives(MapValueConstraintResolver resolver) throws IOException {
     for (var test : read("negative.json")) {
       String file = test.required("input").asText();
@@ -121,6 +150,7 @@ class CheckJavaModels {
       controls.add(entry.required("control").asText());
     }
     for (String control : controls) field(control, resolver);
+    sourceVersions();
     negatives(resolver);
     System.out.println(checks + " Java model checks passed");
   }

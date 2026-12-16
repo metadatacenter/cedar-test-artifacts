@@ -103,6 +103,17 @@ class CheckValidation {
     }
   }
 
+  private void sourceVersions() throws IOException {
+    for (var test : read("coverage/source-versions.json")) {
+      var body = body("definitions/branch");
+      var entry = (ObjectNode) body.at("/_valueConstraints/values/0");
+      if (test.has("version")) entry.set("version", test.get("version"));
+      else entry.remove("version");
+      var result = validator.validateValueConstraint(body);
+      check(test.required("name").asText(), result.canSave() == test.required("valid").asBoolean(), result.getFindings());
+    }
+  }
+
   private void negatives() throws IOException {
     for (var test : read("negative.json")) {
       String input = test.required("input").asText();
@@ -143,6 +154,7 @@ class CheckValidation {
     var run = new CheckValidation(Path.of(args[0]));
     run.documents();
     run.operands();
+    run.sourceVersions();
     run.negatives();
     System.out.printf("%d validator checks, %d failures%n", run.checks, run.failures);
     if (run.failures > 0) throw new AssertionError("Contract failures");

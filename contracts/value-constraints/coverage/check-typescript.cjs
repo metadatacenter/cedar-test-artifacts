@@ -94,6 +94,30 @@ function projection(name, keys, exclusions) {
 for (const [name, keys] of Object.entries(matrix.controls)) projection(name, keys);
 for (const test of json('coverage/exclusions.json')) projection(test.id, matrix.controls[test.base], test);
 
+for (const test of json('coverage/source-versions.json')) {
+  for (const format of ['json', 'yaml']) {
+    const body = format === 'json' ? json('definitions/branch.json') : yaml('definitions/branch.yaml');
+    const entry = (body._valueConstraints ?? body).values[0];
+    if (Object.hasOwn(test, 'version')) entry.version = test.version;
+    else delete entry.version;
+    const label = test.name + ' ' + format;
+    if (format === 'json') {
+      same(label + ' structure', SchemaArtifactValidator.structure(body, 'value-constraint').canSave, test.valid);
+    }
+    const reader = (format === 'json' ? jr : yr).getValueConstraintReader();
+    const parse = () => reader.readFromObject(body).valueConstraint;
+    if (!test.valid) {
+      assert.throws(parse, Error, label);
+      checks++;
+      continue;
+    }
+    const rendered = JSON.parse(jw.getValueConstraintWriter().getAsJsonString(parse()));
+    const stored = rendered._valueConstraints.values[0];
+    if (test.version?.id) same(label, stored.version, test.version);
+    else same(label, Object.hasOwn(stored, 'version'), false);
+  }
+}
+
 for (const {id, input, change, stage} of json('negative.json')) {
   const isYaml = input.endsWith('.yaml');
   const body = isYaml ? yaml(input) : json(input);

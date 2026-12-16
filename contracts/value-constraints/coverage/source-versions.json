@@ -1,0 +1,15 @@
+[
+  {"name": "omitted", "valid": true},
+  {"name": "latest", "version": "latest", "valid": true},
+  {"name": "id-only", "version": {"id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}, "valid": true},
+  {"name": "complete", "version": {"id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "effectiveDate": "2026-07-01", "declaredVersion": "2026-07-01"}, "valid": true},
+  {"name": "unknown-scalar", "version": "not-an-object", "valid": false},
+  {"name": "wrong-case", "version": "Latest", "valid": false},
+  {"name": "numeric", "version": 1, "valid": false},
+  {"name": "null", "version": null, "valid": false},
+  {"name": "list", "version": ["latest"], "valid": false},
+  {"name": "no-id", "version": {"effectiveDate": "2026-07-01"}, "valid": false},
+  {"name": "numeric-id", "version": {"id": 123}, "valid": false},
+  {"name": "unexpected-key", "version": {"id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "extra": "1"}, "valid": false},
+  {"name": "numeric-date", "version": {"id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "effectiveDate": 20260701}, "valid": false}
+]
