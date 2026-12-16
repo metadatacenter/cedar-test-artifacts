@@ -40,14 +40,31 @@ import org.metadatacenter.util.test.TestHttpClient;
 
 @Tag("integration")
 class ConnectedResourceTest {
+  private static final com.sun.net.httpserver.HttpServer TERMINOLOGY;
+  private static final String HASH = "a".repeat(64);
+  private static volatile boolean unavailable = true;
   static {
     String port;
     try {
+      TERMINOLOGY = com.sun.net.httpserver.HttpServer.create(new java.net.InetSocketAddress("127.0.0.1", 0), 0);
+      TERMINOLOGY.createContext("/", exchange -> {
+        String route = exchange.getRequestURI().toString();
+        boolean floating = route.equals("/versions/current?source_acronym=CL");
+        boolean known = floating || route.equals("/bioportal/ontologies/CL/versions");
+        String result = floating ? "{\"id\":\"" + HASH + "\"}" :
+            "[{\"versionId\":\"" + HASH + "\",\"latest\":false}]";
+        byte[] bytes = result.getBytes(StandardCharsets.UTF_8);
+        exchange.sendResponseHeaders(unavailable || !known ? 503 : 200, bytes.length);
+        try (var out = exchange.getResponseBody()) { out.write(bytes); }
+      });
+      TERMINOLOGY.start();
       port = Files.readString(Path.of(System.getProperty("vc.smoke"), "port")).trim();
     } catch (IOException e) {
       throw new IllegalStateException(e);
     }
     EmbeddedCedarNeo4j.startAndRedirectEnvironment(Map.of(
+        "CEDAR_TERMINOLOGY_SERVER_HOST", "127.0.0.1",
+        "CEDAR_TERMINOLOGY_HTTP_PORT", Integer.toString(TERMINOLOGY.getAddress().getPort()),
         "CEDAR_RESOURCE_HTTP_PORT", "0",
         "CEDAR_RESOURCE_ADMIN_PORT", "0",
         "CEDAR_REDIS_PERSISTENT_PORT", "1",
@@ -81,7 +98,7 @@ class ConnectedResourceTest {
 
   @AfterAll
   public static void oneTimeTearDown() {
-    SERVER.after();
+    try { SERVER.after(); } finally { TERMINOLOGY.stop(0); }
   }
 
   private static final String JSON = "application/json";
@@ -114,7 +131,7 @@ class ConnectedResourceTest {
     return JsonMapper.STRICT_MAPPER.writeValueAsString(permissions);
   }
 
-  @Test void drafts() throws Exception {
+  @Test void lifecycleAndBindings() throws Exception {
     String body = Files.readString(Path.of(System.getProperty("vc.smoke"), "text.minimal.yaml"));
     String other = TestAuthUtil.getTestUser2AuthHeader(cedarConfig);
     Assertions.assertNotEquals(other, authHeader);
@@ -124,8 +141,9 @@ class ConnectedResourceTest {
         Path.of(System.getProperty("vc.smoke"), "bound-text.json")));
     bound.putNull("@id");
     var refused = request("POST", "/template-fields", authHeader, JSON, bound.toString(), JSON, null, 403);
-    Assertions.assertEquals("bindingWritesDisabled",
+    Assertions.assertEquals("dependency-unavailable",
         JsonMapper.STRICT_MAPPER.readTree(refused.body()).at("/parameters/reason").asText());
+    ObjectNode referenceField = bound.deepCopy();
     bound.remove("_valueConstraintRef");
     bound.put("schema:schemaVersion", "1.6.0");
     request("POST", "/template-fields", authHeader, JSON, bound.toString(), JSON, null, 201);
@@ -189,8 +207,173 @@ class ConnectedResourceTest {
     request("PUT", path, authHeader, YAML, full.body().replace("New description", "From YAML"), JSON, fullTag, 200);
     var again = request("GET", path, authHeader, JSON, null, JSON, null, 200);
     Assertions.assertEquals("From YAML", JsonMapper.STRICT_MAPPER.readTree(again.body()).path("schema:description").asText());
+    String publication = path + "/publication";
+    String publish = "{\"newVersion\":\"1.2.2\"}";
+    String finalTag = again.headers().firstValue("ETag").orElseThrow();
+    referenceField.withObject("/_valueConstraintRef").put("id", id);
+    String yamlBinding = "type: text-field\nname: Study identifier\ndescription: A local name.\n"
+        + "constraint:\n  id: " + id + "\n  version: 1.2.2\n";
+    request("POST", "/template-fields", authHeader, YAML, yamlBinding, JSON, null, 400);
+    request("PATCH", publication, other, JSON, publish, JSON, finalTag, 403, 404);
+    request("PATCH", publication, authHeader, JSON, publish, JSON, etag, 412);
+    request("PATCH", publication, authHeader, JSON, publish, JSON, finalTag, 200);
+    var published = request("GET", path, authHeader, JSON, null, JSON, null, 200);
+    JsonNode revision = JsonMapper.STRICT_MAPPER.readTree(published.body());
+    Assertions.assertEquals("bibo:published", revision.path("bibo:status").asText());
+    Assertions.assertEquals("1.2.2", revision.path("pav:version").asText());
+    request("PUT", path, authHeader, JSON, changed.toString(), JSON,
+        published.headers().firstValue("ETag").orElseThrow(), 400, 409);
+    request("POST", "/template-fields?resolveBindings=true", other, YAML, yamlBinding, JSON, null, 403);
+    request("POST", "/template-fields", authHeader, YAML, yamlBinding.replace("1.2.2", "1.2.3"), JSON, null, 400);
+    ObjectNode forged = referenceField.deepCopy();
+    forged.withObject("/_valueConstraints").put("maxLength", 90);
+    request("POST", "/template-fields", authHeader, JSON, forged.toString(), JSON, null, 400);
+    referenceField.put("schema:name", "Bound JSON field");
+    request("POST", "/template-fields", authHeader, JSON, referenceField.toString(), JSON, null, 201);
+
+    // Grant access for binding once. Revocation blocks new uses, while the editing user still
+    // owns the consuming field and can continue to read and save its already published rules.
+    var beforeGrant = request("GET", acl, authHeader, JSON, null, JSON, null, 200);
+    var granted = request("PUT", acl, authHeader, JSON, grants(true), JSON,
+        beforeGrant.headers().firstValue("ETag").orElseThrow(), 200);
+    var field = request("POST", "/template-fields", other, YAML, yamlBinding, JSON, null, 201);
+    ObjectNode snapshot = (ObjectNode) JsonMapper.STRICT_MAPPER.readTree(field.body());
+    Assertions.assertEquals(id, snapshot.at("/_valueConstraintRef/id").asText());
+    Assertions.assertEquals("1.2.2", snapshot.at("/_valueConstraintRef/version").asText());
+    Assertions.assertEquals(16, snapshot.at("/_valueConstraints/maxLength").asInt());
+    Assertions.assertEquals("Study identifier", snapshot.path("schema:name").asText());
+    String fieldPath = "/template-fields/" + URLEncoder.encode(snapshot.path("@id").asText(), StandardCharsets.UTF_8);
+    request("PUT", acl, authHeader, JSON, grants(false), JSON,
+        granted.headers().firstValue("ETag").orElseThrow(), 200);
+    request("POST", "/template-fields", other, JSON, snapshot.toString(), JSON, null, 403);
+    var fieldRead = request("GET", fieldPath, other, JSON, null, JSON, null, 200);
+    String fieldTag = fieldRead.headers().firstValue("ETag").orElseThrow();
+    ObjectNode detached = snapshot.deepCopy();
+    detached.remove("_valueConstraintRef");
+    detached.put("schema:schemaVersion", "1.6.0");
+    request("PUT", fieldPath, other, JSON, detached.toString(), JSON, fieldTag, 400, 422);
+    var tampered = snapshot.deepCopy();
+    tampered.withObject("/_valueConstraints").put("minLength", 2);
+    request("PUT", fieldPath, other, JSON, tampered.toString(), JSON, fieldTag, 400);
+    snapshot.put("schema:description", "Revised local description");
+    request("PUT", fieldPath, other, JSON, snapshot.toString(), JSON, fieldTag, 200);
+    var asYaml = request("GET", fieldPath, other, JSON, null, YAML, null, 200);
+    Assertions.assertTrue(asYaml.body().contains("constraint:") && asYaml.body().contains(id));
+    Assertions.assertFalse(asYaml.body().contains("regex:"));
+    request("PUT", fieldPath, other, YAML, asYaml.body().replace("Revised local description", "Another edit"),
+        JSON, asYaml.headers().firstValue("ETag").orElseThrow(), 200);
+    ObjectNode draft = JsonMapper.STRICT_MAPPER.createObjectNode().put("@id", id)
+        .put("newVersion", "1.2.3").put("folderId", TestAuthUtil.getTestUser1(cedarConfig).getHomeFolderId())
+        .put("propagateSharing", false);
+    var successor = request("POST", "/command/create-draft-artifact", authHeader, JSON,
+        draft.toString(), JSON, null, 200, 201);
+    // The create command returns a folder record. Inspect the persisted definition by identity.
+    String nextId = JsonMapper.STRICT_MAPPER.readTree(successor.body()).path("@id").asText();
+    Assertions.assertTrue(nextId.contains("/value-constraints/"), successor::body);
+    Assertions.assertNotEquals(id, nextId);
+    String draftPath = ROOT + "/" + URLEncoder.encode(nextId, StandardCharsets.UTF_8);
+    var nextDraft = request("GET", draftPath, authHeader, JSON, null, JSON, null, 200);
+    JsonNode draftBody = JsonMapper.STRICT_MAPPER.readTree(nextDraft.body());
+    Assertions.assertEquals(id, draftBody.path("pav:previousVersion").asText());
+    Assertions.assertEquals("bibo:draft", draftBody.path("bibo:status").asText());
+    Assertions.assertEquals("1.2.3", draftBody.path("pav:version").asText());
+    request("PATCH", draftPath + "/publication", authHeader, JSON, "{\"newVersion\":\"1.2.3\"}", JSON,
+        nextDraft.headers().firstValue("ETag").orElseThrow(), 200);
+    JsonNode kept = JsonMapper.STRICT_MAPPER.readTree(request("GET", fieldPath, other, JSON, null, JSON, null, 200).body());
+    Assertions.assertEquals(snapshot.path("_valueConstraintRef"), kept.path("_valueConstraintRef"));
+    Assertions.assertEquals(snapshot.path("_valueConstraints"), kept.path("_valueConstraints"));
+    Assertions.assertEquals("Another edit", kept.path("schema:description").asText());
+    String branchId = testReleasePins(publish);
+    testMixedTemplate(id, branchId, other);
     var json = ArtifactYamlTranscoder.yamlToJsonString(body.replace("Specimen identifier","Second constraint"),
         CedarResourceType.VALUE_CONSTRAINT);
     request("POST", ROOT, authHeader, JSON, json, YAML, null, 201);
+  }
+
+  private static String testReleasePins(String publish) throws Exception {
+    String branch = Files.readString(Path.of(System.getProperty("vc.smoke"), "branch.minimal.yaml"));
+    String floating = branch.substring(0, branch.indexOf("    version:"));
+    String published = null;
+    for (String definition : List.of(floating, branch.replace("Epithelial cell types", "Explicit branch release"))) {
+      var draft = request("POST", ROOT, authHeader, YAML, definition, JSON, null, 201);
+      String id = JsonMapper.STRICT_MAPPER.readTree(draft.body()).path("@id").asText();
+      String path = ROOT + "/" + URLEncoder.encode(id, StandardCharsets.UTF_8);
+      String tag = draft.headers().firstValue("ETag").orElseThrow();
+      unavailable = true;
+      request("PATCH", path + "/publication", authHeader, JSON, publish, JSON, tag, 503);
+      request("GET", path, authHeader, JSON, null, JSON, tag, 304);
+      unavailable = false;
+      request("PATCH", path + "/publication", authHeader, JSON, publish, JSON, tag, 200);
+      JsonNode pinned = JsonMapper.STRICT_MAPPER.readTree(request("GET", path, authHeader, JSON, null, JSON, null, 200).body());
+      Assertions.assertEquals(HASH, pinned.at("/_valueConstraints/values/0/version/id").asText());
+      published = id;
+    }
+    return published;
+  }
+
+  private static void testMixedTemplate(String textId, String branchId, String other) throws Exception {
+    String numeric = Files.readString(Path.of(System.getProperty("vc.smoke"), "numeric.minimal.yaml"));
+    var created = request("POST", ROOT, authHeader, YAML, numeric, JSON, null, 201);
+    String numberId = JsonMapper.STRICT_MAPPER.readTree(created.body()).path("@id").asText();
+    String target = ROOT + "/" + URLEncoder.encode(numberId, StandardCharsets.UTF_8);
+    request("PATCH", target + "/publication", authHeader, JSON, "{\"newVersion\":\"1.3.3\"}", JSON,
+        created.headers().firstValue("ETag").orElseThrow(), 200);
+    String yaml = """
+        type: template
+        name: Specimen intake
+        description: Repeated specimens with independently defined answer domains.
+        children:
+          - key: specimen
+            type: element
+            name: Specimen
+            configuration:
+              multiple: true
+              minItems: 1
+              maxItems: 5
+            children:
+              - key: identifier
+                type: text-field
+                name: Identifier
+                constraint: {id: "%s", version: 1.2.2}
+                default: SP-A12
+              - key: receipt
+                type: text-field
+                name: Identifier at receipt
+                constraint: {id: "%s", version: 1.2.2}
+              - key: viability
+                type: numeric-field
+                name: Viability
+                constraint: {id: "%s", version: 1.3.3}
+                configuration:
+                  multiple: true
+                  minItems: 0
+                  maxItems: 3
+              - key: cell
+                type: controlled-term-field
+                name: Cell type
+                constraint: {id: "%s", version: 1.2.2}
+              - key: note
+                type: text-field
+                name: Note
+                minLength: 2
+        """.formatted(textId, textId, numberId, branchId);
+    request("POST", "/templates", other, YAML, yaml, JSON, null, 403);
+    request("POST", "/templates", authHeader, YAML, yaml.replace("numeric-field", "text-field"), JSON, null, 400);
+    var response = request("POST", "/templates", authHeader, YAML, yaml, JSON, null, 201);
+    ObjectNode saved = (ObjectNode) JsonMapper.STRICT_MAPPER.readTree(response.body());
+    JsonNode fields = saved.at("/properties/specimen/items/properties");
+    Assertions.assertEquals(textId, fields.at("/identifier/_valueConstraintRef/id").asText());
+    Assertions.assertEquals(textId, fields.at("/receipt/_valueConstraintRef/id").asText());
+    Assertions.assertEquals(numberId, fields.at("/viability/items/_valueConstraintRef/id").asText());
+    Assertions.assertEquals(100, fields.at("/viability/items/_valueConstraints/maxValue").asInt());
+    Assertions.assertEquals(HASH, fields.at("/cell/_valueConstraints/branches/0/version/id").asText());
+    Assertions.assertEquals(2, fields.at("/note/_valueConstraints/minLength").asInt());
+    String path = "/templates/" + URLEncoder.encode(saved.path("@id").asText(), StandardCharsets.UTF_8);
+    var full = request("GET", path, authHeader, JSON, null, YAML, null, 200);
+    String etag = full.headers().firstValue("ETag").orElseThrow();
+    ((ObjectNode) fields.at("/viability/items/_valueConstraints")).put("maxValue", 150);
+    request("PUT", path, authHeader, JSON, saved.toString(), JSON, etag, 400, 422);
+    request("PUT", path, authHeader, YAML, full.body().replace("Specimen intake", "Revised intake"),
+        JSON, etag, 200);
   }
 }

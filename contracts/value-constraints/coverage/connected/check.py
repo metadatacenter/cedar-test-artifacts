@@ -39,7 +39,8 @@ def stage(work, sources, component):
     shutil.copyfile(HERE / (suite + '.java'), java / (suite + '.java'))
     return ['./mvnw', '-o', '-f', '../pom.xml', '-pl', ':' + name + '-application', '-am',
             '-Dtest=' + suite, '-Dsurefire.failIfNoSpecifiedTests=false', '-Djacoco.skip=true',
-            '-Dcedar.config.valueConstraints.definitionWrites=true', '-Dvc.smoke=' + str(work), 'test']
+            '-Dcedar.config.valueConstraints.definitionWrites=true',
+            '-Dcedar.config.valueConstraints.bindingWrites=true', '-Dvc.smoke=' + str(work), 'test']
 
 
 def start(work, component, args):
@@ -70,6 +71,8 @@ def main():
         work = Path(scratch).resolve()
         shutil.copyfile(HERE.parent.parent / 'definitions/text.minimal.yaml', work / 'text.minimal.yaml')
         shutil.copyfile(HERE.parent.parent / 'bound/text.json', work / 'bound-text.json')
+        shutil.copyfile(HERE.parent.parent / 'definitions/branch.minimal.yaml', work / 'branch.minimal.yaml')
+        shutil.copyfile(HERE.parent.parent / 'definitions/numeric.minimal.yaml', work / 'numeric.minimal.yaml')
         commands = {name: stage(work, args.sources.resolve(), name) for name in ('artifact', 'resource')}
         artifact = start(work, 'artifact', commands['artifact'])
         try:
