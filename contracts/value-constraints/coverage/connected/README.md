@@ -16,6 +16,7 @@ The two Dropwizard applications run in separate JVMs. The resource server uses t
 - The owner and a second user take different paths through the same routes. Private reads, wrong-kind selectors, grants, viewer rights, stale permission revisions and revocation are checked. An old cache tag gives no access after revocation.
 - The server rejects stale writes, publication by ordinary replacement and deletion without a current tag. Reads confirm the saved state.
 - The public validation and conversion routes handle a standalone definition and a bound field. Revoking access blocks a new validation, conversion or copy that depends on the hidden revision.
+- The owner previews deletion of a folder containing a published definition and its bound field. A new outside field invalidates confirmation. Its identity stays private, and the inside field survives. Removing the outside binding lets the owner confirm a fresh inventory and delete the tree.
 - A copy starts its own series as a `0.0.1` draft. The check covers server-generated and caller-specified identities. Copying a bound field preserves the exact revision and effective rules while the caller has access.
 - The owner publishes a definition, creates a successor and publishes it. The consuming field keeps its earlier revision and rules.
 - The second user binds a readable revision, loses source access, then edits the consuming field in JSON and YAML. New uses, altered rule snapshots, silent detachment, mismatched versions and inaccessible references must fail.

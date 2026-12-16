@@ -128,6 +128,51 @@ class ConnectedResourceTest {
     return response;
   }
 
+  /** Exercise both services. A new external binding must invalidate a previously safe confirmation. */
+  private static void checkRecursiveDeletion(String body, String publish) throws Exception {
+    var mapper = JsonMapper.STRICT_MAPPER;
+    String folder = mapper.createObjectNode().put("folderId", TestAuthUtil.getTestUser1(cedarConfig).getHomeFolderId())
+        .put("schema:name", "Disposable constraint folder").put("schema:description", "Synthetic").toString();
+    var root = request("POST", "/folders", authHeader, JSON, folder, JSON, null, 201);
+    String folderId = URLEncoder.encode(mapper.readTree(root.body()).path("@id").asText(), StandardCharsets.UTF_8);
+    String query = "?folder_id=" + folderId;
+    String planPath = "/folders/" + folderId + "/deletion";
+    var created = request("POST", ROOT + query, authHeader, YAML,
+        body.replace("Specimen identifier", "Inside folder"), JSON, null, 201);
+    String id = mapper.readTree(created.body()).path("@id").asText();
+    String target = ROOT + "/" + URLEncoder.encode(id, StandardCharsets.UTF_8);
+    request("PATCH", target + "/publication", authHeader, JSON, publish, JSON,
+        created.headers().firstValue("ETag").orElseThrow(), 200);
+    String binding = "type: text-field\nname: Inside consumer\ndescription: Synthetic\n"
+        + "constraint:\n  id: " + id + "\n  version: 1.2.2\n";
+    var inside = request("POST", "/template-fields" + query, authHeader, YAML, binding, JSON, null, 201);
+    String insideId = mapper.readTree(inside.body()).path("@id").asText();
+    JsonNode safe = mapper.readTree(request("GET", planPath, authHeader, JSON, null, JSON, null, 200).body());
+    Assertions.assertTrue(safe.path("allowed").asBoolean(), safe::toString);
+    Assertions.assertEquals(1, safe.at("/counts/value-constraint").asInt());
+    Assertions.assertEquals(1, safe.at("/counts/field").asInt());
+    String confirmation = mapper.createObjectNode().put("token", safe.path("token").asText()).toString();
+    var outside = request("POST", "/template-fields", authHeader, YAML, binding.replace("Inside consumer",
+        "Private outside consumer"), JSON, null, 201);
+    String outsideId = mapper.readTree(outside.body()).path("@id").asText();
+    var changed = request("POST", planPath, authHeader, JSON, confirmation, JSON, null, 409);
+    Assertions.assertFalse(changed.body().contains(outsideId));
+    var blocked = request("GET", planPath, authHeader, JSON, null, JSON, null, 200);
+    Assertions.assertFalse(mapper.readTree(blocked.body()).path("allowed").asBoolean(true));
+    Assertions.assertFalse(blocked.body().contains(outsideId));
+    Assertions.assertFalse(blocked.body().contains("Private outside consumer"));
+    request("GET", "/template-fields/" + URLEncoder.encode(insideId, StandardCharsets.UTF_8),
+        authHeader, JSON, null, JSON, null, 200);
+    request("DELETE", "/template-fields/" + URLEncoder.encode(outsideId, StandardCharsets.UTF_8),
+        authHeader, JSON, null, JSON, outside.headers().firstValue("ETag").orElseThrow(), 204);
+    var current = mapper.readTree(request("GET", planPath, authHeader, JSON, null, JSON, null, 200).body());
+    var done = request("POST", planPath, authHeader, JSON,
+        mapper.createObjectNode().put("token", current.path("token").asText()).toString(), JSON, null, 200);
+    Assertions.assertEquals("completed", mapper.readTree(done.body()).path("status").asText(), done::body);
+    Assertions.assertEquals(1, mapper.readTree(done.body()).at("/deleted/value-constraint").asInt());
+    request("GET", target, authHeader, JSON, null, JSON, null, 404, 403);
+  }
+
   private static String grants(boolean viewer) throws Exception {
     var permissions = new ResourcePermissionsRequest();
     permissions.setOwner(new ResourcePermissionUser(TestAuthUtil.getTestUser1(cedarConfig).getId()));
@@ -322,6 +367,7 @@ class ConnectedResourceTest {
     Assertions.assertFalse(blocked.body().contains("/template-fields/"));
     request("GET", path, authHeader, JSON, null, JSON, null, 200);
     checkCopy(nextId);
+    checkRecursiveDeletion(body, publish);
     testExplicitCodesWithoutTerminology();
     String branchId = testReleasePins(publish);
     testMixedTemplate(id, branchId, other);
