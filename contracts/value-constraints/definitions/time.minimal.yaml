@@ -1,0 +1,4 @@
+type: value-constraint
+name: Collection time
+description: A reusable time for a collection event.
+datatype: xsd:time

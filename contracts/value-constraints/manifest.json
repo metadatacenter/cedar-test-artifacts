@@ -23,6 +23,24 @@
       "id": "https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000003",
       "version": "1.0.0",
       "stem": "definitions/branch"
+    },
+    {
+      "key": "date",
+      "id": "https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000005",
+      "version": "1.0.0",
+      "stem": "definitions/date"
+    },
+    {
+      "key": "time",
+      "id": "https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000006",
+      "version": "1.0.0",
+      "stem": "definitions/time"
+    },
+    {
+      "key": "date-time",
+      "id": "https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000007",
+      "version": "1.0.0",
+      "stem": "definitions/date-time"
     }
   ],
   "fields": [
@@ -50,6 +68,25 @@
       "source": "branch",
       "stem": "bound/branch",
       "control": "inline/branch"
+    },
+    {
+      "key": "date",
+      "source": "date",
+      "stem": "bound/date",
+      "control": "inline/date",
+      "defaultValue": "2024-02-29"
+    },
+    {
+      "key": "time",
+      "source": "time",
+      "stem": "bound/time",
+      "control": "inline/time"
+    },
+    {
+      "key": "date-time",
+      "source": "date-time",
+      "stem": "bound/date-time",
+      "control": "inline/date-time"
     }
   ],
   "profiles": [

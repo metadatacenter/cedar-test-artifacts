@@ -1,0 +1,8 @@
+type: value-constraint
+name: Collection date
+description: A reusable date for a collection event.
+id: https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000005
+status: published
+version: 1.0.0
+modelVersion: 1.7.0
+datatype: xsd:date

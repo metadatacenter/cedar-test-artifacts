@@ -294,5 +294,95 @@
       "path": "/_valueConstraintRef"
     },
     "expected": "reject"
+  },
+  {
+    "id": "temporal-case",
+    "input": "definitions/date.json",
+    "stage": "schema",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/datatype",
+      "value": "xsd:datetime"
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "temporal-range",
+    "input": "definitions/date.json",
+    "stage": "schema",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/minValue",
+      "value": 1
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "temporal-precision",
+    "input": "definitions/date.json",
+    "stage": "schema",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/granularity",
+      "value": "day"
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "temporal-default",
+    "input": "definitions/date.json",
+    "stage": "schema",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/defaultValue",
+      "value": "2024-02-29"
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "temporal-mixed",
+    "input": "bound/date.yaml",
+    "stage": "schema",
+    "change": {
+      "op": "add",
+      "path": "/datatype",
+      "value": "xsd:date"
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "temporal-family",
+    "input": "bound/date.yaml",
+    "stage": "resolve",
+    "change": {
+      "op": "add",
+      "path": "/constraint",
+      "value": {
+        "id": "https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000002",
+        "version": "1.3.3"
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "temporal-drift",
+    "input": "bound/time.json",
+    "stage": "compare",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/temporalType",
+      "value": "xsd:dateTime"
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "temporal-detached",
+    "input": "bound/date-time.json",
+    "stage": "update",
+    "change": {
+      "op": "remove",
+      "path": "/_valueConstraintRef"
+    },
+    "expected": "reject"
   }
 ]

@@ -15,7 +15,15 @@ const expected = {
   branch: {datatype:'iri', values:[{type:'branch',sourceAcronym:'CL',sourceName:'Cell Ontology',
     sourceSystem:'bioportal', termBaseIri:'http://purl.obolibrary.org/obo/CL_0000066',
     termBaseLabel:'epithelial cell',termMaxDepth:0,version:{id:'a'.repeat(64),
-      effectiveDate:'2026-07-01', declaredVersion:'2026-07-01'}}]}
+      effectiveDate:'2026-07-01', declaredVersion:'2026-07-01'}}]},
+  date: {datatype:'xsd:date'},
+  time: {datatype:'xsd:time'},
+  'date-time': {datatype:'xsd:dateTime'}
+};
+const fieldSettings = {
+  date: {granularity:'day'},
+  time: {granularity:'minute',inputTimeFormat:'24h',inputTimeZone:true},
+  'date-time': {granularity:'second',inputTimeFormat:'24h',inputTimeZone:true}
 };
 function profiles(stem, schema) {
   const json=load(stem+'.json'), full=load(stem+'.yaml');
@@ -31,7 +39,7 @@ function profiles(stem, schema) {
   return {json,rules,type};
 }
 same(manifest.definitions.map(d=>d.key),Object.keys(expected));
-same(manifest.fields.map(f=>f.key),['text','receipt','numeric','branch']);
+same(manifest.fields.map(f=>f.key),['text','receipt','numeric','branch','date','time','date-time']);
 const sources=new Map();
 for (const d of manifest.definitions) {
   const {json,rules,type}=profiles(d.stem,'1.7.0');
@@ -44,11 +52,17 @@ for (const d of manifest.definitions) {
 for (const f of manifest.fields) {
   const bound=profiles(f.stem,'1.7.0'), inline=profiles(f.control,'1.6.0');
   const {datatype,...rest}=expected[f.source];
-  same(inline.rules, f.source==='text'?rest:expected[f.source]);
+  const settings=fieldSettings[f.source] ?? {};
+  same(inline.rules, f.source==='text'?rest:{...expected[f.source],...settings});
+  if (fieldSettings[f.source]) {
+    same(bound.type,'temporal-field');
+    same(inline.json._valueConstraints.temporalType,datatype);
+    same(inline.json._ui.temporalGranularity,settings.granularity);
+  }
   same(bound.type,inline.type);same(bound.json._ui,inline.json._ui);
   assert(!Object.hasOwn(inline.json,'_valueConstraintRef'));
   const ref=sources.get(f.source);
-  same(bound.rules,{constraint:ref,...(f.defaultValue?{default:f.defaultValue}:{})});
+  same(bound.rules,{constraint:ref,...settings,...(f.defaultValue?{default:f.defaultValue}:{})});
   same(bound.json._valueConstraintRef,ref);
   const projection={...inline.json._valueConstraints};
   if(f.defaultValue) projection.defaultValue=f.defaultValue;
@@ -65,7 +79,7 @@ for(const c of cases){
   same([...union].filter(x=>!c.withdrawn.includes(x)),c.expected);
 }
 const neg=load(manifest.negativeCases);
-same(new Set(neg.map(n=>n.id)).size,27);same(neg.length,27);
+same(new Set(neg.map(n=>n.id)).size,neg.length);same(neg.length,35);
 for(const n of neg) {
   const {op,path:pointer,value}=n.change;
   const obj=load(n.input), keys=pointer.slice(1).split('/'), last=keys.pop();
@@ -76,4 +90,4 @@ for(const n of neg) {
   same(n.expected,'reject');
 }
 same(load(manifest.caseMatrix).map(c=>c.id),Array.from({length:17},(_,i)=>'VC'+String(i+1).padStart(2,'0')));
-console.log('OK: 3 definitions, 3 controls, 4 bindings, 27 negative mutations, 4 set vectors, 17 acceptance cases.');
+console.log('OK: 6 definitions, 6 controls, 7 bindings, 35 negative mutations, 4 set vectors, 17 acceptance cases.');

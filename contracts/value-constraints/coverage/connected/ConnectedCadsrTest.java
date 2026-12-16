@@ -48,8 +48,8 @@ class ConnectedCadsrTest extends ConnectedResourceTest {
       if (pass > 0) assertEquals(0, applied.writes(), applied.report()::toString);
       var ids = api.listFolder(definitions, "value-constraint");
       var bound = api.listFolder(fields, "field");
-      assertEquals(3, ids.size());
-      assertEquals(4, bound.size());
+      assertEquals(6, ids.size());
+      assertEquals(8, bound.size());
       if (pass == 0) {
         constraints.addAll(ids);
         consumers.addAll(bound);
@@ -57,6 +57,7 @@ class ConnectedCadsrTest extends ConnectedResourceTest {
       assertEquals(constraints, Set.copyOf(ids));
       assertEquals(consumers, Set.copyOf(bound));
       var codedRefs = new HashSet<String>();
+      var dateRefs = new HashSet<String>();
       var seen = new HashSet<String>();
       for (var field : bound) {
         var stored = api.getField(field).body();
@@ -65,6 +66,14 @@ class ConnectedCadsrTest extends ConnectedResourceTest {
         assertEquals("bibo:published", stored.path("bibo:status").asText());
         String cde = stored.path("schema:identifier").asText();
         seen.add(cde);
+        switch (cde) {
+          case "1006", "1007" -> {
+            dateRefs.add(ref);
+            checkTemporal(api, stored, "xsd:date", "year");
+          }
+          case "1008" -> checkTemporal(api, stored, "xsd:time", "minute");
+          case "1009" -> checkTemporal(api, stored, "xsd:dateTime", "second");
+        }
         if (cde.equals("1001") || cde.equals("1002")) {
           codedRefs.add(ref);
           var values = stored.at("/_valueConstraints/classes");
@@ -72,7 +81,8 @@ class ConnectedCadsrTest extends ConnectedResourceTest {
           assertNotEquals(values.get(0).get("uri"), values.get(1).get("uri"));
         }
       }
-      assertEquals(Set.of("1001", "1002", "1003", "1004"), seen);
+      assertEquals(Set.of("1001", "1002", "1003", "1004", "1006", "1007", "1008", "1009"), seen);
+      assertEquals(1, dateRefs.size());
       assertEquals(1, codedRefs.size());
       initialDefinition = codedRefs.iterator().next();
       assertEquals(before, terminologyCalls.get(), "Direct codes must not require terminology lookups");
@@ -110,6 +120,19 @@ class ConnectedCadsrTest extends ConnectedResourceTest {
     assertEquals(before, terminologyCalls.get());
   }
 
+  private static void checkTemporal(HttpCedarClient api, com.fasterxml.jackson.databind.JsonNode field,
+                                    String datatype, String granularity) throws Exception {
+    var definition = api.getValueConstraint(field.at("/_valueConstraintRef/id").asText()).body();
+    assertEquals("bibo:published", definition.path("bibo:status").asText());
+    assertEquals(definition.required("pav:version"), field.at("/_valueConstraintRef/version"));
+    assertEquals(1, definition.required("_valueConstraints").size());
+    assertEquals(datatype, definition.at("/_valueConstraints/datatype").asText());
+    assertEquals(datatype, field.at("/_valueConstraints/temporalType").asText());
+    assertEquals("temporal", field.at("/_ui/inputType").asText());
+    assertEquals(granularity, field.at("/_ui/temporalGranularity").asText());
+    if (!"xsd:date".equals(datatype)) assertEquals("24h", field.at("/_ui/inputTimeFormat").asText());
+  }
+
   private static String record(String id, String domain, String type, String details) {
     return """
         <DataElement><PUBLICID>%s</PUBLICID><VERSION>1.0</VERSION><WORKFLOWSTATUS>RELEASED</WORKFLOWSTATUS>
@@ -134,6 +157,10 @@ class ConnectedCadsrTest extends ConnectedResourceTest {
     return "<DataElementsList>" + record("1001", "90", "Enumerated", codes()) + record("1002", "90", "Enumerated", codes())
         +record("1003","91","NonEnumerated","<Datatype>CHARACTER</Datatype><MinimumLength>1</MinimumLength><MaximumLength>17</MaximumLength>")
         +record("1004","92","NonEnumerated","<Datatype>NUMBER</Datatype><MinimumValue>1</MinimumValue><MaximumValue>12</MaximumValue>")
-        +record("1005","93","NonEnumerated","<Datatype>UNKNOWN</Datatype>")+"</DataElementsList>";
+        +record("1005","93","NonEnumerated","<Datatype>UNKNOWN</Datatype>")
+        +record("1006","94","NonEnumerated","<Datatype>DATE</Datatype><DisplayFormat>YYYY</DisplayFormat>")
+        +record("1007","94","NonEnumerated","<Datatype>DATE</Datatype><DisplayFormat>YYYY</DisplayFormat>")
+        +record("1008","95","NonEnumerated","<Datatype>TIME</Datatype><DisplayFormat>hh:mm</DisplayFormat>")
+        +record("1009","96","NonEnumerated","<Datatype>DATE/TIME</Datatype>")+"</DataElementsList>";
   }
 }

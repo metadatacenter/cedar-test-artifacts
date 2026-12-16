@@ -1,0 +1,4 @@
+type: value-constraint
+name: Collection date
+description: A reusable date for a collection event.
+datatype: xsd:date

@@ -1,0 +1,9 @@
+type: temporal-field
+name: Specimen collection date
+description: Record the date of specimen collection.
+constraint:
+  id: https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000005
+  version: 1.0.0
+default: "2024-02-29"
+granularity: day
+id: https://repo.metadatacenter.org/template-fields/30000000-0000-4000-8000-000000000005

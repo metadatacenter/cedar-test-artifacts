@@ -1,0 +1,5 @@
+type: value-constraint
+name: Collection time
+description: A reusable time for a collection event.
+id: https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000006
+datatype: xsd:time

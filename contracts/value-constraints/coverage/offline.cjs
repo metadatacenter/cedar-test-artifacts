@@ -12,7 +12,7 @@ function resolve(ref, records) {
   if (exact.length !== 1 || exact[0]['bibo:status'] !== 'bibo:published') throw Error('unresolved');
   return exact[0]._valueConstraints;
 }
-const datatype = {text: 'xsd:string', numeric: 'xsd:decimal', branch: 'iri'};
+const datatype = {text: 'xsd:string', numeric: 'xsd:decimal', branch: 'iri', date: 'xsd:date', time: 'xsd:time', 'date-time': 'xsd:dateTime'};
 for (const f of manifest.fields) {
   const field = json(f.stem + '.json');
   const ref = field._valueConstraintRef;

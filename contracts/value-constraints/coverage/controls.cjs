@@ -9,7 +9,7 @@ const YAML = require(require.resolve('yaml', {
 }));
 const read = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
 const {operands, controls} = JSON.parse(read('coverage/operands.json'));
-const cases = ['text', 'numeric', 'branch'].map(name => ({
+const cases = ['text', 'numeric', 'branch', 'date', 'time', 'date-time'].map(name => ({
   name, yaml: read('inline/' + name + '.yaml'), expected: JSON.parse(read('inline/' + name + '.json'))
 }));
 for (const [name, keys] of Object.entries(controls)) {
@@ -35,7 +35,7 @@ for (const [name, keys] of Object.entries(controls)) {
   assert.deepEqual(YAML.parse(yaml), header);
   cases.push({name, yaml, expected});
 }
-assert.equal(cases.length, 10);
+assert.equal(cases.length, 13);
 
 const exclusions = JSON.parse(read('coverage/exclusions.json')).map(({id, base, group, excluded}) => {
   const seed = cases.find(c => c.name === base);
@@ -86,7 +86,7 @@ if (mode === 'inline') {
       clean(row, name);
       assert.deepEqual(row.json, expected, reader + ' ' + name);
     });
-    const forms = cases.slice(0, 3).flatMap(c => [false, true].map(compact => ({
+    const forms = cases.slice(0, 6).flatMap(c => [false, true].map(compact => ({
       op: 'render', json: c.expected, compact
     })));
     run(reader, forms).forEach((row, i) => {

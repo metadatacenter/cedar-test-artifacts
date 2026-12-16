@@ -35,8 +35,11 @@ check stages the importer classes in the temporary test build. It uses the same 
 loopback services and synthetic credentials. It never reads a real export.
 
 Two coded fields share one definition with distinct codes for the same meaning. A
-numeric and a text field each have their own definition. A fifth, unsupported CDE
-must stay out of the repository. The check repeats the import with the original
+numeric and a text field each have their own definition. Two dates share a year-only
+field presentation and a single published date constraint. A time and a date-time
+exercise minute and second precision. Each stored temporal field must retain its
+exact reference, datatype and presentation. The six published definitions support
+eight fields. A ninth CDE with an unknown datatype must stay out of the repository. The check repeats the import with the original
 ledger and then with a fresh one. Both repeats must issue zero writes, preserve
 every identifier and make no terminology requests. The last pass publishes a
 new source version with a third code. Both original fields must keep their

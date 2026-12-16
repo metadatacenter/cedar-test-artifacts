@@ -1,0 +1,5 @@
+type: temporal-field
+name: Specimen collection date
+description: Record the date of specimen collection.
+datatype: xsd:date
+granularity: day

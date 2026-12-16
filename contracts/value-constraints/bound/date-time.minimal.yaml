@@ -1,0 +1,9 @@
+type: temporal-field
+name: Specimen collection date and time
+description: Record the date and time of specimen collection.
+constraint:
+  id: https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000007
+  version: 1.0.0
+granularity: second
+inputTimeFormat: 24h
+inputTimeZone: true
