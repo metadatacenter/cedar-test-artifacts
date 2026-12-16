@@ -255,7 +255,7 @@ class ConnectedResourceTest {
     Assertions.assertEquals("New description", JsonMapper.STRICT_MAPPER.readTree(saved.body()).path("schema:description").asText());
     for (String suffix : List.of("", "?compact=true", "/download", "?format=yaml")) {
       var yaml = request("GET", path + suffix, authHeader, JSON, null, YAML, null, 200);
-      Assertions.assertTrue(yaml.body().contains("type: \"value-constraint\""), yaml::body);
+      Assertions.assertTrue(yaml.body().lines().findFirst().orElse("").equals("type: value-constraint"), yaml::body);
     }
     var full = request("GET", path, authHeader, JSON, null, YAML, null, 200);
     String fullTag = full.headers().firstValue("ETag").orElseThrow();
