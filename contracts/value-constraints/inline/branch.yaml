@@ -1,0 +1,20 @@
+type: controlled-term-field
+name: Cell type
+description: Identify the epithelial cell type observed in the specimen.
+datatype: iri
+values:
+  - type: branch
+    sourceAcronym: CL
+    sourceName: Cell Ontology
+    sourceSystem: bioportal
+    termBaseIri: http://purl.obolibrary.org/obo/CL_0000066
+    termBaseLabel: epithelial cell
+    termMaxDepth: 0
+    version:
+      id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+      effectiveDate: "2026-07-01"
+      declaredVersion: "2026-07-01"
+id: https://repo.metadatacenter.org/template-fields/20000000-0000-4000-8000-000000000003
+status: draft
+version: 0.0.1
+modelVersion: 1.6.0

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "VC11-ontology",
+    "base": "VC04-ontology",
+    "group": "ontologies",
+    "excluded": [
+      "https://example.org/ontology/cell#Cell1"
+    ]
+  },
+  {
+    "id": "VC11-external",
+    "base": "VC04-external",
+    "group": "valueSets",
+    "excluded": [
+      "https://example.org/sets/colours#red"
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+type: numeric-field
+name: Cell viability after thawing
+description: Report viable cells as a percentage.
+constraint:
+  id: https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000002
+  version: 1.3.3
+id: https://repo.metadatacenter.org/template-fields/30000000-0000-4000-8000-000000000002
+status: draft
+version: 0.0.1
+modelVersion: 1.7.0

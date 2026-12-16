@@ -1,0 +1,298 @@
+[
+  {
+    "id": "definition-field-flag",
+    "input": "definitions/text.json",
+    "stage": "schema",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/requiredValue",
+      "value": true
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "definition-default",
+    "input": "definitions/text.json",
+    "stage": "schema",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/defaultValue",
+      "value": "SP-A12"
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "missing-datatype",
+    "input": "definitions/text.json",
+    "stage": "schema",
+    "change": {
+      "op": "remove",
+      "path": "/_valueConstraints/datatype"
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "old-schema-on-definition",
+    "input": "definitions/text.json",
+    "stage": "schema",
+    "change": {
+      "op": "add",
+      "path": "/schema:schemaVersion",
+      "value": "1.6.0"
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "negative-length",
+    "input": "definitions/text.json",
+    "stage": "schema",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/minLength",
+      "value": -1
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "inverted-lengths",
+    "input": "definitions/text.json",
+    "stage": "rules",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/minLength",
+      "value": 17
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "bad-regex",
+    "input": "definitions/text.json",
+    "stage": "rules",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/regex",
+      "value": "["
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "inverted-range",
+    "input": "definitions/numeric.json",
+    "stage": "rules",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/minValue",
+      "value": 101
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "negative-precision",
+    "input": "definitions/numeric.json",
+    "stage": "rules",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/decimalPlaces",
+      "value": -1
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "missing-operands",
+    "input": "definitions/branch.json",
+    "stage": "schema",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/values",
+      "value": []
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "negative-depth",
+    "input": "definitions/branch.json",
+    "stage": "rules",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/values/0/termMaxDepth",
+      "value": -1
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "missing-pin-id",
+    "input": "definitions/branch.json",
+    "stage": "schema",
+    "change": {
+      "op": "remove",
+      "path": "/_valueConstraints/values/0/version/id"
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "bad-operator",
+    "input": "definitions/branch.json",
+    "stage": "schema",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/values/0/type",
+      "value": "future"
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "old-schema-on-binding",
+    "input": "bound/text.json",
+    "stage": "schema",
+    "change": {
+      "op": "add",
+      "path": "/schema:schemaVersion",
+      "value": "1.6.0"
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "missing-id",
+    "input": "bound/text.yaml",
+    "stage": "schema",
+    "change": {
+      "op": "remove",
+      "path": "/constraint/id"
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "missing-version",
+    "input": "bound/text.yaml",
+    "stage": "schema",
+    "change": {
+      "op": "remove",
+      "path": "/constraint/version"
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "version-map",
+    "input": "bound/text.yaml",
+    "stage": "schema",
+    "change": {
+      "op": "add",
+      "path": "/constraint/version",
+      "value": {
+        "id": "1.2.2"
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "latest",
+    "input": "bound/text.yaml",
+    "stage": "schema",
+    "change": {
+      "op": "add",
+      "path": "/constraint/version",
+      "value": "latest"
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "wrong-id-kind",
+    "input": "bound/text.yaml",
+    "stage": "schema",
+    "change": {
+      "op": "add",
+      "path": "/constraint/id",
+      "value": "https://repo.metadatacenter.org/template-fields/30000000-0000-4000-8000-000000000001"
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "both-forms",
+    "input": "bound/text.yaml",
+    "stage": "schema",
+    "change": {
+      "op": "add",
+      "path": "/minLength",
+      "value": 6
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "wrong-version",
+    "input": "bound/text.yaml",
+    "stage": "resolve",
+    "change": {
+      "op": "add",
+      "path": "/constraint/version",
+      "value": "1.2.3"
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "wrong-family",
+    "input": "bound/numeric.yaml",
+    "stage": "resolve",
+    "change": {
+      "op": "add",
+      "path": "/constraint",
+      "value": {
+        "id": "https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000001",
+        "version": "1.2.2"
+      }
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "unknown-id",
+    "input": "bound/text.yaml",
+    "stage": "resolve",
+    "change": {
+      "op": "add",
+      "path": "/constraint/id",
+      "value": "https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000099"
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "snapshot-altered",
+    "input": "bound/text.json",
+    "stage": "compare",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/minLength",
+      "value": 5
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "lost-pin",
+    "input": "bound/branch.json",
+    "stage": "compare",
+    "change": {
+      "op": "remove",
+      "path": "/_valueConstraints/branches/0/version"
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "unit-altered",
+    "input": "bound/numeric.json",
+    "stage": "compare",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/unitOfMeasure",
+      "value": "mm"
+    },
+    "expected": "reject"
+  },
+  {
+    "id": "dropped-reference",
+    "input": "bound/text.json",
+    "stage": "update",
+    "change": {
+      "op": "remove",
+      "path": "/_valueConstraintRef"
+    },
+    "expected": "reject"
+  }
+]

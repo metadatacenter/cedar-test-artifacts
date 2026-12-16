@@ -1,0 +1,12 @@
+type: numeric-field
+name: Cell viability after thawing
+description: Report viable cells as a percentage.
+datatype: xsd:decimal
+unit: "%"
+minValue: 0
+maxValue: 100
+decimalPlaces: 1
+id: https://repo.metadatacenter.org/template-fields/20000000-0000-4000-8000-000000000002
+status: draft
+version: 0.0.1
+modelVersion: 1.6.0

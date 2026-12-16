@@ -1,0 +1,40 @@
+{
+  "schema:schemaVersion": "1.7.0",
+  "_valueConstraints": {
+    "datatype": "iri",
+    "values": [
+      {
+        "type": "intersection",
+        "of": [
+          {
+            "type": "branch",
+            "sourceAcronym": "CL",
+            "sourceName": "Cell Ontology",
+            "termBaseIri": "http://purl.obolibrary.org/obo/CL_0000066",
+            "termBaseLabel": "epithelial cell",
+            "termMaxDepth": 0
+          },
+          {
+            "type": "reference",
+            "id": "https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000004",
+            "version": "2.0.0"
+          }
+        ]
+      },
+      {
+        "type": "class",
+        "sourceAcronym": "CL",
+        "termIri": "http://purl.obolibrary.org/obo/CL_0000540",
+        "termType": "class",
+        "termLabel": "neuron"
+      }
+    ],
+    "exclude": [
+      {
+        "type": "reference",
+        "id": "https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000005",
+        "version": "1.1.0"
+      }
+    ]
+  }
+}

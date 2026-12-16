@@ -1,0 +1,7 @@
+type: text-field
+name: Specimen ID at collection
+description: Enter the identifier on the collection tube.
+minLength: 6
+maxLength: 16
+regex: ^SP-[A-Z0-9]+$
+id: https://repo.metadatacenter.org/template-fields/20000000-0000-4000-8000-000000000001

@@ -1,0 +1,87 @@
+[
+  {
+    "id": "VC01",
+    "stimulus": "Current ordinary fields, all old kinds, empty and unconstrained fields",
+    "expect": "Same acceptance, identity, defaults, wire shape and save/quality verdicts as baseline"
+  },
+  {
+    "id": "VC02",
+    "stimulus": "The string triplet and two questions in different languages",
+    "expect": "Rule projection matches inline. Question wording, translations and default remain independent. Valid, short and lowercase specimen codes exercise separate rules"
+  },
+  {
+    "id": "VC03",
+    "stimulus": "Percentage triplet with zero, 100, a value just outside each bound, extra precision and invalid default",
+    "expect": "Match existing numeric policy and paths exactly. Unit and precision survive both converters"
+  },
+  {
+    "id": "VC04",
+    "stimulus": "Each coded source kind individually and mixed, with same acronym in two systems, terms with fragments, alternate displays, multiple parents and two releases",
+    "expect": "Exact source and release survive conversion. No new active-release fallback. Include conflicting or unavailable pins"
+  },
+  {
+    "id": "VC05",
+    "stimulus": "Branch depth 0, 1, 2, branch root, child and grandchild",
+    "expect": "Compare offered results, counts and page boundaries separately from exact membership. Root absent in retrieval may pass membership. Test retrieval, search and verification separately"
+  },
+  {
+    "id": "VC06",
+    "stimulus": "Draft, missing ID, wrong kind, missing version, scalar/map confusion, different published version, malformed reference, wrong datatype, mixed inline and bound data",
+    "expect": "Refuse clearly, never substitute a newer version or accept an unrestricted field"
+  },
+  {
+    "id": "VC07",
+    "stimulus": "Publish the same definition twice, two concurrent drafts, stale writes, copy, moves, deletion race, retry after lost success",
+    "expect": "One valid chain and one result per accepted operation. No ghost row, orphan document or reference to a removed revision"
+  },
+  {
+    "id": "VC08",
+    "stimulus": "Owner, viewer, editor, manager, group, inherited grant, revoked grant, unrelated user, anonymous and direct artifact-port access",
+    "expect": "Resource and repo agree. Hidden sources and reverse-use data stay hidden. Ordinary credentials cannot access internal CRUD"
+  },
+  {
+    "id": "VC09",
+    "stimulus": "Mixed folder larger than one page, categories, sharing, versions, search and deep-search cursors, worker restart",
+    "expect": "Authorized constraints appear by default. Explicit narrow filters exclude them. Verify exact IDs, totals, order and visibility per user, including after rebuild"
+  },
+  {
+    "id": "VC10",
+    "stimulus": "Alter a JSON projection, strip a reference in an old client, change unrelated metadata, pull a newer parent, round-trip through an older editor",
+    "expect": "Tampering and silent detachment refused. Safe edits preserve bindings, local overrides allowed by the field and prior answers"
+  },
+  {
+    "id": "VC11",
+    "stimulus": "Legacy move/delete combinations, scoped exclusions on ontology and valueSet, overlaps and display ordering",
+    "expect": "Preserve current behavior and source scope. Check actual exported rule data even if Java and TypeScript agree"
+  },
+  {
+    "id": "VC12",
+    "stimulus": "Two fields on one version, successor published, one field deliberately rebound, grant revoked, terminology outage",
+    "expect": "Only the rebound field changes. Existing snapshots still work. Preserve instance quality and default policy"
+  },
+  {
+    "id": "VC13",
+    "stimulus": "Same composition inline and standalone, overlapping sources, cycle, missing negative operand, control withdrawn and page cut inside intersection",
+    "expect": "All three existing endpoints honor the same rules. Missing support prevents dispatch. Incomplete coverage never widens the result. Check exact counts and IDs"
+  },
+  {
+    "id": "VC14",
+    "stimulus": "Fresh UI without constraints, API-seeded visible definition, name, keyboard and context menu, mixed selection, restricted user, browser reload",
+    "expect": "Existing rows and controls preserved. Existing constraint visible when allowed. No create, draft, duplicate, promote or edit route in any state"
+  },
+  {
+    "id": "VC15",
+    "stimulus": "Publish a private definition, bind with authorization, make template public and revoke source access",
+    "expect": "Public entry and authorized export use copied rules. Source grants stay unchanged. No public access to private source, no new binding by revoked caller"
+  },
+  {
+    "id": "VC16",
+    "stimulus": "Publish with one fixed and two floating sources, fail one resolution, restore it and retry",
+    "expect": "No partial write on failure. Retry preserves the original pin and freezes both floating releases. Existing inline publication remains best effort"
+  },
+  {
+    "id": "VC17",
+    "stimulus": "Reference a revision from each supported kind, including a private exclusion, then attempt direct and recursive deletion",
+    "expect": "The reference blocks deletion without leaking the referrer. A different revision follows its own dependencies and normal lifecycle rules"
+  }
+]

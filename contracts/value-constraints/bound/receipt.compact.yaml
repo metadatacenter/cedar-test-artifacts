@@ -1,0 +1,8 @@
+type: text-field
+name: Specimen ID at receipt
+description: Transcribe the identifier seen by the receiving laboratory.
+constraint:
+  id: https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000001
+  version: 1.2.2
+id: https://repo.metadatacenter.org/template-fields/30000000-0000-4000-8000-000000000004
+default: SP-A12

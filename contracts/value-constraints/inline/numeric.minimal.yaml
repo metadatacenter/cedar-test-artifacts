@@ -1,0 +1,8 @@
+type: numeric-field
+name: Cell viability after thawing
+description: Report viable cells as a percentage.
+datatype: xsd:decimal
+unit: "%"
+minValue: 0
+maxValue: 100
+decimalPlaces: 1

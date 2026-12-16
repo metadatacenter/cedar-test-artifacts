@@ -1,0 +1,6 @@
+type: controlled-term-field
+name: Cell type
+description: Identify the epithelial cell type observed in the specimen.
+constraint:
+  id: https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000003
+  version: 1.0.0

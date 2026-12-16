@@ -1,0 +1,9 @@
+type: value-constraint
+name: Percentage to one decimal place
+description: Percentage from zero through one hundred.
+id: https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000002
+datatype: xsd:decimal
+unit: "%"
+minValue: 0
+maxValue: 100
+decimalPlaces: 1

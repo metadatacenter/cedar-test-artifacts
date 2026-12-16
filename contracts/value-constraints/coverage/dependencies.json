@@ -1,0 +1,116 @@
+{
+  "dependencies": [
+    {
+      "@id": "https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000004",
+      "pav:version": "2.0.0",
+      "bibo:status": "bibo:published",
+      "_valueConstraints": {
+        "datatype": "iri",
+        "values": [
+          {
+            "type": "class",
+            "sourceAcronym": "SYN",
+            "sourceSystem": "bioportal",
+            "termIri": "https://example.org/cell#A",
+            "termLabel": "A",
+            "termType": "class",
+            "version": {
+              "id": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "effectiveDate": "2026-04-10",
+              "declaredVersion": "2026-04-09"
+            }
+          },
+          {
+            "type": "class",
+            "sourceAcronym": "SYN",
+            "sourceSystem": "bioportal",
+            "termIri": "https://example.org/cell#B",
+            "termLabel": "B",
+            "termType": "class",
+            "version": {
+              "id": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "effectiveDate": "2026-04-10",
+              "declaredVersion": "2026-04-09"
+            }
+          },
+          {
+            "type": "class",
+            "sourceAcronym": "SYN",
+            "sourceSystem": "bioportal",
+            "termIri": "https://example.org/cell#C",
+            "termLabel": "C",
+            "termType": "class",
+            "version": {
+              "id": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "effectiveDate": "2026-04-10",
+              "declaredVersion": "2026-04-09"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@id": "https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000005",
+      "pav:version": "1.1.0",
+      "bibo:status": "bibo:published",
+      "_valueConstraints": {
+        "datatype": "iri",
+        "values": [
+          {
+            "type": "class",
+            "sourceAcronym": "SYN",
+            "sourceSystem": "bioportal",
+            "termIri": "https://example.org/cell#B",
+            "termLabel": "B",
+            "termType": "class",
+            "version": {
+              "id": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "effectiveDate": "2026-04-10",
+              "declaredVersion": "2026-04-09"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "branches": [
+    {
+      "name": "A",
+      "version": {
+        "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "effectiveDate": "2026-07-01",
+        "declaredVersion": "2026-07-01"
+      },
+      "members": [
+        "A",
+        "B",
+        "D"
+      ],
+      "expected": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "name": "B",
+      "version": {
+        "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "effectiveDate": "2026-11-01",
+        "declaredVersion": "2026-10-30"
+      },
+      "members": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "F"
+      ],
+      "expected": [
+        "A",
+        "C",
+        "E"
+      ]
+    }
+  ],
+  "control": "E"
+}
