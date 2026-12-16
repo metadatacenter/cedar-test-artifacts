@@ -3,6 +3,7 @@ name: Collection day
 description: Record the collection day.
 datatype: xsd:dateTime
 granularity: day
+temporalRules: true
 id: https://repo.metadatacenter.org/template-fields/40000000-0000-4000-8000-000000000150
 modelVersion: 1.6.0
 version: 0.0.1

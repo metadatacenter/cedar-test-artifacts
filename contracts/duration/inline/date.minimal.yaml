@@ -3,4 +3,5 @@ name: Collection date
 description: Record the collection date.
 datatype: xsd:date
 granularity: day
+temporalRules: true
 default: "2024-02-29"

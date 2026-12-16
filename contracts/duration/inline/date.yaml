@@ -3,6 +3,7 @@ name: Collection date
 description: Record the collection date.
 datatype: xsd:date
 granularity: day
+temporalRules: true
 default: "2024-02-29"
 id: https://repo.metadatacenter.org/template-fields/40000000-0000-4000-8000-000000000147
 modelVersion: 1.6.0

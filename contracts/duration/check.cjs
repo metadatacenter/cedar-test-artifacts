@@ -78,6 +78,8 @@ function field(j) {
     y.granularity = r.granularity;
     delete y.timezoneEnabled;
     if ('timezoneEnabled' in r) y.inputTimeZone = r.timezoneEnabled;
+  } else if (!ref && inputType === 'temporal' && !('timezoneEnabled' in r)) {
+    y.temporalRules = true;
   }
   if (inputTimeFormat !== undefined) {
     assert((absent || 'timezoneEnabled' in r) && ['12h', '24h'].includes(inputTimeFormat));
