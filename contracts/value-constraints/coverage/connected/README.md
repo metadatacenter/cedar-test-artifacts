@@ -38,8 +38,11 @@ Two coded fields share one definition with distinct codes for the same meaning. 
 numeric and a text field each have their own definition. Two dates share a year-only
 field presentation and a single published date constraint. A time and a date-time
 exercise minute and second precision. Each stored temporal field must retain its
-exact reference, datatype and presentation. The six published definitions support
-eight fields. A ninth CDE with an unknown datatype must stay out of the repository. The check repeats the import with the original
+exact reference, datatype and presentation. Two more enumerations use a code with several source meanings. One has a retired meaning,
+the other has one display and matching concept evidence. The check compares every projected
+code IRI and label in both fields with the stored definitions. Eight published definitions
+support ten fields. The CDEs with contradictory current meanings and an unknown datatype
+must stay out of the repository. The check repeats the import with the original
 ledger and then with a fresh one. Both repeats must issue zero writes, preserve
 every identifier and make no terminology requests. The last pass publishes a
 new source version with a third code. Both original fields must keep their
