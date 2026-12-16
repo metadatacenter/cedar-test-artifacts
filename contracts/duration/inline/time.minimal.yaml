@@ -1,0 +1,7 @@
+type: temporal-field
+name: Collection time
+description: Record the collection time.
+datatype: xsd:time
+granularity: minute
+timezoneEnabled: true
+inputTimeFormat: 24h

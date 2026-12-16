@@ -1,0 +1,5 @@
+type: duration-field
+name: Treatment offset
+description: Record the treatment offset.
+datatype: xsd:duration
+default: -P2D

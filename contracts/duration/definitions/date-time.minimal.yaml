@@ -1,0 +1,6 @@
+type: value-constraint
+name: Collection timestamp rules
+description: Shared rules for collection timestamp.
+datatype: xsd:dateTime
+granularity: second
+timezoneEnabled: false

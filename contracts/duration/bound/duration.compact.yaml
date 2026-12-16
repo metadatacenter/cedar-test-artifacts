@@ -1,0 +1,8 @@
+type: duration-field
+name: Procedure duration
+description: Record the procedure duration.
+constraint:
+  id: https://repo.metadatacenter.org/value-constraints/40000000-0000-4000-8000-000000000042
+  version: 1.2.2
+default: PT90M
+id: https://repo.metadatacenter.org/template-fields/40000000-0000-4000-8000-000000000242

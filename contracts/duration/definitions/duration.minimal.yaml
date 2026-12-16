@@ -1,0 +1,7 @@
+type: value-constraint
+name: Procedure duration rules
+description: Shared rules for procedure duration.
+datatype: xsd:duration
+minValue: PT0S
+coarsestGranularity: hour
+finestGranularity: minute

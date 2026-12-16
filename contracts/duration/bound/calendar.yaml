@@ -1,0 +1,11 @@
+type: duration-field
+name: Calendar limit
+description: Record the calendar limit.
+constraint:
+  id: https://repo.metadatacenter.org/value-constraints/40000000-0000-4000-8000-000000000045
+  version: 1.0.0
+default: P27D
+id: https://repo.metadatacenter.org/template-fields/40000000-0000-4000-8000-000000000245
+modelVersion: 1.7.0
+version: 0.0.1
+status: draft

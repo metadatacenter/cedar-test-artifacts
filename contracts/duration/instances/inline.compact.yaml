@@ -1,0 +1,36 @@
+type: instance
+name: Study record
+description: Two visits.
+id: https://repo.metadatacenter.org/template-instances/40000000-0000-4000-8000-000000000500
+isBasedOn: https://repo.metadatacenter.org/templates/40000000-0000-4000-8000-000000000500
+children:
+  Visit:
+    - children:
+        Procedure duration:
+          - datatype: xsd:duration
+            value: P1DT2H
+          - datatype: xsd:duration
+            value: PT1H30M
+        Collection time:
+          - datatype: xsd:time
+            value: "14:35:00"
+          - datatype: xsd:time
+            value: "14:35:00-08:00"
+        Collection timestamp:
+          - datatype: xsd:dateTime
+            value: "2024-02-29T14:35:12"
+    - children:
+        Procedure duration:
+          - datatype: xsd:duration
+            value: PT0S
+          - datatype: xsd:duration
+            value: PT90M
+        Collection time:
+          - datatype: xsd:time
+            value: "14:35:00Z"
+        Collection timestamp:
+          - datatype: xsd:dateTime
+            value: "2024-02-29T14:35:12"
+  Treatment offset:
+    datatype: xsd:duration
+    value: P42D

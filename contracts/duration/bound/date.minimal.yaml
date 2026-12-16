@@ -1,0 +1,7 @@
+type: temporal-field
+name: Collection date
+description: Record the collection date.
+constraint:
+  id: https://repo.metadatacenter.org/value-constraints/40000000-0000-4000-8000-000000000047
+  version: 1.0.0
+default: "2024-02-29"

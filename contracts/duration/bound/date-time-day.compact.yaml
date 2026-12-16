@@ -1,0 +1,7 @@
+type: temporal-field
+name: Collection day
+description: Record the collection day.
+constraint:
+  id: https://repo.metadatacenter.org/value-constraints/40000000-0000-4000-8000-000000000050
+  version: 1.0.0
+id: https://repo.metadatacenter.org/template-fields/40000000-0000-4000-8000-000000000250

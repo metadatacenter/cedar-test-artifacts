@@ -1,0 +1,11 @@
+type: temporal-field
+name: Collection time
+description: Record the collection time.
+constraint:
+  id: https://repo.metadatacenter.org/value-constraints/40000000-0000-4000-8000-000000000048
+  version: 1.0.0
+inputTimeFormat: 24h
+id: https://repo.metadatacenter.org/template-fields/40000000-0000-4000-8000-000000000248
+modelVersion: 1.7.0
+version: 0.0.1
+status: draft

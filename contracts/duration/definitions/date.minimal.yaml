@@ -1,0 +1,5 @@
+type: value-constraint
+name: Collection date rules
+description: Shared rules for collection date.
+datatype: xsd:date
+granularity: day

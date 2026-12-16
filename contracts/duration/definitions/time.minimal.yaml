@@ -1,0 +1,6 @@
+type: value-constraint
+name: Collection time rules
+description: Shared rules for collection time.
+datatype: xsd:time
+granularity: minute
+timezoneEnabled: true

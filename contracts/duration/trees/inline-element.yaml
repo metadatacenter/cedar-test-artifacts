@@ -1,0 +1,61 @@
+type: element
+name: Visit
+description: Record one visit.
+id: https://repo.metadatacenter.org/template-elements/40000000-0000-4000-8000-000000000500
+modelVersion: 1.6.0
+version: 0.0.1
+status: draft
+children:
+  - key: Procedure duration
+    type: duration-field
+    name: Procedure duration
+    description: Record the procedure duration.
+    datatype: xsd:duration
+    minValue: PT0S
+    coarsestGranularity: hour
+    finestGranularity: minute
+    default: PT0S
+    id: https://repo.metadatacenter.org/template-fields/40000000-0000-4000-8000-000000000142
+    modelVersion: 1.6.0
+    version: 0.0.1
+    status: draft
+    configuration:
+      propertyIri: https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000500
+      required: true
+      multiple: true
+      minItems: 1
+      maxItems: 4
+  - key: Collection time
+    type: temporal-field
+    name: Collection time
+    description: Record the collection time.
+    datatype: xsd:time
+    granularity: minute
+    timezoneEnabled: true
+    inputTimeFormat: 24h
+    id: https://repo.metadatacenter.org/template-fields/40000000-0000-4000-8000-000000000148
+    modelVersion: 1.6.0
+    version: 0.0.1
+    status: draft
+    configuration:
+      propertyIri: https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000501
+      multiple: true
+      minItems: 1
+      maxItems: 4
+  - key: Collection timestamp
+    type: temporal-field
+    name: Collection timestamp
+    description: Record the collection timestamp.
+    datatype: xsd:dateTime
+    granularity: second
+    timezoneEnabled: false
+    inputTimeFormat: 24h
+    id: https://repo.metadatacenter.org/template-fields/40000000-0000-4000-8000-000000000149
+    modelVersion: 1.6.0
+    version: 0.0.1
+    status: draft
+    configuration:
+      propertyIri: https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000502
+      multiple: true
+      minItems: 1
+      maxItems: 4

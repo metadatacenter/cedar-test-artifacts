@@ -1,0 +1,12 @@
+type: duration-field
+name: Procedure duration
+description: Record the procedure duration.
+datatype: xsd:duration
+minValue: PT0S
+coarsestGranularity: hour
+finestGranularity: minute
+default: PT0S
+id: https://repo.metadatacenter.org/template-fields/40000000-0000-4000-8000-000000000142
+modelVersion: 1.6.0
+version: 0.0.1
+status: draft

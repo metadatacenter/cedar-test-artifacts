@@ -1,0 +1,7 @@
+type: duration-field
+name: Treatment offset
+description: Record the treatment offset.
+constraint:
+  id: https://repo.metadatacenter.org/value-constraints/40000000-0000-4000-8000-000000000043
+  version: 1.0.0
+default: -P2D

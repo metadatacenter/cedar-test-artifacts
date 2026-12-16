@@ -1,0 +1,8 @@
+type: duration-field
+name: Observation window
+description: Record the observation window.
+datatype: xsd:duration
+minValue: PT1H
+maxValue: PT2H
+default: PT60M
+id: https://repo.metadatacenter.org/template-fields/40000000-0000-4000-8000-000000000146

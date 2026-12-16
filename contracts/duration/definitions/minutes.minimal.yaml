@@ -1,0 +1,6 @@
+type: value-constraint
+name: Whole minutes rules
+description: Shared rules for whole minutes.
+datatype: xsd:duration
+coarsestGranularity: minute
+finestGranularity: minute

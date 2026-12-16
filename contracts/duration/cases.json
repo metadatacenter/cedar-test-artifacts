@@ -1,0 +1,702 @@
+[
+  {
+    "id": "transport",
+    "profile": "offset",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {},
+    "values": [
+      "P2M",
+      "P90D",
+      "PT17M",
+      "P1DT2H",
+      "PT30H",
+      "P42D",
+      "PT1H30M",
+      "P2DT12H",
+      "P1Y6M",
+      "PT0.25S",
+      "PT1M0.25S",
+      "-PT2H",
+      "-P2D",
+      "PT0S",
+      "P0D",
+      "-PT0S",
+      "P1Y2M3DT4H5M6.75S",
+      "PT.5S",
+      "PT1.S",
+      "PT000.2500S",
+      "P1234567890123456789012345Y",
+      "PT0.123456789012345678901234567890S",
+      "P1M",
+      "PT1M",
+      "P30D"
+    ],
+    "finding": "none",
+    "valid": true,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "wire",
+    "profile": "offset",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {},
+    "values": [
+      "P6W",
+      "PT1.5H",
+      "P2.5D",
+      "P1.5Y",
+      "P1.5M",
+      "P",
+      "PT",
+      "P1DT",
+      "P-1D",
+      "PT1H2H",
+      "12:30:00",
+      "90",
+      "2 days",
+      "",
+      {
+        "unit": "day",
+        "count": 2
+      },
+      90,
+      "+P1D",
+      "-P1DT-2H",
+      "PT1e6S",
+      "PT.S",
+      "PT1S1M",
+      "P1M1Y",
+      "PT1S\n",
+      "P1d",
+      "P1H"
+    ],
+    "finding": "malformed",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "empty",
+    "profile": "offset",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {},
+    "values": [
+      null
+    ],
+    "finding": "none",
+    "valid": true,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "clear-required",
+    "profile": "duration",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {},
+    "values": [
+      null
+    ],
+    "finding": "incomplete",
+    "valid": false,
+    "canSave": true,
+    "serverWrite": "accept",
+    "required": true,
+    "previous": "PT90M"
+  },
+  {
+    "id": "zero-required",
+    "profile": "duration",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {},
+    "values": [
+      "PT0S",
+      "P0D",
+      "-P0D"
+    ],
+    "finding": "none",
+    "valid": true,
+    "canSave": true,
+    "serverWrite": "accept",
+    "required": true
+  },
+  {
+    "id": "expanded",
+    "profile": "minutes",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {},
+    "values": [
+      "PT90M"
+    ],
+    "finding": "none",
+    "valid": true,
+    "canSave": true,
+    "serverWrite": "accept",
+    "datatype": "http://www.w3.org/2001/XMLSchema#duration"
+  },
+  {
+    "id": "wrong-type",
+    "profile": "minutes",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {},
+    "values": [
+      "PT90M"
+    ],
+    "finding": "datatype",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject",
+    "datatype": "xsd:time"
+  },
+  {
+    "id": "minutes-equivalent",
+    "profile": "minutes",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {},
+    "values": [
+      "PT90M",
+      "PT1H30M",
+      "PT5400S",
+      "PT5400.000S",
+      "P0M1D",
+      "-PT60S",
+      "PT999999999999999999999M"
+    ],
+    "finding": "none",
+    "valid": true,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "minutes-inexact",
+    "profile": "minutes",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {},
+    "values": [
+      "PT90S",
+      "PT30S",
+      "P1M",
+      "PT60.00000000000000000001S"
+    ],
+    "finding": "granularity",
+    "valid": false,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "minimum",
+    "profile": "duration",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {},
+    "values": [
+      "-P2D",
+      "-PT2H"
+    ],
+    "finding": "below",
+    "valid": false,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "lower-inclusive",
+    "profile": "duration",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {},
+    "values": [
+      "PT0S",
+      "PT60M",
+      "P2D"
+    ],
+    "finding": "none",
+    "valid": true,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "calendar-pass",
+    "profile": "calendar",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {},
+    "values": [
+      "P27D",
+      "P1M"
+    ],
+    "finding": "none",
+    "valid": true,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "calendar-long",
+    "profile": "calendar",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {},
+    "values": [
+      "P32D"
+    ],
+    "finding": "above",
+    "valid": false,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "calendar-uncertain",
+    "profile": "calendar",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {},
+    "values": [
+      "P28D",
+      "P30D",
+      "P31D"
+    ],
+    "finding": "indeterminate",
+    "valid": false,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "calendar-negative",
+    "profile": "offset",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {
+      "minValue": "-P1M"
+    },
+    "values": [
+      "-P30D"
+    ],
+    "finding": "indeterminate",
+    "valid": false,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "window-equal",
+    "profile": "window",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {},
+    "values": [
+      "PT1H",
+      "PT60M",
+      "PT120M",
+      "PT2H"
+    ],
+    "finding": "none",
+    "valid": true,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "window-low",
+    "profile": "window",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {},
+    "values": [
+      "PT59M"
+    ],
+    "finding": "below",
+    "valid": false,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "window-high",
+    "profile": "window",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {},
+    "values": [
+      "PT121M",
+      "PT7200.00000000000000000000000001S"
+    ],
+    "finding": "above",
+    "valid": false,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "finest",
+    "profile": "offset",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {
+      "finestGranularity": "minute"
+    },
+    "values": [
+      "P2D",
+      "PT1H30M",
+      "P1M",
+      "P1MT60S"
+    ],
+    "finding": "none",
+    "valid": true,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "finest-inexact",
+    "profile": "offset",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {
+      "finestGranularity": "minute"
+    },
+    "values": [
+      "PT30S",
+      "P1MT1S"
+    ],
+    "finding": "granularity",
+    "valid": false,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "coarsest",
+    "profile": "offset",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {
+      "coarsestGranularity": "hour"
+    },
+    "values": [
+      "P1D",
+      "PT.1S"
+    ],
+    "finding": "none",
+    "valid": true,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "coarsest-inexact",
+    "profile": "offset",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {
+      "coarsestGranularity": "hour"
+    },
+    "values": [
+      "P1M",
+      "P1Y1D"
+    ],
+    "finding": "granularity",
+    "valid": false,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "years",
+    "profile": "offset",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {
+      "finestGranularity": "year"
+    },
+    "values": [
+      "P1Y",
+      "P12M",
+      "-P24M"
+    ],
+    "finding": "none",
+    "valid": true,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "years-inexact",
+    "profile": "offset",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {
+      "finestGranularity": "year"
+    },
+    "values": [
+      "P1D",
+      "P11M"
+    ],
+    "finding": "granularity",
+    "valid": false,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "months",
+    "profile": "offset",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {
+      "coarsestGranularity": "month",
+      "finestGranularity": "month"
+    },
+    "values": [
+      "P1Y",
+      "P1M"
+    ],
+    "finding": "none",
+    "valid": true,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "months-inexact",
+    "profile": "offset",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {
+      "coarsestGranularity": "month",
+      "finestGranularity": "month"
+    },
+    "values": [
+      "PT1M",
+      "P30D"
+    ],
+    "finding": "granularity",
+    "valid": false,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "days",
+    "profile": "offset",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {
+      "coarsestGranularity": "day",
+      "finestGranularity": "day"
+    },
+    "values": [
+      "PT24H",
+      "P42D"
+    ],
+    "finding": "none",
+    "valid": true,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "days-inexact",
+    "profile": "offset",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {
+      "coarsestGranularity": "day",
+      "finestGranularity": "day"
+    },
+    "values": [
+      "PT23H",
+      "P1M"
+    ],
+    "finding": "granularity",
+    "valid": false,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "seconds",
+    "profile": "offset",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {
+      "finestGranularity": "second"
+    },
+    "values": [
+      "PT1.0S"
+    ],
+    "finding": "none",
+    "valid": true,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "seconds-inexact",
+    "profile": "offset",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {
+      "finestGranularity": "second"
+    },
+    "values": [
+      "PT0.25S"
+    ],
+    "finding": "granularity",
+    "valid": false,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "decimal",
+    "profile": "offset",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {
+      "finestGranularity": "decimalSecond"
+    },
+    "values": [
+      "PT0.25S"
+    ],
+    "finding": "none",
+    "valid": true,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "clock",
+    "profile": "time",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {},
+    "values": [
+      "14:35:00",
+      "14:35:00Z",
+      "14:35:00-08:00"
+    ],
+    "finding": "none",
+    "valid": true,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "precision",
+    "profile": "time",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {},
+    "values": [
+      "14:35:12"
+    ],
+    "finding": "precision",
+    "valid": false,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "zone",
+    "profile": "date-time",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {},
+    "values": [
+      "2024-02-29T14:35:00Z"
+    ],
+    "finding": "timezone",
+    "valid": false,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "local",
+    "profile": "date-time",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {},
+    "values": [
+      "2024-02-29T14:35:12"
+    ],
+    "finding": "none",
+    "valid": true,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "leap",
+    "profile": "date",
+    "modes": [
+      "inline",
+      "bound"
+    ],
+    "rules": {},
+    "values": [
+      "2024-02-29"
+    ],
+    "finding": "none",
+    "valid": true,
+    "canSave": true,
+    "serverWrite": "accept"
+  }
+]

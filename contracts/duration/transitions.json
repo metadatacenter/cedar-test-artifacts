@@ -1,0 +1,56 @@
+[
+  {
+    "id": "explicit-rebind",
+    "field": "bound/time-legacy",
+    "target": "definitions/time",
+    "default": "14:35:00",
+    "valid": true,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "precision-rebind",
+    "field": "bound/time-legacy",
+    "target": "definitions/time",
+    "default": "14:35:12",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "minimum-rebind",
+    "field": "bound/offset",
+    "target": "definitions/duration",
+    "default": "-P2D",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "zero-rebind",
+    "field": "bound/offset",
+    "target": "definitions/duration",
+    "default": "PT0S",
+    "valid": true,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "calendar-rebind",
+    "field": "bound/offset",
+    "target": "definitions/calendar",
+    "default": "P30D",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "inexact-rebind",
+    "field": "bound/offset",
+    "target": "definitions/minutes",
+    "default": "PT30S",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  }
+]

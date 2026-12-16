@@ -1,0 +1,10 @@
+type: value-constraint
+name: Whole minutes rules
+description: Shared rules for whole minutes.
+datatype: xsd:duration
+coarsestGranularity: minute
+finestGranularity: minute
+id: https://repo.metadatacenter.org/value-constraints/40000000-0000-4000-8000-000000000044
+modelVersion: 1.7.0
+version: 1.0.0
+status: published

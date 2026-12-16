@@ -1,0 +1,11 @@
+type: temporal-field
+name: Collection time
+description: Record the collection time.
+datatype: xsd:time
+granularity: minute
+timezoneEnabled: true
+inputTimeFormat: 24h
+id: https://repo.metadatacenter.org/template-fields/40000000-0000-4000-8000-000000000148
+modelVersion: 1.6.0
+version: 0.0.1
+status: draft

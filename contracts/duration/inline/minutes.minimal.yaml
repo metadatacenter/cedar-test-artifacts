@@ -1,0 +1,7 @@
+type: duration-field
+name: Whole minutes
+description: Record the whole minutes.
+datatype: xsd:duration
+coarsestGranularity: minute
+finestGranularity: minute
+default: PT1H30M

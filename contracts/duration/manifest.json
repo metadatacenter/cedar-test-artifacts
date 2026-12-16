@@ -1,0 +1,265 @@
+{
+  "cases": "cases.json",
+  "negativeCases": "negative.json",
+  "legacy": [
+    "../value-constraints/inline/date",
+    "../value-constraints/definitions/date",
+    "../value-constraints/bound/date",
+    "../value-constraints/inline/time",
+    "../value-constraints/definitions/time",
+    "../value-constraints/bound/time",
+    "../value-constraints/inline/date-time",
+    "../value-constraints/definitions/date-time",
+    "../value-constraints/bound/date-time",
+    "../value-constraints/inline/numeric",
+    "../value-constraints/definitions/numeric",
+    "../value-constraints/bound/numeric",
+    "../value-constraints/inline/text",
+    "../value-constraints/definitions/text",
+    "../value-constraints/bound/text"
+  ],
+  "artifacts": [
+    {
+      "stem": "definitions/duration",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "inline/duration",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "bound/duration",
+      "source": "definitions/duration",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "definitions/offset",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "inline/offset",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "bound/offset",
+      "source": "definitions/offset",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "definitions/minutes",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "inline/minutes",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "bound/minutes",
+      "source": "definitions/minutes",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "definitions/calendar",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "inline/calendar",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "bound/calendar",
+      "source": "definitions/calendar",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "definitions/window",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "inline/window",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "bound/window",
+      "source": "definitions/window",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "definitions/date",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "inline/date",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "bound/date",
+      "source": "definitions/date",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "definitions/time",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "inline/time",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "bound/time",
+      "source": "definitions/time",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "bound/time-legacy",
+      "source": "../value-constraints/definitions/time",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "bound/time-clock",
+      "source": "definitions/time",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "definitions/date-time",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "inline/date-time",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "bound/date-time",
+      "source": "definitions/date-time",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "definitions/date-time-day",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "inline/date-time-day",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "bound/date-time-day",
+      "source": "definitions/date-time-day",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "trees/inline-element",
+      "source": [
+        "inline/duration",
+        "inline/time",
+        "inline/date-time"
+      ],
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "trees/inline-template",
+      "source": [
+        "trees/inline-element",
+        "inline/offset"
+      ],
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "instances/inline",
+      "source": "trees/inline-template",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "trees/bound-element",
+      "source": [
+        "bound/duration",
+        "bound/time",
+        "bound/date-time"
+      ],
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "trees/bound-template",
+      "source": [
+        "trees/bound-element",
+        "inline/offset"
+      ],
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "instances/bound",
+      "source": "trees/bound-template",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    }
+  ],
+  "transitions": "transitions.json"
+}

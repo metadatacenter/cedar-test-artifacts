@@ -1,0 +1,10 @@
+type: duration-field
+name: Calendar limit
+description: Record the calendar limit.
+datatype: xsd:duration
+maxValue: P1M
+default: P27D
+id: https://repo.metadatacenter.org/template-fields/40000000-0000-4000-8000-000000000145
+modelVersion: 1.6.0
+version: 0.0.1
+status: draft

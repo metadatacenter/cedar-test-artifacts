@@ -1,0 +1,8 @@
+type: duration-field
+name: Procedure duration
+description: Record the procedure duration.
+datatype: xsd:duration
+minValue: PT0S
+coarsestGranularity: hour
+finestGranularity: minute
+default: PT0S

@@ -1,0 +1,10 @@
+type: value-constraint
+name: Collection time rules
+description: Shared rules for collection time.
+datatype: xsd:time
+granularity: minute
+timezoneEnabled: true
+id: https://repo.metadatacenter.org/value-constraints/40000000-0000-4000-8000-000000000048
+modelVersion: 1.7.0
+version: 1.0.0
+status: published

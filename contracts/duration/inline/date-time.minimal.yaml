@@ -1,0 +1,7 @@
+type: temporal-field
+name: Collection timestamp
+description: Record the collection timestamp.
+datatype: xsd:dateTime
+granularity: second
+timezoneEnabled: false
+inputTimeFormat: 24h

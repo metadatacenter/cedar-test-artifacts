@@ -1,0 +1,8 @@
+type: value-constraint
+name: Procedure duration rules
+description: Shared rules for procedure duration.
+datatype: xsd:duration
+minValue: PT0S
+coarsestGranularity: hour
+finestGranularity: minute
+id: https://repo.metadatacenter.org/value-constraints/40000000-0000-4000-8000-000000000042

@@ -1,0 +1,6 @@
+type: value-constraint
+name: Observation window rules
+description: Shared rules for observation window.
+datatype: xsd:duration
+minValue: PT1H
+maxValue: PT2H

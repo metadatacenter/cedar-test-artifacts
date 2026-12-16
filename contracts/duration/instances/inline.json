@@ -1,0 +1,120 @@
+{
+  "@context": {
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "pav": "http://purl.org/pav/",
+    "schema": "http://schema.org/",
+    "oslc": "http://open-services.net/ns/core#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "rdfs:label": {
+      "@type": "xsd:string"
+    },
+    "schema:isBasedOn": {
+      "@type": "@id"
+    },
+    "schema:name": {
+      "@type": "xsd:string"
+    },
+    "schema:description": {
+      "@type": "xsd:string"
+    },
+    "pav:derivedFrom": {
+      "@type": "@id"
+    },
+    "pav:createdOn": {
+      "@type": "xsd:dateTime"
+    },
+    "pav:createdBy": {
+      "@type": "@id"
+    },
+    "pav:lastUpdatedOn": {
+      "@type": "xsd:dateTime"
+    },
+    "oslc:modifiedBy": {
+      "@type": "@id"
+    },
+    "skos:notation": {
+      "@type": "xsd:string"
+    },
+    "Visit": "https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000503",
+    "Treatment offset": "https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000504"
+  },
+  "schema:isBasedOn": "https://repo.metadatacenter.org/templates/40000000-0000-4000-8000-000000000500",
+  "schema:name": "Study record",
+  "schema:description": "Two visits.",
+  "pav:createdOn": "2026-12-16T00:00:00Z",
+  "pav:createdBy": null,
+  "pav:lastUpdatedOn": null,
+  "oslc:modifiedBy": null,
+  "@id": "https://repo.metadatacenter.org/template-instances/40000000-0000-4000-8000-000000000500",
+  "Visit": [
+    {
+      "@context": {
+        "Procedure duration": "https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000500",
+        "Collection time": "https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000501",
+        "Collection timestamp": "https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000502"
+      },
+      "@id": "https://repo.metadatacenter.org/template-element-instances/40000000-0000-4000-8000-000000000500",
+      "Procedure duration": [
+        {
+          "@type": "xsd:duration",
+          "@value": "P1DT2H"
+        },
+        {
+          "@type": "xsd:duration",
+          "@value": "PT1H30M"
+        }
+      ],
+      "Collection time": [
+        {
+          "@type": "xsd:time",
+          "@value": "14:35:00"
+        },
+        {
+          "@type": "xsd:time",
+          "@value": "14:35:00-08:00"
+        }
+      ],
+      "Collection timestamp": [
+        {
+          "@type": "xsd:dateTime",
+          "@value": "2024-02-29T14:35:12"
+        }
+      ]
+    },
+    {
+      "@context": {
+        "Procedure duration": "https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000500",
+        "Collection time": "https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000501",
+        "Collection timestamp": "https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000502"
+      },
+      "@id": "https://repo.metadatacenter.org/template-element-instances/40000000-0000-4000-8000-000000000501",
+      "Procedure duration": [
+        {
+          "@type": "xsd:duration",
+          "@value": "PT0S"
+        },
+        {
+          "@type": "xsd:duration",
+          "@value": "PT90M"
+        }
+      ],
+      "Collection time": [
+        {
+          "@type": "xsd:time",
+          "@value": "14:35:00Z"
+        }
+      ],
+      "Collection timestamp": [
+        {
+          "@type": "xsd:dateTime",
+          "@value": "2024-02-29T14:35:12"
+        }
+      ]
+    }
+  ],
+  "Treatment offset": {
+    "@type": "xsd:duration",
+    "@value": "P42D"
+  }
+}

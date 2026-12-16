@@ -1,0 +1,742 @@
+[
+  {
+    "id": "reverse",
+    "input": "definitions/duration.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/finestGranularity",
+      "value": "day"
+    },
+    "stage": "rules",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "week",
+    "input": "definitions/duration.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/coarsestGranularity",
+      "value": "week"
+    },
+    "stage": "schema",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "temporal",
+    "input": "definitions/duration.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/granularity",
+      "value": "minute"
+    },
+    "stage": "schema",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "duration-zone",
+    "input": "definitions/duration.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/timezoneEnabled",
+      "value": false
+    },
+    "stage": "schema",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "number",
+    "input": "definitions/duration.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/minValue",
+      "value": 0
+    },
+    "stage": "schema",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "bad-limit",
+    "input": "definitions/duration.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/maxValue",
+      "value": "PT1.5H"
+    },
+    "stage": "rules",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "local-default",
+    "input": "definitions/duration.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/defaultValue",
+      "value": "PT0S"
+    },
+    "stage": "schema",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "local-required",
+    "input": "definitions/duration.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/requiredValue",
+      "value": true
+    },
+    "stage": "schema",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "wrong-family",
+    "input": "definitions/duration.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/datatype",
+      "value": "xsd:time"
+    },
+    "stage": "schema",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "bounds",
+    "input": "definitions/window.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/maxValue",
+      "value": "PT59M"
+    },
+    "stage": "rules",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "incomparable",
+    "input": "definitions/calendar.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/minValue",
+      "value": "P30D"
+    },
+    "stage": "rules",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "inline-negative",
+    "input": "inline/duration.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/defaultValue",
+      "value": "-P2D"
+    },
+    "stage": "rules",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "inline-bad",
+    "input": "inline/offset.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/defaultValue",
+      "value": "P6W"
+    },
+    "stage": "rules",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "inline-inexact",
+    "input": "inline/minutes.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/defaultValue",
+      "value": "PT30S"
+    },
+    "stage": "rules",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "inline-uncertain",
+    "input": "inline/calendar.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/defaultValue",
+      "value": "P30D"
+    },
+    "stage": "rules",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "inline-late",
+    "input": "inline/window.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/defaultValue",
+      "value": "PT121M"
+    },
+    "stage": "rules",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "inline-precision",
+    "input": "inline/time.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/defaultValue",
+      "value": "14:35:12"
+    },
+    "stage": "rules",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "inline-zone",
+    "input": "inline/date-time.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/defaultValue",
+      "value": "2024-02-29T14:35:00Z"
+    },
+    "stage": "rules",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "inline-clock",
+    "input": "inline/duration.json",
+    "change": {
+      "op": "add",
+      "path": "/_ui/inputTimeFormat",
+      "value": "24h"
+    },
+    "stage": "schema",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "bound-negative",
+    "input": "bound/duration.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/defaultValue",
+      "value": "-P2D"
+    },
+    "stage": "rules",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "bound-bad",
+    "input": "bound/offset.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/defaultValue",
+      "value": "P6W"
+    },
+    "stage": "rules",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "bound-inexact",
+    "input": "bound/minutes.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/defaultValue",
+      "value": "PT30S"
+    },
+    "stage": "rules",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "bound-uncertain",
+    "input": "bound/calendar.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/defaultValue",
+      "value": "P30D"
+    },
+    "stage": "rules",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "bound-late",
+    "input": "bound/window.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/defaultValue",
+      "value": "PT121M"
+    },
+    "stage": "rules",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "bound-precision",
+    "input": "bound/time.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/defaultValue",
+      "value": "14:35:12"
+    },
+    "stage": "rules",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "bound-zone",
+    "input": "bound/date-time.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/defaultValue",
+      "value": "2024-02-29T14:35:00Z"
+    },
+    "stage": "rules",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "bound-clock",
+    "input": "bound/duration.json",
+    "change": {
+      "op": "add",
+      "path": "/_ui/inputTimeFormat",
+      "value": "24h"
+    },
+    "stage": "schema",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "invalid-hour",
+    "input": "definitions/date.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/granularity",
+      "value": "hour"
+    },
+    "stage": "schema",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "invalid-day",
+    "input": "definitions/time.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/granularity",
+      "value": "day"
+    },
+    "stage": "schema",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "invalid-minute",
+    "input": "definitions/date-time-day.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/granularity",
+      "value": "month"
+    },
+    "stage": "schema",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "date-zone",
+    "input": "definitions/date.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/timezoneEnabled",
+      "value": false
+    },
+    "stage": "schema",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "missing-zone",
+    "input": "definitions/time.json",
+    "change": {
+      "op": "remove",
+      "path": "/_valueConstraints/timezoneEnabled"
+    },
+    "stage": "schema",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "string-zone",
+    "input": "definitions/time.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/timezoneEnabled",
+      "value": "true"
+    },
+    "stage": "schema",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "endpoint",
+    "input": "definitions/time.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/finestGranularity",
+      "value": "minute"
+    },
+    "stage": "schema",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "mixed",
+    "input": "bound/duration.yaml",
+    "change": {
+      "op": "add",
+      "path": "/minValue",
+      "value": "PT0S"
+    },
+    "stage": "schema",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "override",
+    "input": "bound/time.yaml",
+    "change": {
+      "op": "add",
+      "path": "/granularity",
+      "value": "second"
+    },
+    "stage": "compare",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "alias-conflict",
+    "input": "inline/time.yaml",
+    "change": {
+      "op": "add",
+      "path": "/inputTimeZone",
+      "value": false
+    },
+    "stage": "compare",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "alias-equal",
+    "input": "inline/time.yaml",
+    "change": {
+      "op": "add",
+      "path": "/inputTimeZone",
+      "value": true
+    },
+    "stage": "normalize",
+    "valid": true,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "temporalGranularity-equal",
+    "input": "bound/time.json",
+    "change": {
+      "op": "add",
+      "path": "/_ui/temporalGranularity",
+      "value": "minute"
+    },
+    "stage": "normalize",
+    "valid": true,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "temporalGranularity-conflict",
+    "input": "bound/time.json",
+    "change": {
+      "op": "add",
+      "path": "/_ui/temporalGranularity",
+      "value": "second"
+    },
+    "stage": "compare",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "temporalGranularity-forged",
+    "input": "bound/time.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/temporalGranularity",
+      "value": "second"
+    },
+    "stage": "compare",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "timezoneEnabled-equal",
+    "input": "bound/time.json",
+    "change": {
+      "op": "add",
+      "path": "/_ui/timezoneEnabled",
+      "value": true
+    },
+    "stage": "normalize",
+    "valid": true,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "timezoneEnabled-conflict",
+    "input": "bound/time.json",
+    "change": {
+      "op": "add",
+      "path": "/_ui/timezoneEnabled",
+      "value": false
+    },
+    "stage": "compare",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "timezoneEnabled-forged",
+    "input": "bound/time.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/timezoneEnabled",
+      "value": false
+    },
+    "stage": "compare",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "snapshot",
+    "input": "bound/duration.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/minValue",
+      "value": "-PT1H"
+    },
+    "stage": "compare",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "wrong-reference",
+    "input": "bound/duration.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraintRef",
+      "value": {
+        "id": "https://repo.metadatacenter.org/value-constraints/40000000-0000-4000-8000-000000000048",
+        "version": "1.0.0"
+      }
+    },
+    "stage": "compare",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "unresolved",
+    "input": "bound/duration.yaml",
+    "change": {
+      "op": "add",
+      "path": "/constraint/id",
+      "value": "https://repo.metadatacenter.org/value-constraints/40000000-0000-4000-8000-000000000999"
+    },
+    "stage": "resolve",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "wrong-version",
+    "input": "bound/time.yaml",
+    "change": {
+      "op": "add",
+      "path": "/constraint/version",
+      "value": "2.0.0"
+    },
+    "stage": "resolve",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "downgrade",
+    "input": "bound/time.json",
+    "change": {
+      "op": "remove",
+      "path": "/_valueConstraintRef"
+    },
+    "stage": "update",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "downgrade-parent",
+    "input": "trees/bound-template.json",
+    "change": {
+      "op": "add",
+      "path": "/schema:schemaVersion",
+      "value": "1.6.0"
+    },
+    "stage": "update",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "nested-forgery",
+    "input": "trees/bound-template.json",
+    "change": {
+      "op": "add",
+      "path": "/properties/Visit/items/properties/Procedure duration/items/_valueConstraints/finestGranularity",
+      "value": "second"
+    },
+    "stage": "compare",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "inline-absent",
+    "input": "../value-constraints/inline/time.json",
+    "change": {
+      "op": "remove",
+      "path": "/_ui/timezoneEnabled"
+    },
+    "stage": "preserve",
+    "valid": true,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "bound-absent",
+    "input": "../value-constraints/bound/time.json",
+    "change": {
+      "op": "remove",
+      "path": "/_ui/timezoneEnabled"
+    },
+    "stage": "preserve",
+    "valid": true,
+    "canSave": true,
+    "serverWrite": "accept"
+  },
+  {
+    "id": "duration-timezone",
+    "input": "inline/duration.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/timezoneEnabled",
+      "value": false
+    },
+    "stage": "schema",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "duration-granularity",
+    "input": "inline/duration.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/temporalGranularity",
+      "value": "minute"
+    },
+    "stage": "schema",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "field-datatype",
+    "input": "inline/duration.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/datatype",
+      "value": "xsd:duration"
+    },
+    "stage": "schema",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  },
+  {
+    "id": "wrong-default",
+    "input": "inline/duration.json",
+    "change": {
+      "op": "add",
+      "path": "/_valueConstraints/defaultValue",
+      "value": 0
+    },
+    "stage": "schema",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
+  }
+]

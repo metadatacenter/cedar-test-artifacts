@@ -1,0 +1,6 @@
+type: duration-field
+name: Calendar limit
+description: Record the calendar limit.
+datatype: xsd:duration
+maxValue: P1M
+default: P27D

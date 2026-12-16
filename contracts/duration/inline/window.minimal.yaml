@@ -1,0 +1,7 @@
+type: duration-field
+name: Observation window
+description: Record the observation window.
+datatype: xsd:duration
+minValue: PT1H
+maxValue: PT2H
+default: PT60M

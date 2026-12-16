@@ -1,0 +1,58 @@
+type: template
+name: Study
+description: Record study visits.
+children:
+  - key: Visit
+    type: element
+    name: Visit
+    description: Record one visit.
+    children:
+      - key: Procedure duration
+        type: duration-field
+        name: Procedure duration
+        description: Record the procedure duration.
+        datatype: xsd:duration
+        minValue: PT0S
+        coarsestGranularity: hour
+        finestGranularity: minute
+        default: PT0S
+        configuration:
+          required: true
+          multiple: true
+          minItems: 1
+          maxItems: 4
+      - key: Collection time
+        type: temporal-field
+        name: Collection time
+        description: Record the collection time.
+        datatype: xsd:time
+        granularity: minute
+        timezoneEnabled: true
+        inputTimeFormat: 24h
+        configuration:
+          multiple: true
+          minItems: 1
+          maxItems: 4
+      - key: Collection timestamp
+        type: temporal-field
+        name: Collection timestamp
+        description: Record the collection timestamp.
+        datatype: xsd:dateTime
+        granularity: second
+        timezoneEnabled: false
+        inputTimeFormat: 24h
+        configuration:
+          multiple: true
+          minItems: 1
+          maxItems: 4
+    configuration:
+      multiple: true
+      minItems: 1
+      maxItems: 4
+  - key: Treatment offset
+    type: duration-field
+    name: Treatment offset
+    description: Record the treatment offset.
+    datatype: xsd:duration
+    default: -P2D
+id: https://repo.metadatacenter.org/templates/40000000-0000-4000-8000-000000000500

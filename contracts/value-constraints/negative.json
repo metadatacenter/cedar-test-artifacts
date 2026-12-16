@@ -324,7 +324,7 @@
     "change": {
       "op": "add",
       "path": "/_valueConstraints/granularity",
-      "value": "day"
+      "value": "hour"
     },
     "expected": "reject"
   },

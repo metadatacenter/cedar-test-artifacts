@@ -1,0 +1,5 @@
+type: value-constraint
+name: Calendar limit rules
+description: Shared rules for calendar limit.
+datatype: xsd:duration
+maxValue: P1M

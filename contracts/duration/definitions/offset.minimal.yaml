@@ -1,0 +1,4 @@
+type: value-constraint
+name: Treatment offset rules
+description: Shared rules for treatment offset.
+datatype: xsd:duration

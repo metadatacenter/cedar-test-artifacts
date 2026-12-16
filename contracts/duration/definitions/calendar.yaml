@@ -1,0 +1,9 @@
+type: value-constraint
+name: Calendar limit rules
+description: Shared rules for calendar limit.
+datatype: xsd:duration
+maxValue: P1M
+id: https://repo.metadatacenter.org/value-constraints/40000000-0000-4000-8000-000000000045
+modelVersion: 1.7.0
+version: 1.0.0
+status: published

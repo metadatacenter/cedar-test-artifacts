@@ -1,0 +1,86 @@
+type: template
+name: Study
+description: Record study visits.
+id: https://repo.metadatacenter.org/templates/40000000-0000-4000-8000-000000000600
+modelVersion: 1.7.0
+version: 0.0.1
+status: draft
+children:
+  - key: Visit
+    type: element
+    name: Visit
+    description: Record one visit.
+    id: https://repo.metadatacenter.org/template-elements/40000000-0000-4000-8000-000000000600
+    modelVersion: 1.7.0
+    version: 0.0.1
+    status: draft
+    children:
+      - key: Procedure duration
+        type: duration-field
+        name: Procedure duration
+        description: Record the procedure duration.
+        constraint:
+          id: https://repo.metadatacenter.org/value-constraints/40000000-0000-4000-8000-000000000042
+          version: 1.2.2
+        default: PT90M
+        id: https://repo.metadatacenter.org/template-fields/40000000-0000-4000-8000-000000000242
+        modelVersion: 1.7.0
+        version: 0.0.1
+        status: draft
+        configuration:
+          propertyIri: https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000600
+          required: true
+          multiple: true
+          minItems: 1
+          maxItems: 4
+      - key: Collection time
+        type: temporal-field
+        name: Collection time
+        description: Record the collection time.
+        constraint:
+          id: https://repo.metadatacenter.org/value-constraints/40000000-0000-4000-8000-000000000048
+          version: 1.0.0
+        inputTimeFormat: 24h
+        id: https://repo.metadatacenter.org/template-fields/40000000-0000-4000-8000-000000000248
+        modelVersion: 1.7.0
+        version: 0.0.1
+        status: draft
+        configuration:
+          propertyIri: https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000601
+          multiple: true
+          minItems: 1
+          maxItems: 4
+      - key: Collection timestamp
+        type: temporal-field
+        name: Collection timestamp
+        description: Record the collection timestamp.
+        constraint:
+          id: https://repo.metadatacenter.org/value-constraints/40000000-0000-4000-8000-000000000049
+          version: 1.0.0
+        inputTimeFormat: 24h
+        id: https://repo.metadatacenter.org/template-fields/40000000-0000-4000-8000-000000000249
+        modelVersion: 1.7.0
+        version: 0.0.1
+        status: draft
+        configuration:
+          propertyIri: https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000602
+          multiple: true
+          minItems: 1
+          maxItems: 4
+    configuration:
+      propertyIri: https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000603
+      multiple: true
+      minItems: 1
+      maxItems: 4
+  - key: Treatment offset
+    type: duration-field
+    name: Treatment offset
+    description: Record the treatment offset.
+    datatype: xsd:duration
+    default: -P2D
+    id: https://repo.metadatacenter.org/template-fields/40000000-0000-4000-8000-000000000143
+    modelVersion: 1.6.0
+    version: 0.0.1
+    status: draft
+    configuration:
+      propertyIri: https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000604

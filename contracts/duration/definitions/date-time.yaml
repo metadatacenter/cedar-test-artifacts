@@ -1,0 +1,10 @@
+type: value-constraint
+name: Collection timestamp rules
+description: Shared rules for collection timestamp.
+datatype: xsd:dateTime
+granularity: second
+timezoneEnabled: false
+id: https://repo.metadatacenter.org/value-constraints/40000000-0000-4000-8000-000000000049
+modelVersion: 1.7.0
+version: 1.0.0
+status: published
