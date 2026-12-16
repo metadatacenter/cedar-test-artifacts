@@ -15,7 +15,7 @@ Run from the corpus repository. Use a Java 17 artifact-library JAR with dependen
 
 ```bash
 coverage=contracts/value-constraints/coverage
-jar="$CEDAR_HOME/cedar-artifact-library/target/cedar-artifact-library-3.0.9-SNAPSHOT-jar-with-dependencies.jar"
+jar="$CEDAR_HOME/cedar-artifact-library/target/cedar-artifact-library-3.0.10-SNAPSHOT-jar-with-dependencies.jar"
 entry="$CEDAR_HOME/cedar-model-typescript-library/dist/index.js"
 bridges="$CEDAR_HOME/cedar-development/ops/artifacts/bridges"
 node "$coverage/../check.cjs"

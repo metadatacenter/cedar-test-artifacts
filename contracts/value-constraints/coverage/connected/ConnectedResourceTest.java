@@ -43,11 +43,14 @@ class ConnectedResourceTest {
   private static final com.sun.net.httpserver.HttpServer TERMINOLOGY;
   private static final String HASH = "a".repeat(64);
   private static volatile boolean unavailable = true;
+  private static final java.util.concurrent.atomic.AtomicInteger terminologyCalls =
+      new java.util.concurrent.atomic.AtomicInteger();
   static {
     String port;
     try {
       TERMINOLOGY = com.sun.net.httpserver.HttpServer.create(new java.net.InetSocketAddress("127.0.0.1", 0), 0);
       TERMINOLOGY.createContext("/", exchange -> {
+        terminologyCalls.incrementAndGet();
         String route = exchange.getRequestURI().toString();
         boolean floating = route.equals("/versions/current?source_acronym=CL");
         boolean known = floating || route.equals("/bioportal/ontologies/CL/versions");
@@ -89,6 +92,10 @@ class ConnectedResourceTest {
     authHeader = TestAuthUtil.getTestUser1AuthHeader(cedarConfig);
     EmbeddedCedarNeo4j.seed(cedarConfig);
 
+    AbstractResourceServerResource.injectArtifactDeletionCompletionService(
+        new org.metadatacenter.cedar.resource.deletion.ArtifactDeletionCompletionService(cedarConfig,
+            org.metadatacenter.bridge.CedarDataServices.getInstance().getNeoUserService(),
+            new NoOpNodeIndexingService(cedarConfig)));
     AbstractResourceServerResource.injectServices(
         new NoOpNodeIndexingService(cedarConfig),
         new IndexUtils(cedarConfig).getNodeSearchingService(),
@@ -192,7 +199,9 @@ class ConnectedResourceTest {
     var spoof = (ObjectNode)changed.deepCopy();
     spoof.put("bibo:status", "bibo:published");
     request("PUT", path, authHeader, JSON, spoof.toString(), JSON, next, 400, 409, 422);
-    request("DELETE", path, authHeader, JSON, null, JSON, next, 409);
+    request("DELETE", path, authHeader, JSON, null, JSON, null, 428);
+    request("DELETE", path, authHeader, JSON, null, JSON, etag, 412);
+    request("DELETE", path, other, JSON, null, JSON, next, 403, 404);
     var saved = request("GET", path, authHeader, JSON, null, JSON, null, 200);
     Assertions.assertEquals("New description", JsonMapper.STRICT_MAPPER.readTree(saved.body()).path("schema:description").asText());
     for (String suffix : List.of("", "?compact=true", "/download", "?format=yaml")) {
@@ -207,6 +216,10 @@ class ConnectedResourceTest {
     request("PUT", path, authHeader, YAML, full.body().replace("New description", "From YAML"), JSON, fullTag, 200);
     var again = request("GET", path, authHeader, JSON, null, JSON, null, 200);
     Assertions.assertEquals("From YAML", JsonMapper.STRICT_MAPPER.readTree(again.body()).path("schema:description").asText());
+    request("POST", "/artifact-validations/value-constraint", authHeader, YAML, body, JSON, null, 200);
+    var conversion = request("POST", "/artifact-conversions?format=yaml", authHeader, JSON,
+        request("GET", path, authHeader, JSON, null, JSON, null, 200).body(), YAML, null, 200);
+    Assertions.assertTrue(conversion.body().contains("value-constraint"));
     String publication = path + "/publication";
     String publish = "{\"newVersion\":\"1.2.2\"}";
     String finalTag = again.headers().firstValue("ETag").orElseThrow();
@@ -243,8 +256,27 @@ class ConnectedResourceTest {
     Assertions.assertEquals(16, snapshot.at("/_valueConstraints/maxLength").asInt());
     Assertions.assertEquals("Study identifier", snapshot.path("schema:name").asText());
     String fieldPath = "/template-fields/" + URLEncoder.encode(snapshot.path("@id").asText(), StandardCharsets.UTF_8);
+    String copyField = JsonMapper.STRICT_MAPPER.createObjectNode().put("@id", snapshot.path("@id").asText())
+        .put("targetFolderId", TestAuthUtil.getTestUser2(cedarConfig).getHomeFolderId())
+        .put("nameTemplate", "Copy of {{name}}").toString();
+    String copyCommand = "/command/copy-artifact-to-folder";
+    var clone = request("POST", copyCommand, other, JSON, copyField, JSON, null, 201);
+    String cloneId = JsonMapper.STRICT_MAPPER.readTree(clone.body()).path("@id").asText();
+    Assertions.assertNotEquals(snapshot.path("@id").asText(), cloneId);
+    var cloneGet = request("GET", "/template-fields/" + URLEncoder.encode(cloneId, StandardCharsets.UTF_8),
+        other, JSON, null, JSON, null, 200);
+    JsonNode clonedField = JsonMapper.STRICT_MAPPER.readTree(cloneGet.body());
+    Assertions.assertEquals(snapshot.path("_valueConstraintRef"), clonedField.path("_valueConstraintRef"));
+    Assertions.assertEquals(snapshot.path("_valueConstraints"), clonedField.path("_valueConstraints"));
+    request("POST", "/artifact-validations/field", other, YAML, yamlBinding, JSON, null, 200);
+    String convert = "/artifact-conversions?format=yaml";
+    var boundYaml = request("POST", convert, other, JSON, snapshot.toString(), YAML, null, 200);
+    Assertions.assertTrue(boundYaml.body().contains("constraint:") && boundYaml.body().contains(id));
     request("PUT", acl, authHeader, JSON, grants(false), JSON,
         granted.headers().firstValue("ETag").orElseThrow(), 200);
+    request("POST", copyCommand, other, JSON, copyField, JSON, null, 403);
+    request("POST", "/artifact-validations/field", other, YAML, yamlBinding, JSON, null, 403);
+    request("POST", convert, other, JSON, snapshot.toString(), YAML, null, 403);
     request("POST", "/template-fields", other, JSON, snapshot.toString(), JSON, null, 403);
     var fieldRead = request("GET", fieldPath, other, JSON, null, JSON, null, 200);
     String fieldTag = fieldRead.headers().firstValue("ETag").orElseThrow();
@@ -283,11 +315,114 @@ class ConnectedResourceTest {
     Assertions.assertEquals(snapshot.path("_valueConstraintRef"), kept.path("_valueConstraintRef"));
     Assertions.assertEquals(snapshot.path("_valueConstraints"), kept.path("_valueConstraints"));
     Assertions.assertEquals("Another edit", kept.path("schema:description").asText());
+    var protectedRevision = request("GET", path, authHeader, JSON, null, JSON, null, 200);
+    var blocked = request("DELETE", path, authHeader, JSON, null, JSON,
+        protectedRevision.headers().firstValue("ETag").orElseThrow(), 409);
+    Assertions.assertFalse(blocked.body().contains("Study identifier"));
+    Assertions.assertFalse(blocked.body().contains("/template-fields/"));
+    request("GET", path, authHeader, JSON, null, JSON, null, 200);
+    checkCopy(nextId);
+    testExplicitCodesWithoutTerminology();
     String branchId = testReleasePins(publish);
     testMixedTemplate(id, branchId, other);
     var json = ArtifactYamlTranscoder.yamlToJsonString(body.replace("Specimen identifier","Second constraint"),
         CedarResourceType.VALUE_CONSTRAINT);
-    request("POST", ROOT, authHeader, JSON, json, YAML, null, 201);
+    var unused = request("POST", ROOT, authHeader, JSON, json, JSON, null, 201);
+    String unusedId = JsonMapper.STRICT_MAPPER.readTree(unused.body()).path("@id").asText();
+    String unusedPath = ROOT + "/" + URLEncoder.encode(unusedId, StandardCharsets.UTF_8);
+    request("GET", unusedPath, authHeader, JSON, null, YAML, null, 200);
+    request("DELETE", unusedPath, authHeader, JSON, null, JSON,
+        unused.headers().firstValue("ETag").orElseThrow(), 204);
+    request("GET", unusedPath, authHeader, JSON, null, JSON, null, 404, 403);
+  }
+
+  // Two distinct permissible values can share a label. Their identities belong to the source domain.
+  private static void testExplicitCodesWithoutTerminology() throws Exception {
+    int calls = terminologyCalls.get();
+    String domain = """
+        type: value-constraint
+        name: Synthetic coded domain
+        description: Two independent codes sharing one label.
+        datatype: iri
+        values:
+          - type: class
+            sourceAcronym: LOCAL
+            termIri: https://example.org/domain/41/code/01
+            termType: value
+            termLabel: Unknown
+          - type: class
+            sourceAcronym: LOCAL
+            termIri: https://example.org/domain/41/code/02
+            termType: value
+            termLabel: Unknown
+        """;
+    var draft = request("POST", ROOT, authHeader, YAML, domain, JSON, null, 201);
+    String id = JsonMapper.STRICT_MAPPER.readTree(draft.body()).path("@id").asText();
+    String target = ROOT + "/" + URLEncoder.encode(id, StandardCharsets.UTF_8);
+    request("PATCH", target + "/publication", authHeader, JSON, "{\"newVersion\":\"1.0.0\"}", JSON,
+        draft.headers().firstValue("ETag").orElseThrow(), 200);
+    var published = request("GET", target, authHeader, JSON, null, JSON, null, 200);
+    String tag = published.headers().firstValue("ETag").orElseThrow();
+    JsonNode definition = JsonMapper.STRICT_MAPPER.readTree(published.body());
+    var values = definition.at("/_valueConstraints/values");
+    Assertions.assertEquals(2, values.size());
+    for (JsonNode value : values) Assertions.assertFalse(value.has("version"));
+    var consumers = new java.util.LinkedHashMap<String, String>();
+    for (String name : List.of("Enrollment response", "Follow-up response")) {
+      String field = """
+          type: controlled-term-field
+          name: %s
+          description: An independently named question.
+          constraint:
+            id: %s
+            version: 1.0.0
+          """.formatted(name, id);
+      var created = request("POST", "/template-fields", authHeader, YAML, field, JSON, null, 201);
+      JsonNode bound = JsonMapper.STRICT_MAPPER.readTree(created.body());
+      consumers.put("/template-fields/" + URLEncoder.encode(bound.path("@id").asText(), StandardCharsets.UTF_8),
+          created.headers().firstValue("ETag").orElseThrow());
+      Assertions.assertEquals(name, bound.path("schema:name").asText());
+      Assertions.assertEquals(id, bound.at("/_valueConstraintRef/id").asText());
+      Assertions.assertEquals("1.0.0", bound.at("/_valueConstraintRef/version").asText());
+      var codes = bound.at("/_valueConstraints/classes");
+      Assertions.assertEquals(2, codes.size());
+      for (int i = 0; i < codes.size(); i++) {
+        Assertions.assertEquals("https://example.org/domain/41/code/0" + (i + 1), codes.get(i).path("uri").asText());
+        Assertions.assertEquals("Unknown", codes.get(i).path("label").asText());
+        Assertions.assertFalse(codes.get(i).has("version"));
+      }
+    }
+    Assertions.assertEquals(2, consumers.size());
+    for (var consumer : consumers.entrySet()) {
+      request("DELETE", target, authHeader, JSON, null, JSON, tag, 409);
+      request("DELETE", consumer.getKey(), authHeader, JSON, null, JSON, consumer.getValue(), 204);
+    }
+    request("DELETE", target, authHeader, JSON, null, JSON, tag, 204);
+    request("GET", target, authHeader, JSON, null, JSON, null, 404);
+    Assertions.assertEquals(calls, terminologyCalls.get(), "An explicit list should require no terminology requests");
+  }
+
+  private static void checkCopy(String source) throws Exception {
+    String command = "/command/copy-artifact-to-folder";
+    var copy = JsonMapper.STRICT_MAPPER.createObjectNode().put("@id", source)
+        .put("targetFolderId", TestAuthUtil.getTestUser1(cedarConfig).getHomeFolderId())
+        .put("nameTemplate", "Independent {{name}}");
+    String chosen = cedarConfig.getLinkedDataUtil().buildNewLinkedDataId(CedarResourceType.VALUE_CONSTRAINT);
+    for (boolean specifyId : List.of(false, true)) {
+      if (specifyId) copy.put("copyId", chosen);
+      var result = request("POST", command, authHeader, JSON, copy.toString(), JSON, null, 201);
+      String id = JsonMapper.STRICT_MAPPER.readTree(result.body()).path("@id").asText();
+      if (specifyId) Assertions.assertEquals(chosen, id);
+      Assertions.assertNotEquals(source, id);
+      String path = ROOT + "/" + URLEncoder.encode(id, StandardCharsets.UTF_8);
+      var get = request("GET", path, authHeader, JSON, null, JSON, null, 200);
+      var draft = JsonMapper.STRICT_MAPPER.readTree(get.body());
+      Assertions.assertEquals("0.0.1", draft.path("pav:version").asText());
+      Assertions.assertEquals("bibo:draft", draft.path("bibo:status").asText());
+      Assertions.assertFalse(draft.hasNonNull("pav:previousVersion"));
+      Assertions.assertEquals(source, draft.path("pav:derivedFrom").asText());
+      if (specifyId) request("POST", command, authHeader, JSON, copy.toString(), JSON, null, 409);
+    }
   }
 
   private static String testReleasePins(String publish) throws Exception {

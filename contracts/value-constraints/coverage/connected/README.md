@@ -14,10 +14,15 @@ The two Dropwizard applications run in separate JVMs. The resource server uses t
 
 - A minimal YAML draft gets its own identity and version. JSON, full and compact YAML, file downloads and a subsequent YAML edit exercise the real serialization paths.
 - The owner and a second user take different paths through the same routes. Private reads, wrong-kind selectors, grants, viewer rights, stale permission revisions and revocation are checked. An old cache tag gives no access after revocation.
-- A stale update, publication by ordinary replacement and premature deletion are rejected. A later read confirms the stored state.
+- The server rejects stale writes, publication by ordinary replacement and deletion without a current tag. Reads confirm the saved state.
+- The public validation and conversion routes handle a standalone definition and a bound field. Revoking access blocks a new validation, conversion or copy that depends on the hidden revision.
+- A copy starts its own series as a `0.0.1` draft. The check covers server-generated and caller-specified identities. Copying a bound field preserves the exact revision and effective rules while the caller has access.
 - The owner publishes a definition, creates a successor and publishes it. The consuming field keeps its earlier revision and rules.
 - The second user binds a readable revision, loses source access, then edits the consuming field in JSON and YAML. New uses, altered rule snapshots, silent detachment, mismatched versions and inaccessible references must fail.
+- Two differently named fields reuse one explicit coded list. Two codes share a label and retain their separate IRIs. The test counts terminology requests from creation through publication, binding and deletion and requires zero. Deletion returns 409 while either field survives and succeeds after both are removed. A refusal discloses no referring field name or identifier.
 - A failed terminology lookup leaves both the draft and ETag intact. Retrying pins a floating branch or verifies a historical pin.
 - A repeated element exercises two text fields bound to the same revision, a repeated decimal field, a controlled-term branch and an inline field. The test checks the stored rules and refuses a tampered nested update.
+
+The explicit list is a synthetic prerequisite for direct imports. The check does not run the caDSR importer or test answer entry.
 
 This check uses synthetic fixtures. It does not test a running deployment, Keycloak, live search indexing, a release upgrade, browser interactions or cross-language snapshot agreement.
