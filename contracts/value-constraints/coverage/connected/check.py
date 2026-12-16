@@ -15,7 +15,7 @@ LIBRARIES = [
 ]
 
 
-def stage(work, sources, component):
+def stage(work, sources, component, cadsr):
     folder = work / component
     name = f'cedar-{component}-server'
     modules = LIBRARIES + [name]
@@ -37,6 +37,16 @@ def stage(work, sources, component):
     if not java.is_dir():
         raise RuntimeError(f'Missing {component} server test support')
     shutil.copyfile(HERE / (suite + '.java'), java / (suite + '.java'))
+    if component == 'resource' and cadsr is not None:
+        ingestor = cadsr / 'src/main/java/org/metadatacenter/cadsr/ingestor'
+        target = java.parents[2] / 'cadsr/ingestor'
+        for part in ('apply', 'cedar', 'mapping', 'model', 'plan', 'source', 'state'):
+            shutil.copytree(ingestor / 'direct' / part, target / 'direct' / part)
+        (target / 'cde').mkdir()
+        for source in ('CadsrStatus.java', 'CadsrConstants.java'):
+            shutil.copyfile(ingestor / 'cde' / source, target / 'cde' / source)
+        suite = 'ConnectedCadsrTest'
+        shutil.copyfile(HERE / (suite + '.java'), java / (suite + '.java'))
     return ['./mvnw', '-o', '-f', '../pom.xml', '-pl', ':' + name + '-application', '-am',
             '-Dtest=' + suite, '-Dsurefire.failIfNoSpecifiedTests=false', '-Djacoco.skip=true',
             '-Dcedar.config.valueConstraints.definitionWrites=true',
@@ -49,11 +59,12 @@ def start(work, component, args):
                                 stdout=log, stderr=subprocess.STDOUT)
 
 
-def verify(work, component, result):
+def verify(work, component, result, suite=None):
+    suite = suite or f'Connected{component.title()}Test'
     lines = (work / (component + '.log')).read_text(errors='replace').splitlines()
     messages = [line for line in lines if line.startswith('VC HTTP ')]
     proof = any('Tests run: 1, Failures: 0, Errors: 0, Skipped: 0' in line and
-                f'Connected{component.title()}Test' in line for line in lines)
+                suite in line for line in lines)
     if result or not proof or (component == 'resource' and not messages):
         print('\n'.join(messages[-4:] + [line[:450] for line in lines
               if line.startswith(('[ERROR]', 'org.opentest4j.', 'java.lang.'))][:12]))
@@ -66,6 +77,7 @@ def verify(work, component, result):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('sources', type=Path, help='Directory containing the candidate CEDAR repositories')
+    parser.add_argument('--cadsr', type=Path, help='Also check the direct importer from this cedar-cadsr-tools checkout')
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix='cedar-vc-http-') as scratch:
         work = Path(scratch).resolve()
@@ -73,7 +85,7 @@ def main():
         shutil.copyfile(HERE.parent.parent / 'bound/text.json', work / 'bound-text.json')
         shutil.copyfile(HERE.parent.parent / 'definitions/branch.minimal.yaml', work / 'branch.minimal.yaml')
         shutil.copyfile(HERE.parent.parent / 'definitions/numeric.minimal.yaml', work / 'numeric.minimal.yaml')
-        commands = {name: stage(work, args.sources.resolve(), name) for name in ('artifact', 'resource')}
+        commands = {name: stage(work, args.sources.resolve(), name, args.cadsr) for name in ('artifact', 'resource')}
         artifact = start(work, 'artifact', commands['artifact'])
         try:
             end = time.monotonic() + 240
@@ -97,7 +109,7 @@ def main():
                 artifact.wait(timeout=20)
                 raise
         verify(work, 'artifact', artifact_result)
-        verify(work, 'resource', resource_result)
+        verify(work, 'resource', resource_result, 'ConnectedCadsrTest' if args.cadsr else None)
 
 
 if __name__ == '__main__':

@@ -43,7 +43,7 @@ class ConnectedResourceTest {
   private static final com.sun.net.httpserver.HttpServer TERMINOLOGY;
   private static final String HASH = "a".repeat(64);
   private static volatile boolean unavailable = true;
-  private static final java.util.concurrent.atomic.AtomicInteger terminologyCalls =
+  static final java.util.concurrent.atomic.AtomicInteger terminologyCalls =
       new java.util.concurrent.atomic.AtomicInteger();
   static {
     String port;
@@ -77,12 +77,12 @@ class ConnectedResourceTest {
         "CEDAR_OPENSEARCH_REST_PORT", "1"));
   }
 
-  private static final DropwizardTestSupport<ResourceServerConfiguration> SERVER =
+  static final DropwizardTestSupport<ResourceServerConfiguration> SERVER =
       new DropwizardTestSupport<>(ResourceServerApplication.class,
           ResourceHelpers.resourceFilePath("test-config.yml"));
 
   private static CedarConfig cedarConfig;
-  private static String authHeader;
+  static String authHeader;
 
   @BeforeAll
   public static void oneTimeSetUp() throws Exception {
@@ -128,13 +128,17 @@ class ConnectedResourceTest {
     return response;
   }
 
+  static String createTestFolder(String name) throws Exception {
+    String folder = JsonMapper.STRICT_MAPPER.createObjectNode().put("folderId", TestAuthUtil.getTestUser1(cedarConfig).getHomeFolderId())
+        .put("schema:name", name).put("schema:description", "Synthetic").toString();
+    var root = request("POST", "/folders", authHeader, JSON, folder, JSON, null, 201);
+    return JsonMapper.STRICT_MAPPER.readTree(root.body()).path("@id").asText();
+  }
+
   /** Exercise both services. A new external binding must invalidate a previously safe confirmation. */
   private static void checkRecursiveDeletion(String body, String publish) throws Exception {
     var mapper = JsonMapper.STRICT_MAPPER;
-    String folder = mapper.createObjectNode().put("folderId", TestAuthUtil.getTestUser1(cedarConfig).getHomeFolderId())
-        .put("schema:name", "Disposable constraint folder").put("schema:description", "Synthetic").toString();
-    var root = request("POST", "/folders", authHeader, JSON, folder, JSON, null, 201);
-    String folderId = URLEncoder.encode(mapper.readTree(root.body()).path("@id").asText(), StandardCharsets.UTF_8);
+    String folderId = URLEncoder.encode(createTestFolder("Disposable constraint folder"), StandardCharsets.UTF_8);
     String query = "?folder_id=" + folderId;
     String planPath = "/folders/" + folderId + "/deletion";
     var created = request("POST", ROOT + query, authHeader, YAML,

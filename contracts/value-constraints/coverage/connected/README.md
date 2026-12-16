@@ -27,3 +27,17 @@ The two Dropwizard applications run in separate JVMs. The resource server uses t
 The explicit list is a synthetic prerequisite for direct imports. The check does not run the caDSR importer or test answer entry.
 
 This check uses synthetic fixtures. It does not test a running deployment, Keycloak, live search indexing, a release upgrade, browser interactions or cross-language snapshot agreement.
+
+### Optional direct caDSR import
+
+Pass `--cadsr /path/to/cedar-cadsr-tools` alongside the normal sources directory. The
+check stages the importer classes in the temporary test build. It uses the same two
+loopback services and synthetic credentials. It never reads a real export.
+
+Two coded fields share one definition with distinct codes for the same meaning. A
+numeric and a text field each have their own definition. A fifth, unsupported CDE
+must stay out of the repository. The check repeats the import with the original
+ledger and then with a fresh one. Both repeats must issue zero writes, preserve
+every identifier and make no terminology requests. The last pass publishes a
+new source version with a third code. Both original fields must keep their
+two codes and the original reference.
