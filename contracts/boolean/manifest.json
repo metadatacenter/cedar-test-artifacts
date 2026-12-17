@@ -1,0 +1,130 @@
+{
+  "cases": "cases.json",
+  "matrix": "matrix.json",
+  "negativeCases": "negative.json",
+  "transitions": "transitions.json",
+  "hashes": "hashes.json",
+  "external": ["../duration/definitions/duration"],
+  "artifacts": [
+    { "stem": "definitions/binary", "valid": true, "canSave": true, "serverWrite": "accept" },
+    { "stem": "definitions/binary-draft", "bindable": false, "valid": true, "canSave": true, "serverWrite": "accept" },
+    { "stem": "definitions/attestation", "valid": true, "canSave": true, "serverWrite": "accept" },
+    { "stem": "inline/frozen", "valid": true, "canSave": true, "serverWrite": "accept" },
+    { "stem": "inline/include-drafts", "valid": true, "canSave": true, "serverWrite": "accept" },
+    { "stem": "inline/consent", "valid": true, "canSave": true, "serverWrite": "accept" },
+    { "stem": "bound/frozen", "source": "definitions/binary", "valid": true, "canSave": true, "serverWrite": "accept" },
+    { "stem": "bound/include-drafts", "source": "definitions/binary", "valid": true, "canSave": true, "serverWrite": "accept" },
+    { "stem": "bound/consent", "source": "definitions/binary", "valid": true, "canSave": true, "serverWrite": "accept" },
+    { "stem": "bound/attested", "source": "definitions/attestation", "valid": true, "canSave": true, "serverWrite": "accept" },
+    { "stem": "controls/note", "valid": true, "canSave": true, "serverWrite": "accept" },
+    { "stem": "controls/setting", "valid": true, "canSave": true, "serverWrite": "accept" },
+    {
+      "stem": "trees/inline-element",
+      "source": [
+        { "stem": "inline/frozen", "key": "Frozen before extraction", "property": "710", "repeat": true },
+        { "stem": "inline/include-drafts", "key": "Include draft records", "property": "711", "required": true },
+        { "stem": "inline/consent", "key": "Consent recorded", "property": "712" }
+      ],
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "trees/bound-element",
+      "source": [
+        { "stem": "bound/frozen", "key": "Frozen before extraction", "property": "710", "repeat": true },
+        { "stem": "bound/include-drafts", "key": "Include draft records", "property": "711", "required": true },
+        { "stem": "bound/consent", "key": "Consent recorded", "property": "712" }
+      ],
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "trees/inline-template",
+      "source": [
+        { "stem": "trees/inline-element", "key": "Specimen", "property": "713", "repeat": true },
+        { "stem": "controls/note", "key": "Freezer note", "property": "714" },
+        { "stem": "controls/setting", "key": "Freezer setting", "property": "715" }
+      ],
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "trees/bound-template",
+      "source": [
+        { "stem": "trees/bound-element", "key": "Specimen", "property": "713", "repeat": true },
+        { "stem": "bound/attested", "key": "Protocol attested", "property": "716" },
+        { "stem": "controls/note", "key": "Freezer note", "property": "714" },
+        { "stem": "controls/setting", "key": "Freezer setting", "property": "715" }
+      ],
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "instances/inline",
+      "source": "trees/inline-template",
+      "findings": [],
+      "counts": {
+        "Frozen before extraction": { "true": 1, "false": 1, "unanswered": 1 },
+        "Include draft records": { "true": 1, "false": 2, "unanswered": 0 },
+        "Consent recorded": { "true": 1, "false": 1, "unanswered": 1 }
+      },
+      "rdf": [
+        ["/Specimen/0/Frozen before extraction/0", "true"],
+        ["/Specimen/0/Include draft records", "false"],
+        ["/Specimen/0/Consent recorded", "true"],
+        ["/Specimen/1/Frozen before extraction/0", "false"],
+        ["/Specimen/1/Include draft records", "true"],
+        ["/Specimen/1/Consent recorded", "false"],
+        ["/Specimen/2/Include draft records", "false"]
+      ],
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "instances/bound",
+      "source": "trees/bound-template",
+      "findings": [],
+      "counts": {
+        "Frozen before extraction": { "true": 1, "false": 2, "unanswered": 1 },
+        "Include draft records": { "true": 1, "false": 1, "unanswered": 0 },
+        "Consent recorded": { "true": 1, "false": 0, "unanswered": 1 },
+        "Protocol attested": { "true": 0, "false": 1, "unanswered": 0 }
+      },
+      "rdf": [
+        ["/Specimen/0/Frozen before extraction/0", "false"],
+        ["/Specimen/0/Frozen before extraction/2", "false"],
+        ["/Specimen/0/Include draft records", "false"],
+        ["/Specimen/0/Consent recorded", "true"],
+        ["/Specimen/1/Frozen before extraction/0", "true"],
+        ["/Specimen/1/Include draft records", "true"],
+        ["/Protocol attested", "false"]
+      ],
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "stem": "instances/incomplete",
+      "source": "trees/bound-template",
+      "findings": [["/Specimen/0/Include draft records", "required"]],
+      "counts": {
+        "Frozen before extraction": { "true": 0, "false": 1, "unanswered": 0 },
+        "Include draft records": { "true": 0, "false": 0, "unanswered": 1 },
+        "Consent recorded": { "true": 1, "false": 0, "unanswered": 0 },
+        "Protocol attested": { "true": 0, "false": 0, "unanswered": 1 }
+      },
+      "rdf": [
+        ["/Specimen/0/Frozen before extraction/0", "false"],
+        ["/Specimen/0/Consent recorded", "true"]
+      ],
+      "valid": false,
+      "canSave": true,
+      "serverWrite": "accept"
+    }
+  ]
+}

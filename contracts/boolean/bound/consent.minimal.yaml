@@ -1,0 +1,7 @@
+type: boolean-field
+name: Consent recorded
+description: Was consent recorded for this specimen?
+constraint:
+  id: https://repo.metadatacenter.org/value-constraints/50000000-0000-4000-8000-000000000042
+  version: 1.2.2
+default: true

@@ -1,0 +1,69 @@
+type: template
+name: Specimen study
+description: Specimens and freezer notes.
+children:
+  - key: Specimen
+    type: element
+    name: Specimen
+    description: Record one specimen.
+    children:
+      - key: Frozen before extraction
+        type: boolean-field
+        name: Frozen before extraction
+        description: Was the specimen frozen before extraction?
+        constraint:
+          id: https://repo.metadatacenter.org/value-constraints/50000000-0000-4000-8000-000000000042
+          version: 1.2.2
+        configuration:
+          propertyIri: https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000710
+          multiple: true
+          minItems: 1
+          maxItems: 4
+      - key: Include draft records
+        type: boolean-field
+        name: Include draft records
+        description: Should draft records be included in the export?
+        constraint:
+          id: https://repo.metadatacenter.org/value-constraints/50000000-0000-4000-8000-000000000042
+          version: 1.2.2
+        default: false
+        configuration:
+          propertyIri: https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000711
+          required: true
+      - key: Consent recorded
+        type: boolean-field
+        name: Consent recorded
+        description: Was consent recorded for this specimen?
+        constraint:
+          id: https://repo.metadatacenter.org/value-constraints/50000000-0000-4000-8000-000000000042
+          version: 1.2.2
+        default: true
+        configuration:
+          propertyIri: https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000712
+    configuration:
+      propertyIri: https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000713
+      multiple: true
+      minItems: 1
+      maxItems: 4
+  - key: Protocol attested
+    type: boolean-field
+    name: Protocol attested
+    description: Did the operator attest to the protocol?
+    constraint:
+      id: https://repo.metadatacenter.org/value-constraints/50000000-0000-4000-8000-000000000044
+      version: 1.0.0
+    configuration:
+      propertyIri: https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000716
+  - key: Freezer note
+    type: text-field
+    name: Freezer note
+    description: Note anything unusual about the freezer.
+    configuration:
+      propertyIri: https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000714
+  - key: Freezer setting
+    type: numeric-field
+    name: Freezer setting
+    description: Record the freezer dial setting.
+    datatype: xsd:decimal
+    configuration:
+      propertyIri: https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000715

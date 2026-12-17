@@ -1,0 +1,22 @@
+type: instance
+id: https://repo.metadatacenter.org/template-instances/50000000-0000-4000-8000-000000000700
+name: Cleared required answer
+description: A required answer cleared after its default applied.
+isBasedOn: https://repo.metadatacenter.org/templates/50000000-0000-4000-8000-000000000600
+children:
+  Specimen:
+    - children:
+        Frozen before extraction:
+          - datatype: xsd:boolean
+            value: false
+        Include draft records:
+          datatype: xsd:boolean
+          value: null
+        Consent recorded:
+          datatype: xsd:boolean
+          value: true
+  Protocol attested:
+    datatype: xsd:boolean
+    value: null
+  Freezer note:
+    value: ""

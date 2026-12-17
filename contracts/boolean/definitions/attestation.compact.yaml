@@ -1,0 +1,5 @@
+type: value-constraint
+name: Attestation
+description: Records whether a person attested to a statement.
+datatype: xsd:boolean
+id: https://repo.metadatacenter.org/value-constraints/50000000-0000-4000-8000-000000000044

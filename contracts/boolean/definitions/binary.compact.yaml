@@ -1,0 +1,5 @@
+type: value-constraint
+name: Binary observation
+description: Records whether a stated condition holds.
+datatype: xsd:boolean
+id: https://repo.metadatacenter.org/value-constraints/50000000-0000-4000-8000-000000000042

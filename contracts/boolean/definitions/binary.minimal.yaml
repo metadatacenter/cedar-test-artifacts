@@ -1,0 +1,4 @@
+type: value-constraint
+name: Binary observation
+description: Records whether a stated condition holds.
+datatype: xsd:boolean

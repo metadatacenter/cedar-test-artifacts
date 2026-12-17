@@ -1,0 +1,5 @@
+type: boolean-field
+name: Consent recorded
+description: Was consent recorded for this specimen?
+datatype: xsd:boolean
+default: true

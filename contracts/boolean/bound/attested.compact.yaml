@@ -1,0 +1,7 @@
+type: boolean-field
+name: Protocol attested
+description: Did the operator attest to the protocol?
+constraint:
+  id: https://repo.metadatacenter.org/value-constraints/50000000-0000-4000-8000-000000000044
+  version: 1.0.0
+id: https://repo.metadatacenter.org/template-fields/50000000-0000-4000-8000-000000000204

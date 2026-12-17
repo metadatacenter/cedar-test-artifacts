@@ -1,0 +1,46 @@
+type: instance
+id: https://repo.metadatacenter.org/template-instances/50000000-0000-4000-8000-000000000500
+name: Specimen cohort
+description: Three specimens with one unanswered.
+createdOn: "2026-12-16T00:00:00Z"
+isBasedOn: https://repo.metadatacenter.org/templates/50000000-0000-4000-8000-000000000500
+children:
+  Specimen:
+    - id: https://repo.metadatacenter.org/template-element-instances/50000000-0000-4000-8000-000000000500
+      children:
+        Frozen before extraction:
+          - datatype: xsd:boolean
+            value: true
+        Include draft records:
+          datatype: xsd:boolean
+          value: false
+        Consent recorded:
+          datatype: xsd:boolean
+          value: true
+    - id: https://repo.metadatacenter.org/template-element-instances/50000000-0000-4000-8000-000000000501
+      children:
+        Frozen before extraction:
+          - datatype: xsd:boolean
+            value: false
+        Include draft records:
+          datatype: xsd:boolean
+          value: true
+        Consent recorded:
+          datatype: xsd:boolean
+          value: false
+    - id: https://repo.metadatacenter.org/template-element-instances/50000000-0000-4000-8000-000000000502
+      children:
+        Frozen before extraction:
+          - datatype: xsd:boolean
+            value: null
+        Include draft records:
+          datatype: xsd:boolean
+          value: false
+        Consent recorded:
+          datatype: xsd:boolean
+          value: null
+  Freezer note:
+    value: "false"
+  Freezer setting:
+    datatype: xsd:decimal
+    value: "0"

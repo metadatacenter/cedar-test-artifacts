@@ -1,0 +1,68 @@
+{
+  "@context": {
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "pav": "http://purl.org/pav/",
+    "schema": "http://schema.org/",
+    "oslc": "http://open-services.net/ns/core#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "rdfs:label": { "@type": "xsd:string" },
+    "schema:isBasedOn": { "@type": "@id" },
+    "schema:name": { "@type": "xsd:string" },
+    "schema:description": { "@type": "xsd:string" },
+    "pav:derivedFrom": { "@type": "@id" },
+    "pav:createdOn": { "@type": "xsd:dateTime" },
+    "pav:createdBy": { "@type": "@id" },
+    "pav:lastUpdatedOn": { "@type": "xsd:dateTime" },
+    "oslc:modifiedBy": { "@type": "@id" },
+    "skos:notation": { "@type": "xsd:string" },
+    "Specimen": "https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000713",
+    "Freezer note": "https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000714",
+    "Freezer setting": "https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000715"
+  },
+  "schema:isBasedOn": "https://repo.metadatacenter.org/templates/50000000-0000-4000-8000-000000000500",
+  "schema:name": "Specimen cohort",
+  "schema:description": "Three specimens with one unanswered.",
+  "pav:createdOn": "2026-12-16T00:00:00Z",
+  "pav:createdBy": null,
+  "pav:lastUpdatedOn": null,
+  "oslc:modifiedBy": null,
+  "@id": "https://repo.metadatacenter.org/template-instances/50000000-0000-4000-8000-000000000500",
+  "Specimen": [
+    {
+      "@context": {
+        "Frozen before extraction": "https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000710",
+        "Include draft records": "https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000711",
+        "Consent recorded": "https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000712"
+      },
+      "@id": "https://repo.metadatacenter.org/template-element-instances/50000000-0000-4000-8000-000000000500",
+      "Frozen before extraction": [{ "@type": "xsd:boolean", "@value": true }],
+      "Include draft records": { "@type": "xsd:boolean", "@value": false },
+      "Consent recorded": { "@type": "xsd:boolean", "@value": true }
+    },
+    {
+      "@context": {
+        "Frozen before extraction": "https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000710",
+        "Include draft records": "https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000711",
+        "Consent recorded": "https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000712"
+      },
+      "@id": "https://repo.metadatacenter.org/template-element-instances/50000000-0000-4000-8000-000000000501",
+      "Frozen before extraction": [{ "@type": "xsd:boolean", "@value": false }],
+      "Include draft records": { "@type": "xsd:boolean", "@value": true },
+      "Consent recorded": { "@type": "xsd:boolean", "@value": false }
+    },
+    {
+      "@context": {
+        "Frozen before extraction": "https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000710",
+        "Include draft records": "https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000711",
+        "Consent recorded": "https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000712"
+      },
+      "@id": "https://repo.metadatacenter.org/template-element-instances/50000000-0000-4000-8000-000000000502",
+      "Frozen before extraction": [{ "@type": "xsd:boolean", "@value": null }],
+      "Include draft records": { "@type": "xsd:boolean", "@value": false },
+      "Consent recorded": { "@type": "xsd:boolean", "@value": null }
+    }
+  ],
+  "Freezer note": { "@value": "false" },
+  "Freezer setting": { "@type": "xsd:decimal", "@value": "0" }
+}

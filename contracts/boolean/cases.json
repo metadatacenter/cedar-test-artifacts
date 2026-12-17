@@ -1,0 +1,275 @@
+{
+  "nodes": [
+    {
+      "id": "native",
+      "label": "Native true and false with compact or expanded datatype",
+      "required": [false, true],
+      "nodes": [
+        { "@type": "xsd:boolean", "@value": true },
+        { "@type": "xsd:boolean", "@value": false },
+        { "@type": "http://www.w3.org/2001/XMLSchema#boolean", "@value": true },
+        { "@type": "http://www.w3.org/2001/XMLSchema#boolean", "@value": false }
+      ],
+      "finding": "none",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "id": "blank-optional",
+      "label": "Completed blank on an optional field",
+      "required": [false],
+      "nodes": [
+        { "@type": "xsd:boolean", "@value": null },
+        { "@type": "http://www.w3.org/2001/XMLSchema#boolean", "@value": null }
+      ],
+      "finding": "none",
+      "valid": true,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "id": "blank-required",
+      "label": "Completed blank on a required field is incomplete but savable",
+      "required": [true],
+      "nodes": [
+        { "@type": "xsd:boolean", "@value": null },
+        { "@type": "http://www.w3.org/2001/XMLSchema#boolean", "@value": null }
+      ],
+      "finding": "required",
+      "valid": false,
+      "canSave": true,
+      "serverWrite": "accept"
+    },
+    {
+      "id": "quoted",
+      "label": "Quoted impostors, including the four XML Schema lexical forms",
+      "required": [false, true],
+      "nodes": [
+        { "@type": "xsd:boolean", "@value": "true" },
+        { "@type": "xsd:boolean", "@value": "false" },
+        { "@type": "xsd:boolean", "@value": "1" },
+        { "@type": "xsd:boolean", "@value": "0" },
+        { "@type": "xsd:boolean", "@value": "TRUE" },
+        { "@type": "xsd:boolean", "@value": "False" },
+        { "@type": "xsd:boolean", "@value": " false" },
+        { "@type": "xsd:boolean", "@value": "" },
+        { "@type": "xsd:boolean", "@value": "null" }
+      ],
+      "finding": "malformed",
+      "valid": false,
+      "canSave": false,
+      "serverWrite": "reject"
+    },
+    {
+      "id": "numeric",
+      "label": "JSON numbers",
+      "required": [false, true],
+      "nodes": [
+        { "@type": "xsd:boolean", "@value": 0 },
+        { "@type": "xsd:boolean", "@value": 1 },
+        { "@type": "xsd:boolean", "@value": -1 },
+        { "@type": "xsd:boolean", "@value": 0.5 }
+      ],
+      "finding": "malformed",
+      "valid": false,
+      "canSave": false,
+      "serverWrite": "reject"
+    },
+    {
+      "id": "labels",
+      "label": "Human labels, unknown and coded values in the literal slot",
+      "required": [false, true],
+      "nodes": [
+        { "@type": "xsd:boolean", "@value": "yes" },
+        { "@type": "xsd:boolean", "@value": "no" },
+        { "@type": "xsd:boolean", "@value": "Yes" },
+        { "@type": "xsd:boolean", "@value": "No" },
+        { "@type": "xsd:boolean", "@value": "unknown" },
+        { "@type": "xsd:boolean", "@value": "on" },
+        { "@type": "xsd:boolean", "@value": "off" },
+        { "@type": "xsd:boolean", "@value": { "@id": "http://purl.obolibrary.org/obo/NCIT_C49488" } },
+        { "@type": "xsd:boolean", "@value": [] },
+        { "@type": "xsd:boolean", "@value": [false] },
+        { "@type": "xsd:boolean", "@value": {} }
+      ],
+      "finding": "malformed",
+      "valid": false,
+      "canSave": false,
+      "serverWrite": "reject"
+    },
+    {
+      "id": "datatype",
+      "label": "Native Boolean with a conflicting datatype, type list, language tag or IRI",
+      "required": [false, true],
+      "nodes": [
+        { "@type": "xsd:string", "@value": false },
+        { "@type": "xsd:integer", "@value": false },
+        { "@type": "xsd:Boolean", "@value": false },
+        { "@type": "boolean", "@value": false },
+        { "@type": "http://www.w3.org/2001/XMLSchema#Boolean", "@value": true },
+        { "@type": "https://www.w3.org/2001/XMLSchema#boolean", "@value": true },
+        { "@type": ["xsd:boolean"], "@value": false },
+        { "@type": ["xsd:boolean", "xsd:string"], "@value": false },
+        { "@type": null, "@value": false },
+        { "@type": "xsd:boolean", "@value": false, "@language": "en" },
+        { "@type": "xsd:boolean", "@value": null, "@language": "en" },
+        { "@type": "xsd:boolean", "@value": true, "@id": "http://purl.obolibrary.org/obo/NCIT_C49487" }
+      ],
+      "finding": "datatype",
+      "valid": false,
+      "canSave": false,
+      "serverWrite": "reject"
+    },
+    {
+      "id": "structure",
+      "label": "Bare null child, empty object, missing keys, unwrapped scalars and unexpected keys after completion",
+      "required": [false, true],
+      "nodes": [
+        null,
+        {},
+        { "@type": "xsd:boolean" },
+        { "@value": false },
+        { "@value": null },
+        false,
+        true,
+        "false",
+        0,
+        [],
+        [{ "@type": "xsd:boolean", "@value": false }],
+        { "@type": "xsd:boolean", "@value": false, "rdfs:label": "No" }
+      ],
+      "absent": true,
+      "finding": "structure",
+      "valid": false,
+      "canSave": false,
+      "serverWrite": "reject"
+    }
+  ],
+  "controls": [
+    {
+      "id": "checkbox-empty",
+      "kind": "checkbox",
+      "label": "A checkbox with no selections",
+      "node": [],
+      "booleanFinding": "structure"
+    },
+    {
+      "id": "checkbox-selected",
+      "kind": "checkbox",
+      "label": "A checkbox with the option No selected",
+      "node": [{ "@value": "No" }],
+      "booleanFinding": "structure"
+    },
+    {
+      "id": "coded-no",
+      "kind": "controlled-term",
+      "label": "Coded yes/no/unknown question answered No",
+      "node": { "@id": "http://purl.obolibrary.org/obo/NCIT_C49487", "rdfs:label": "No" },
+      "booleanFinding": "datatype"
+    },
+    {
+      "id": "coded-unknown",
+      "kind": "controlled-term",
+      "label": "Coded yes/no/unknown question answered Unknown",
+      "node": { "@id": "http://purl.obolibrary.org/obo/NCIT_C17998", "rdfs:label": "Unknown" },
+      "booleanFinding": "datatype"
+    },
+    {
+      "id": "cadsr-code-zero",
+      "kind": "controlled-term",
+      "label": "caDSR enumerated code 0 with its NCI meaning",
+      "node": { "@id": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C68851", "rdfs:label": "False" },
+      "booleanFinding": "datatype"
+    },
+    {
+      "id": "text-false",
+      "kind": "text",
+      "label": "Text field holding the word false",
+      "node": { "@value": "false" },
+      "booleanFinding": "structure",
+      "ownFinding": "none"
+    },
+    {
+      "id": "text-empty",
+      "kind": "text",
+      "label": "Text field holding an empty string",
+      "node": { "@value": "" },
+      "booleanFinding": "structure",
+      "ownFinding": "none"
+    },
+    {
+      "id": "numeric-zero",
+      "kind": "numeric",
+      "label": "Numeric field holding zero",
+      "node": { "@type": "xsd:decimal", "@value": "0" },
+      "booleanFinding": "datatype",
+      "ownFinding": "none"
+    },
+    {
+      "id": "temporal-date",
+      "kind": "temporal",
+      "label": "Date field",
+      "node": { "@type": "xsd:date", "@value": "2026-12-16" },
+      "booleanFinding": "datatype"
+    },
+    {
+      "id": "duration-zero",
+      "kind": "duration",
+      "label": "Duration field holding zero",
+      "node": { "@type": "xsd:duration", "@value": "PT0S" },
+      "booleanFinding": "datatype"
+    },
+    {
+      "id": "text-native-false",
+      "kind": "text",
+      "label": "Native false written to a text field",
+      "node": { "@value": false },
+      "booleanFinding": "structure",
+      "ownFinding": "malformed"
+    },
+    {
+      "id": "numeric-native-zero",
+      "kind": "numeric",
+      "label": "Native zero written to a numeric field",
+      "node": { "@type": "xsd:decimal", "@value": 0 },
+      "booleanFinding": "datatype",
+      "ownFinding": "malformed"
+    },
+    {
+      "id": "numeric-native-false",
+      "kind": "numeric",
+      "label": "Native false written to a numeric field",
+      "node": { "@type": "xsd:decimal", "@value": false },
+      "booleanFinding": "datatype",
+      "ownFinding": "malformed"
+    }
+  ],
+  "yaml": [
+    { "id": "yaml-true", "source": "datatype: xsd:boolean\nvalue: true\n", "value": true, "finding": "none" },
+    { "id": "yaml-false", "source": "datatype: xsd:boolean\nvalue: false\n", "value": false, "finding": "none" },
+    { "id": "yaml-True", "source": "datatype: xsd:boolean\nvalue: True\n", "value": true, "finding": "none" },
+    { "id": "yaml-TRUE", "source": "datatype: xsd:boolean\nvalue: TRUE\n", "value": true, "finding": "none" },
+    { "id": "yaml-False", "source": "datatype: xsd:boolean\nvalue: False\n", "value": false, "finding": "none" },
+    { "id": "yaml-FALSE", "source": "datatype: xsd:boolean\nvalue: FALSE\n", "value": false, "finding": "none" },
+    { "id": "yaml-null", "source": "datatype: xsd:boolean\nvalue: null\n", "value": null, "finding": "none" },
+    { "id": "yaml-tilde", "source": "datatype: xsd:boolean\nvalue: ~\n", "value": null, "finding": "none" },
+    { "id": "yaml-empty", "source": "datatype: xsd:boolean\nvalue:\n", "value": null, "finding": "none" },
+    { "id": "yaml-quoted-false", "source": "datatype: xsd:boolean\nvalue: \"false\"\n", "value": "false", "finding": "malformed" },
+    { "id": "yaml-single-quoted-true", "source": "datatype: xsd:boolean\nvalue: 'true'\n", "value": "true", "finding": "malformed" },
+    { "id": "yaml-yes", "source": "datatype: xsd:boolean\nvalue: yes\n", "value": "yes", "yaml11": true, "finding": "malformed" },
+    { "id": "yaml-no", "source": "datatype: xsd:boolean\nvalue: no\n", "value": "no", "yaml11": false, "finding": "malformed" },
+    { "id": "yaml-Yes", "source": "datatype: xsd:boolean\nvalue: Yes\n", "value": "Yes", "yaml11": true, "finding": "malformed" },
+    { "id": "yaml-NO", "source": "datatype: xsd:boolean\nvalue: NO\n", "value": "NO", "yaml11": false, "finding": "malformed" },
+    { "id": "yaml-on", "source": "datatype: xsd:boolean\nvalue: on\n", "value": "on", "yaml11": true, "finding": "malformed" },
+    { "id": "yaml-off", "source": "datatype: xsd:boolean\nvalue: off\n", "value": "off", "yaml11": false, "finding": "malformed" },
+    { "id": "yaml-y", "source": "datatype: xsd:boolean\nvalue: y\n", "value": "y", "finding": "malformed" },
+    { "id": "yaml-n", "source": "datatype: xsd:boolean\nvalue: n\n", "value": "n", "finding": "malformed" },
+    { "id": "yaml-zero", "source": "datatype: xsd:boolean\nvalue: 0\n", "value": 0, "finding": "malformed" },
+    { "id": "yaml-one", "source": "datatype: xsd:boolean\nvalue: 1\n", "value": 1, "finding": "malformed" },
+    { "id": "yaml-sequence", "source": "datatype: xsd:boolean\nvalue: [false]\n", "value": [false], "finding": "malformed" },
+    { "id": "yaml-string-type", "source": "datatype: xsd:string\nvalue: false\n", "value": false, "finding": "datatype" },
+    { "id": "yaml-no-value", "source": "datatype: xsd:boolean\n", "finding": "structure" },
+    { "id": "yaml-no-datatype", "source": "value: false\n", "value": false, "finding": "structure" }
+  ]
+}

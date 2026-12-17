@@ -1,0 +1,8 @@
+type: boolean-field
+name: Frozen before extraction
+description: Was the specimen frozen before extraction?
+datatype: xsd:boolean
+id: https://repo.metadatacenter.org/template-fields/50000000-0000-4000-8000-000000000101
+modelVersion: 1.6.0
+version: 0.0.1
+status: draft

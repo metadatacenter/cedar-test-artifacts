@@ -1,0 +1,48 @@
+{
+  "answerColumns": ["id", "required", "from", "action", "to", "dirty", "finding", "canSave"],
+  "answers": [
+    ["optional-blank-yes", false, null, "select-yes", true, true, "none", true],
+    ["optional-blank-no", false, null, "select-no", false, true, "none", true],
+    ["optional-blank-clear", false, null, "clear", null, false, "none", true],
+    ["optional-true-yes", false, true, "select-yes", true, false, "none", true],
+    ["optional-true-no", false, true, "select-no", false, true, "none", true],
+    ["optional-true-clear", false, true, "clear", null, true, "none", true],
+    ["optional-false-yes", false, false, "select-yes", true, true, "none", true],
+    ["optional-false-no", false, false, "select-no", false, false, "none", true],
+    ["optional-false-clear", false, false, "clear", null, true, "none", true],
+    ["required-blank-yes", true, null, "select-yes", true, true, "none", true],
+    ["required-blank-no", true, null, "select-no", false, true, "none", true],
+    ["required-blank-clear", true, null, "clear", null, false, "required", true],
+    ["required-true-yes", true, true, "select-yes", true, false, "none", true],
+    ["required-true-no", true, true, "select-no", false, true, "none", true],
+    ["required-true-clear", true, true, "clear", null, true, "required", true],
+    ["required-false-yes", true, false, "select-yes", true, true, "none", true],
+    ["required-false-no", true, false, "select-no", false, false, "none", true],
+    ["required-false-clear", true, false, "clear", null, true, "required", true]
+  ],
+  "repeats": [
+    { "id": "clear-middle", "before": [false, true, false], "action": "clear", "index": 1, "after": [false, null, false], "valid": true, "canSave": true, "serverWrite": "accept" },
+    { "id": "delete-middle", "before": [false, true, false], "action": "delete", "index": 1, "after": [false, false], "valid": true, "canSave": true, "serverWrite": "accept" },
+    { "id": "answer-after-clear", "before": [false, null, false], "action": "select-yes", "index": 1, "after": [false, true, false], "valid": true, "canSave": true, "serverWrite": "accept" },
+    { "id": "edit-first-only", "before": [false, null, false], "action": "select-yes", "index": 0, "after": [true, null, false], "valid": true, "canSave": true, "serverWrite": "accept" },
+    { "id": "append-without-default", "before": [false, null, false], "action": "append", "after": [false, null, false, null], "valid": true, "canSave": true, "serverWrite": "accept" },
+    { "id": "append-past-maximum", "before": [false, null, false, true], "action": "append", "after": [false, null, false, true], "valid": false, "canSave": false, "serverWrite": "reject" },
+    { "id": "delete-last-occurrence", "before": [false], "action": "delete", "index": 0, "after": [false], "valid": false, "canSave": false, "serverWrite": "reject" }
+  ],
+  "defaults": [
+    { "id": "set-false", "field": "inline/frozen", "to": false, "valid": true, "canSave": true, "serverWrite": "accept" },
+    { "id": "set-true", "field": "bound/frozen", "to": true, "valid": true, "canSave": true, "serverWrite": "accept" },
+    { "id": "false-to-true", "field": "inline/include-drafts", "to": true, "valid": true, "canSave": true, "serverWrite": "accept" },
+    { "id": "true-to-false", "field": "bound/consent", "to": false, "valid": true, "canSave": true, "serverWrite": "accept" },
+    { "id": "remove-false", "field": "bound/include-drafts", "to": "absent", "valid": true, "canSave": true, "serverWrite": "accept" },
+    { "id": "remove-true", "field": "inline/consent", "to": "absent", "valid": true, "canSave": true, "serverWrite": "accept" },
+    { "id": "set-null", "field": "inline/include-drafts", "to": null, "valid": false, "canSave": false, "serverWrite": "reject" },
+    { "id": "set-quoted", "field": "bound/include-drafts", "to": "false", "valid": false, "canSave": false, "serverWrite": "reject" }
+  ],
+  "rebinds": [
+    { "id": "explicit-rebind", "field": "bound/include-drafts", "target": "definitions/attestation", "default": false, "valid": true, "canSave": true, "serverWrite": "accept" },
+    { "id": "rebind-keeps-no-default", "field": "bound/frozen", "target": "definitions/attestation", "default": "absent", "valid": true, "canSave": true, "serverWrite": "accept" },
+    { "id": "rebind-draft", "field": "bound/include-drafts", "target": "definitions/binary-draft", "default": false, "valid": false, "canSave": false, "serverWrite": "reject" },
+    { "id": "rebind-other-family", "field": "bound/include-drafts", "target": "../duration/definitions/duration", "default": false, "valid": false, "canSave": false, "serverWrite": "reject" }
+  ]
+}

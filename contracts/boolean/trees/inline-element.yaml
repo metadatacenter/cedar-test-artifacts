@@ -1,0 +1,47 @@
+type: element
+name: Specimen
+description: Record one specimen.
+id: https://repo.metadatacenter.org/template-elements/50000000-0000-4000-8000-000000000500
+modelVersion: 1.6.0
+version: 0.0.1
+status: draft
+children:
+  - key: Frozen before extraction
+    type: boolean-field
+    name: Frozen before extraction
+    description: Was the specimen frozen before extraction?
+    datatype: xsd:boolean
+    id: https://repo.metadatacenter.org/template-fields/50000000-0000-4000-8000-000000000101
+    modelVersion: 1.6.0
+    version: 0.0.1
+    status: draft
+    configuration:
+      propertyIri: https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000710
+      multiple: true
+      minItems: 1
+      maxItems: 4
+  - key: Include draft records
+    type: boolean-field
+    name: Include draft records
+    description: Should draft records be included in the export?
+    datatype: xsd:boolean
+    default: false
+    id: https://repo.metadatacenter.org/template-fields/50000000-0000-4000-8000-000000000102
+    modelVersion: 1.6.0
+    version: 0.0.1
+    status: draft
+    configuration:
+      propertyIri: https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000711
+      required: true
+  - key: Consent recorded
+    type: boolean-field
+    name: Consent recorded
+    description: Was consent recorded for this specimen?
+    datatype: xsd:boolean
+    default: true
+    id: https://repo.metadatacenter.org/template-fields/50000000-0000-4000-8000-000000000103
+    modelVersion: 1.6.0
+    version: 0.0.1
+    status: draft
+    configuration:
+      propertyIri: https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000712

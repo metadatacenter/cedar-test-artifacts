@@ -1,0 +1,4 @@
+type: text-field
+name: Freezer note
+description: Note anything unusual about the freezer.
+id: https://repo.metadatacenter.org/template-fields/50000000-0000-4000-8000-000000000104

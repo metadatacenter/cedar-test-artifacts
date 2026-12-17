@@ -1,0 +1,4 @@
+type: value-constraint
+name: Attestation
+description: Records whether a person attested to a statement.
+datatype: xsd:boolean

@@ -1,0 +1,11 @@
+type: boolean-field
+name: Include draft records
+description: Should draft records be included in the export?
+constraint:
+  id: https://repo.metadatacenter.org/value-constraints/50000000-0000-4000-8000-000000000042
+  version: 1.2.2
+default: false
+id: https://repo.metadatacenter.org/template-fields/50000000-0000-4000-8000-000000000202
+modelVersion: 1.7.0
+version: 0.0.1
+status: draft

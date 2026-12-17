@@ -1,0 +1,4 @@
+type: numeric-field
+name: Freezer setting
+description: Record the freezer dial setting.
+datatype: xsd:decimal

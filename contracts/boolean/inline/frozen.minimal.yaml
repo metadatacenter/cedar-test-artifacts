@@ -1,0 +1,4 @@
+type: boolean-field
+name: Frozen before extraction
+description: Was the specimen frozen before extraction?
+datatype: xsd:boolean

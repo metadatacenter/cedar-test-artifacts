@@ -1,0 +1,9 @@
+type: boolean-field
+name: Consent recorded
+description: Was consent recorded for this specimen?
+datatype: xsd:boolean
+default: true
+id: https://repo.metadatacenter.org/template-fields/50000000-0000-4000-8000-000000000103
+modelVersion: 1.6.0
+version: 0.0.1
+status: draft
