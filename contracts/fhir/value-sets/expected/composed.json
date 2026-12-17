@@ -1,0 +1,11 @@
+{
+  "canonical": "https://example.org/fhir/ValueSet/observations",
+  "version": "2.0.0",
+  "includes": 2,
+  "excludes": 1,
+  "listed_codes": 0,
+  "operators": ["is-a", "=", "descendent-of"],
+  "references": 1,
+  "system_versions": [],
+  "fields": ["author", "reviewer"]
+}

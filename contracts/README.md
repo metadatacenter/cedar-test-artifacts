@@ -1,5 +1,9 @@
 # Staged CEDAR contracts
 
+## FHIR interoperability
+
+- [Corpus guide](fhir/README.md) · [pinned packages](fhir/packages.json) · [selected ValueSet cases](fhir/value-sets/cases.json)
+
 ## First-class value constraints
 
 - [Wire contract and fixture guide](value-constraints/README.md) · [manifest](value-constraints/manifest.json) · [acceptance matrix](value-constraints/cases.json)

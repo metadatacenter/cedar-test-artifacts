@@ -1,0 +1,212 @@
+[
+  {
+    "package": "genomics",
+    "id": "condition-inheritance-mode-vs",
+    "expect": {
+      "canonical": "http://hl7.org/fhir/uv/genomics-reporting/ValueSet/condition-inheritance-mode-vs",
+      "version": "3.0.0",
+      "includes": 1,
+      "excludes": 0,
+      "listed_codes": 17,
+      "references": 0
+    },
+    "goal": "Preserve 17 explicit HPO concepts and their system."
+  },
+  {
+    "package": "genomics",
+    "id": "dna-change-type-vs",
+    "expect": {
+      "canonical": "http://hl7.org/fhir/uv/genomics-reporting/ValueSet/dna-change-type-vs",
+      "version": "3.0.0",
+      "includes": 1,
+      "excludes": 0,
+      "listed_codes": 0,
+      "references": 0,
+      "operators": [
+        "is-a"
+      ]
+    },
+    "goal": "Include the SO root and its descendants."
+  },
+  {
+    "package": "ips",
+    "id": "results-coded-values-laboratory-pathology-uv-ips",
+    "expect": {
+      "canonical": "http://hl7.org/fhir/uv/ips/ValueSet/results-coded-values-laboratory-pathology-uv-ips",
+      "version": "2.0.0",
+      "includes": 4,
+      "excludes": 0,
+      "listed_codes": 0,
+      "references": 4
+    },
+    "goal": "Resolve the union of four named sets."
+  },
+  {
+    "package": "ips",
+    "id": "results-laboratory-pathology-observations-uv-ips",
+    "expect": {
+      "canonical": "http://hl7.org/fhir/uv/ips/ValueSet/results-laboratory-pathology-observations-uv-ips",
+      "version": "2.0.0",
+      "includes": 1,
+      "excludes": 4,
+      "listed_codes": 0,
+      "references": 0,
+      "operators": [
+        "=",
+        "=",
+        "=",
+        "=",
+        "=",
+        "="
+      ]
+    },
+    "goal": "Combine both LOINC filters and subtract four exclusions."
+  },
+  {
+    "package": "ips",
+    "id": "results-specimen-type-uv-ips",
+    "expect": {
+      "canonical": "http://hl7.org/fhir/uv/ips/ValueSet/results-specimen-type-uv-ips",
+      "version": "2.0.0",
+      "includes": 1,
+      "excludes": 0,
+      "listed_codes": 0,
+      "references": 0,
+      "operators": [
+        "descendent-of"
+      ]
+    },
+    "goal": "Exclude the SNOMED CT root when selecting strict descendants."
+  },
+  {
+    "package": "r4",
+    "id": "body-site",
+    "expect": {
+      "canonical": "http://hl7.org/fhir/ValueSet/body-site",
+      "version": "4.0.1",
+      "includes": 1,
+      "excludes": 0,
+      "listed_codes": 0,
+      "references": 0,
+      "operators": [
+        "is-a"
+      ]
+    },
+    "goal": "Keep R4 and R5 definitions distinct under the same canonical URL. Compare rules separately from expansion membership."
+  },
+  {
+    "package": "r4",
+    "id": "yesnodontknow",
+    "expect": {
+      "canonical": "http://hl7.org/fhir/ValueSet/yesnodontknow",
+      "version": "4.0.1",
+      "includes": 2,
+      "excludes": 0,
+      "listed_codes": 1,
+      "references": 1,
+      "fields": [
+        "expansion"
+      ]
+    },
+    "goal": "Preserve an embedded expansion alongside a reference and a code."
+  },
+  {
+    "package": "r5",
+    "id": "example-metadata-2",
+    "expect": {
+      "canonical": "http://hl7.org/fhir/ValueSet/example-metadata-2",
+      "version": "5.0.0",
+      "includes": 1,
+      "excludes": 0,
+      "listed_codes": 0,
+      "references": 0,
+      "fields": [
+        "publisher",
+        "contact",
+        "author",
+        "reviewer",
+        "editor",
+        "endorser",
+        "approvalDate",
+        "lastReviewDate",
+        "relatedArtifact"
+      ],
+      "system_versions": [
+        "20220721"
+      ]
+    },
+    "goal": "Compare code system version pins against example-metadata."
+  },
+  {
+    "package": "r5",
+    "id": "yesnodontknow",
+    "expect": {
+      "canonical": "http://hl7.org/fhir/ValueSet/yesnodontknow",
+      "version": "5.0.0",
+      "includes": 2,
+      "excludes": 0,
+      "listed_codes": 1,
+      "references": 1,
+      "fields": [
+        "expansion"
+      ]
+    },
+    "goal": "Preserve an embedded expansion alongside a reference and a code."
+  },
+  {
+    "package": "r5",
+    "id": "body-site",
+    "expect": {
+      "canonical": "http://hl7.org/fhir/ValueSet/body-site",
+      "version": "5.0.0",
+      "includes": 2,
+      "excludes": 0,
+      "listed_codes": 40,
+      "references": 0,
+      "operators": [
+        "is-a"
+      ]
+    },
+    "goal": "Keep R4 and R5 definitions distinct under the same canonical URL. Compare rules separately from expansion membership."
+  },
+  {
+    "package": "r5",
+    "id": "example-metadata",
+    "expect": {
+      "canonical": "http://hl7.org/fhir/ValueSet/example-metadata",
+      "version": "5.0.0",
+      "includes": 1,
+      "excludes": 0,
+      "listed_codes": 0,
+      "references": 0,
+      "fields": [
+        "publisher",
+        "contact",
+        "author",
+        "reviewer",
+        "editor",
+        "endorser",
+        "approvalDate",
+        "lastReviewDate",
+        "relatedArtifact"
+      ],
+      "system_versions": [
+        "20210721"
+      ]
+    },
+    "goal": "Preserve named contributor roles, dates and citations without inferring registry IDs."
+  },
+  {
+    "package": "uscore",
+    "id": "us-core-pregnancy-status",
+    "expect": {
+      "canonical": "http://hl7.org/fhir/us/core/ValueSet/us-core-pregnancy-status",
+      "version": "7.0.0",
+      "includes": 2,
+      "excludes": 0,
+      "listed_codes": 1,
+      "references": 1
+    },
+    "goal": "Report an unresolved VSAC dependency separately from the explicit null flavor."
+  }
+]

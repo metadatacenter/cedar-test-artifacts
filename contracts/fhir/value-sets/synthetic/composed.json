@@ -1,0 +1,25 @@
+{
+  "resourceType": "ValueSet",
+  "id": "composed",
+  "url": "https://example.org/fhir/ValueSet/observations",
+  "version": "2.0.0",
+  "status": "draft",
+  "author": [{"name": "Example Author"}],
+  "reviewer": [{"name": "Example Reviewer"}],
+  "compose": {
+    "include": [
+      {"valueSet": ["https://example.org/fhir/ValueSet/observations|1.0.0"]},
+      {
+        "system": "https://example.org/fhir/CodeSystem/observations",
+        "filter": [
+          {"property": "concept", "op": "is-a", "value": "C"},
+          {"property": "group", "op": "=", "value": "blue"}
+        ]
+      }
+    ],
+    "exclude": [{
+      "system": "https://example.org/fhir/CodeSystem/observations",
+      "filter": [{"property": "concept", "op": "descendent-of", "value": "D"}]
+    }]
+  }
+}

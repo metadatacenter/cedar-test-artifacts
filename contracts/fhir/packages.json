@@ -1,0 +1,49 @@
+{
+  "packages": {
+    "genomics": {
+      "name": "hl7.fhir.uv.genomics-reporting",
+      "version": "3.0.0",
+      "url": "https://hl7.org/fhir/uv/genomics-reporting/STU3/package.tgz",
+      "sha256": "7a42cdfae8d47f0d39a2ad5c46ec9028ede4848655600e7deaff440b44d4d221",
+      "count": 19,
+      "fhirVersion": "4.0.1"
+    },
+    "ips": {
+      "name": "hl7.fhir.uv.ips",
+      "version": "2.0.0",
+      "url": "https://hl7.org/fhir/uv/ips/STU2/package.tgz",
+      "sha256": "b3964eba08ee699bc121b905c4290641e54dd34f2cf3b5cd3edeb08a40a66979",
+      "count": 36,
+      "fhirVersion": "4.0.1"
+    },
+    "r4": {
+      "name": "hl7.fhir.r4.core",
+      "version": "4.0.1",
+      "url": "https://hl7.org/fhir/R4/hl7.fhir.r4.core.tgz",
+      "sha256": "b090bf929e1f665cf2c91583720849695bc38d2892a7c5037c56cb00817fb091",
+      "count": 1316,
+      "fhirVersion": "4.0.1"
+    },
+    "r5": {
+      "name": "hl7.fhir.r5.core",
+      "version": "5.0.0",
+      "url": "https://hl7.org/fhir/R5/hl7.fhir.r5.core.tgz",
+      "sha256": "74b27cd1bfce9e80eaceac431edf230b0945a443564fbf5512f82e5fa50a80d4",
+      "count": 788,
+      "fhirVersion": "5.0.0"
+    },
+    "uscore": {
+      "name": "hl7.fhir.us.core",
+      "version": "7.0.0",
+      "url": "https://hl7.org/fhir/us/core/STU7/package.tgz",
+      "sha256": "175504a170680c69e56a3449e091f6670c6a28e43b18e78c6c83d37ec16d655f",
+      "count": 29,
+      "fhirVersion": "4.0.1"
+    }
+  },
+  "counts": {
+    "resources": 2188,
+    "canonicals": 1684,
+    "canonical_versions": 2188
+  }
+}

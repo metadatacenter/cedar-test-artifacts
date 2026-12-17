@@ -1,0 +1,23 @@
+{
+  "resourceType": "ValueSet",
+  "id": "explicit",
+  "url": "https://example.org/fhir/ValueSet/observations",
+  "version": "1.0.0",
+  "status": "active",
+  "publisher": "Example Consortium",
+  "compose": {
+    "include": [{
+      "system": "https://example.org/fhir/CodeSystem/observations",
+      "version": "2025",
+      "concept": [{"code": "A"}, {"code": "B"}]
+    }]
+  },
+  "expansion": {
+    "timestamp": "2025-12-01T00:00:00Z",
+    "total": 2,
+    "contains": [
+      {"system": "https://example.org/fhir/CodeSystem/observations", "code": "A"},
+      {"system": "https://example.org/fhir/CodeSystem/observations", "code": "B"}
+    ]
+  }
+}
