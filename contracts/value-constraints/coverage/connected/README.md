@@ -47,3 +47,21 @@ ledger and then with a fresh one. Both repeats must issue zero writes, preserve
 every identifier and make no terminology requests. The last pass publishes a
 new source version with a third code. Both original fields must keep their
 two codes and the original reference.
+
+## Compatibility across services
+
+Run the candidate resource and artifact servers together. Internal requests use
+`value_constraint_transition`, `resolve_bindings` and `exact_version`. Older
+providers can ignore unknown selectors, so update providers before sending the
+new parameters and coordinate the switch with callers. Updated providers reject
+retired selectors. Listing filters still use `version` and document bindings
+still use `id` and `version`.
+
+Read the top-level `errorReasonKey` alongside `errorKey`. Clients relying on
+`parameters.reason` need updating. Field locations remain in `parameters.path`.
+Count producers must include `valueConstraint` before the new monitor can compare
+stores. Missing counts make the comparison unavailable.
+
+Review existing open folder contents before rollout. Definitions inherit public
+visibility from their folder, including drafts. Publication and references in
+public artifacts confer no access to a private definition.

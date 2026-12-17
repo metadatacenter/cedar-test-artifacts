@@ -198,7 +198,7 @@ class ConnectedResourceTest {
     bound.putNull("@id");
     var refused = request("POST", "/template-fields", authHeader, JSON, bound.toString(), JSON, null, 403);
     Assertions.assertEquals("dependency-unavailable",
-        JsonMapper.STRICT_MAPPER.readTree(refused.body()).at("/parameters/reason").asText());
+        JsonMapper.STRICT_MAPPER.readTree(refused.body()).at("/errorReasonKey").asText());
     ObjectNode referenceField = bound.deepCopy();
     bound.remove("_valueConstraintRef");
     bound.put("schema:schemaVersion", "1.6.0");
@@ -211,6 +211,17 @@ class ConnectedResourceTest {
     String path = ROOT + "/" + URLEncoder.encode(id, StandardCharsets.UTF_8);
     String etag = created.headers().firstValue("ETag").orElseThrow();
     var read = request("GET", path, authHeader, JSON, null, JSON, null, 200);
+    String chosen = cedarConfig.getLinkedDataUtil().buildNewLinkedDataId(CedarResourceType.VALUE_CONSTRAINT);
+    String at = ROOT + "/" + URLEncoder.encode(chosen, StandardCharsets.UTF_8);
+    ObjectNode initial = ((ObjectNode) node).deepCopy();
+    initial.put("@id", chosen);
+    request("PUT", at, authHeader, JSON, initial.toString(), JSON, etag, 412);
+    var inserted = request("PUT", at, authHeader, JSON, initial.toString(), JSON, null, 201);
+    String insertedTag = inserted.headers().firstValue("ETag").orElseThrow();
+    Assertions.assertEquals(chosen, JsonMapper.STRICT_MAPPER.readTree(inserted.body()).path("@id").asText());
+    request("PUT", at, authHeader, JSON, initial.toString(), JSON, null, 428);
+    request("GET", at, authHeader, JSON, null, JSON, insertedTag, 304);
+    request("DELETE", at, authHeader, JSON, null, JSON, insertedTag, 204);
     String readEtag = read.headers().firstValue("ETag").orElseThrow();
     Assertions.assertEquals(node, JsonMapper.STRICT_MAPPER.readTree(read.body()));
     request("GET", path, null, JSON, null, JSON, null, 401);
@@ -257,6 +268,7 @@ class ConnectedResourceTest {
       var yaml = request("GET", path + suffix, authHeader, JSON, null, YAML, null, 200);
       Assertions.assertTrue(yaml.body().lines().findFirst().orElse("").equals("type: value-constraint"), yaml::body);
     }
+    checkDownloads(path, other, etag);
     var full = request("GET", path, authHeader, JSON, null, YAML, null, 200);
     String fullTag = full.headers().firstValue("ETag").orElseThrow();
     request("GET", path, authHeader, JSON, null, YAML, fullTag, 304);
@@ -285,7 +297,7 @@ class ConnectedResourceTest {
     Assertions.assertEquals("1.2.2", revision.path("pav:version").asText());
     request("PUT", path, authHeader, JSON, changed.toString(), JSON,
         published.headers().firstValue("ETag").orElseThrow(), 400, 409);
-    request("POST", "/template-fields?resolveBindings=true", other, YAML, yamlBinding, JSON, null, 403);
+    request("POST", "/template-fields?resolve_bindings=true", other, YAML, yamlBinding, JSON, null, 400, 403);
     request("POST", "/template-fields", authHeader, YAML, yamlBinding.replace("1.2.2", "1.2.3"), JSON, null, 400);
     ObjectNode forged = referenceField.deepCopy();
     forged.withObject("/_valueConstraints").put("maxLength", 90);
@@ -327,6 +339,19 @@ class ConnectedResourceTest {
     request("POST", "/artifact-validations/field", other, YAML, yamlBinding, JSON, null, 403);
     request("POST", convert, other, JSON, snapshot.toString(), YAML, null, 403);
     request("POST", "/template-fields", other, JSON, snapshot.toString(), JSON, null, 403);
+    // Neither publication nor exposing a consuming field grants access to the definition.
+    String mergePatch = "application/merge-patch+json";
+    request("GET", "/open" + path, null, JSON, null, JSON, null, 401);
+    request("PATCH", fieldPath, other, mergePatch, "{\"isOpen\":true}", JSON, "*", 200);
+    request("GET", "/open" + fieldPath, null, JSON, null, JSON, null, 200);
+    request("GET", "/open" + path + "/download", null, JSON, null, JSON, null, 401);
+    request("PATCH", fieldPath, other, mergePatch, "{\"isOpen\":false}", JSON, "*", 200);
+    request("PATCH", path, authHeader, mergePatch, "{\"isOpen\":true}", JSON, "*", 200);
+    var download = request("GET", "/open" + path + "/download", null, JSON, null, JSON, null, 200);
+    Assertions.assertEquals(id, JsonMapper.STRICT_MAPPER.readTree(download.body()).path("@id").asText());
+    Assertions.assertTrue(download.headers().firstValue("Content-Disposition").orElseThrow().contains(".json"));
+    request("PATCH", path, authHeader, mergePatch, "{\"isOpen\":false}", JSON, "*", 200);
+    request("GET", "/open" + path + "/download", null, JSON, null, JSON, null, 401);
     var fieldRead = request("GET", fieldPath, other, JSON, null, JSON, null, 200);
     String fieldTag = fieldRead.headers().firstValue("ETag").orElseThrow();
     ObjectNode detached = snapshot.deepCopy();
@@ -554,11 +579,36 @@ class ConnectedResourceTest {
     Assertions.assertEquals(HASH, fields.at("/cell/_valueConstraints/branches/0/version/id").asText());
     Assertions.assertEquals(2, fields.at("/note/_valueConstraints/minLength").asInt());
     String path = "/templates/" + URLEncoder.encode(saved.path("@id").asText(), StandardCharsets.UTF_8);
+    checkDownloads(path, other, "\"0\"");
     var full = request("GET", path, authHeader, JSON, null, YAML, null, 200);
     String etag = full.headers().firstValue("ETag").orElseThrow();
     ((ObjectNode) fields.at("/viability/items/_valueConstraints")).put("maxValue", 150);
     request("PUT", path, authHeader, JSON, saved.toString(), JSON, etag, 400, 422);
     request("PUT", path, authHeader, YAML, full.body().replace("Specimen intake", "Revised intake"),
         JSON, etag, 200);
+  }
+
+  private static void checkDownloads(String path, String other, String stale) throws Exception {
+    String download = path + "/download";
+    var canonical = request("GET", download, authHeader, JSON, null, JSON, null, 200);
+    String jsonTag = canonical.headers().firstValue("ETag").orElseThrow();
+    request("GET", download, other, JSON, null, JSON, jsonTag, 403, 404);
+    String fullTag = null;
+    for (String suffix : List.of("", "?format=json", "?format=yaml", "?compact=true", "?format=yaml&compact=true")) {
+      String accept = suffix.contains("format=") ? JSON : YAML;
+      var file = request("GET", download + suffix, authHeader, JSON, null, accept, jsonTag, 200);
+      String tag = file.headers().firstValue("ETag").orElseThrow();
+      Assertions.assertNotEquals(jsonTag, tag);
+      if (suffix.isEmpty()) fullTag = tag;
+      if (suffix.contains("compact")) Assertions.assertNotEquals(fullTag, tag);
+      Assertions.assertTrue(file.headers().firstValue("Content-Disposition").orElseThrow()
+          .contains(suffix.equals("?format=json") ? ".json" : ".yaml"));
+      var unchanged = request("GET", download + suffix, authHeader, JSON, null, accept, tag, 304);
+      Assertions.assertEquals(tag, unchanged.headers().firstValue("ETag").orElseThrow());
+      Assertions.assertTrue(unchanged.body().isEmpty());
+      Assertions.assertTrue(unchanged.headers().allValues("Vary").stream().anyMatch(v -> v.contains("Accept")));
+    }
+    request("GET", download, authHeader, JSON, null, JSON, jsonTag, 304);
+    request("GET", download, authHeader, JSON, null, JSON, stale, 200);
   }
 }
