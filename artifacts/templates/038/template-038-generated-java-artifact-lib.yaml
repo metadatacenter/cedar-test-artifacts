@@ -208,5 +208,6 @@ children:
       - type: ontology
         sourceAcronym: "DOID"
         sourceName: "Human Disease Ontology"
+        sourceUri: "https://data.bioontology.org/ontologies/DOID"
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/3f1c0a10-0001-4000-8000-000000000013"

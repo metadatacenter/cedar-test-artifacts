@@ -26,6 +26,7 @@ children:
       - type: ontology
         sourceAcronym: "MESH"
         sourceName: "Medical Subject Headings"
+        sourceUri: "https://data.bioontology.org/ontologies/MESH"
         termCount: 353825
       - type: class
         sourceAcronym: "MESH"

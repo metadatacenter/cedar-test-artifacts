@@ -14,6 +14,7 @@ children:
         sourceAcronym: "DOID"
         sourceName: "Human Disease Ontology"
         sourceIri: "http://purl.obolibrary.org/obo/doid"
+        sourceUri: "https://data.bioontology.org/ontologies/DOID"
         termCount: 19578
         version:
           id: "63ef56dff672b6a1d3f9f23201aae788bacac7f073b858e705b9a6624525dd8b"

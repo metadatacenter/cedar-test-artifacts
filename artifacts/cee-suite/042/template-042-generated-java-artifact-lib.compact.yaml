@@ -11,6 +11,7 @@ children:
       - type: ontology
         sourceAcronym: "CRISP"
         sourceName: "Computer Retrieval of Information on Scientific Projects Thesaurus"
+        sourceUri: "http://data.bioontology.org/ontologies/CRISP"
         termCount: 9039
       - type: class
         sourceAcronym: "LOINC"

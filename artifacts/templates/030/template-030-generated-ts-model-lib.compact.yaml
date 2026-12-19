@@ -11,6 +11,7 @@ children:
       - type: ontology
         sourceAcronym: "HOME"
         sourceName: "Health Ontology for Minority Equity"
+        sourceUri: "https://data.bioontology.org/ontologies/HOME"
         termCount: 82
       - type: class
         sourceAcronym: "HOME"

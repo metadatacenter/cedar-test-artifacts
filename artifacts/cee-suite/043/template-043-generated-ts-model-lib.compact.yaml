@@ -108,6 +108,7 @@ children:
           - type: ontology
             sourceAcronym: "NCBITAXON-GNA"
             sourceName: "NCBITAXON Gnathostomata Module"
+            sourceUri: "http://data.bioontology.org/ontologies/NCBITAXON-GNA"
             termCount: 68674
         configuration:
           required: true

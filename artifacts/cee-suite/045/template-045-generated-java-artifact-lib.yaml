@@ -219,6 +219,7 @@ children:
           - type: ontology
             sourceAcronym: "NCBITAXON-GNA"
             sourceName: "NCBITAXON Gnathostomata Module"
+            sourceUri: "http://data.bioontology.org/ontologies/NCBITAXON-GNA"
             termCount: 68674
         createdOn: "2019-06-10T21:33:31-07:00"
         createdBy: "https://metadatacenter.org/users/cd36dea6-9222-412b-99ab-bec50f6ecd00"
@@ -322,6 +323,7 @@ children:
           - type: ontology
             sourceAcronym: "CLO"
             sourceName: "Cell Line Ontology"
+            sourceUri: "http://data.bioontology.org/ontologies/CLO"
             termCount: 44874
         createdOn: "2019-06-10T21:33:31-07:00"
         createdBy: "https://metadatacenter.org/users/cd36dea6-9222-412b-99ab-bec50f6ecd00"
@@ -340,6 +342,7 @@ children:
           - type: ontology
             sourceAcronym: "CL"
             sourceName: "Cell Ontology"
+            sourceUri: "http://data.bioontology.org/ontologies/CL"
             termCount: 10586
         createdOn: "2019-06-10T21:33:31-07:00"
         createdBy: "https://metadatacenter.org/users/cd36dea6-9222-412b-99ab-bec50f6ecd00"
@@ -358,6 +361,7 @@ children:
           - type: ontology
             sourceAcronym: "CL"
             sourceName: "Cell Ontology"
+            sourceUri: "http://data.bioontology.org/ontologies/CL"
             termCount: 10586
         createdOn: "2019-06-10T21:33:31-07:00"
         createdBy: "https://metadatacenter.org/users/cd36dea6-9222-412b-99ab-bec50f6ecd00"
@@ -400,6 +404,7 @@ children:
           - type: ontology
             sourceAcronym: "DOID"
             sourceName: "Human Disease Ontology"
+            sourceUri: "http://data.bioontology.org/ontologies/DOID"
             termCount: 12694
         createdOn: "2019-06-10T21:33:31-07:00"
         createdBy: "https://metadatacenter.org/users/cd36dea6-9222-412b-99ab-bec50f6ecd00"

@@ -15,6 +15,7 @@ children:
           - type: ontology
             sourceAcronym: "LOINC"
             sourceName: "Logical Observation Identifier Names and Codes"
+            sourceUri: "https://data.bioontology.org/ontologies/LOINC"
             termCount: 275992
           - type: branch
             sourceAcronym: "MESH"

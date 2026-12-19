@@ -1604,6 +1604,7 @@ children:
           - type: ontology
             sourceAcronym: "MESH"
             sourceName: "MESH"
+            sourceUri: "https://data.bioontology.org/ontologies/MESH"
       - key: "Subject Identifier Scheme"
         type: text-field
         name: "Subject Identifier Scheme"

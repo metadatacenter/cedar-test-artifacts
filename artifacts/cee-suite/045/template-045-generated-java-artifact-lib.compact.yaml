@@ -102,6 +102,7 @@ children:
           - type: ontology
             sourceAcronym: "NCBITAXON-GNA"
             sourceName: "NCBITAXON Gnathostomata Module"
+            sourceUri: "http://data.bioontology.org/ontologies/NCBITAXON-GNA"
             termCount: 68674
         configuration:
           required: true
@@ -163,6 +164,7 @@ children:
           - type: ontology
             sourceAcronym: "CLO"
             sourceName: "Cell Line Ontology"
+            sourceUri: "http://data.bioontology.org/ontologies/CLO"
             termCount: 44874
       - key: "Cell Type"
         type: controlled-term-field
@@ -173,6 +175,7 @@ children:
           - type: ontology
             sourceAcronym: "CL"
             sourceName: "Cell Ontology"
+            sourceUri: "http://data.bioontology.org/ontologies/CL"
             termCount: 10586
       - key: "Cell Subtype"
         type: controlled-term-field
@@ -183,6 +186,7 @@ children:
           - type: ontology
             sourceAcronym: "CL"
             sourceName: "Cell Ontology"
+            sourceUri: "http://data.bioontology.org/ontologies/CL"
             termCount: 10586
       - key: "Culture Collection"
         type: text-field
@@ -201,6 +205,7 @@ children:
           - type: ontology
             sourceAcronym: "DOID"
             sourceName: "Human Disease Ontology"
+            sourceUri: "http://data.bioontology.org/ontologies/DOID"
             termCount: 12694
       - key: "Disease Stage"
         type: text-field

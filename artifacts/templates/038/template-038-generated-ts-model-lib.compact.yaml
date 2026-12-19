@@ -110,3 +110,4 @@ children:
       - type: ontology
         sourceAcronym: "DOID"
         sourceName: "Human Disease Ontology"
+        sourceUri: "https://data.bioontology.org/ontologies/DOID"

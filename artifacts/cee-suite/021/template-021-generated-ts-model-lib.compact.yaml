@@ -11,6 +11,7 @@ children:
       - type: ontology
         sourceAcronym: "OBI"
         sourceName: "Ontology for Biomedical Investigations"
+        sourceUri: "http://data.bioontology.org/ontologies/OBI"
         termCount: 3584
       - type: class
         sourceAcronym: "MEDDRA"

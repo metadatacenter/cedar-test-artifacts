@@ -611,6 +611,7 @@ children:
               - type: ontology
                 sourceAcronym: "COGAT"
                 sourceName: "Cognitive Atlas Ontology"
+                sourceUri: "https://data.bioontology.org/ontologies/COGAT"
                 termCount: 4053
               - type: branch
                 sourceAcronym: "COGPO"
@@ -900,6 +901,7 @@ children:
               - type: ontology
                 sourceAcronym: "RCD"
                 sourceName: "Read Codes, Clinical Terms Version 3 (CTV3) "
+                sourceUri: "https://data.bioontology.org/ontologies/RCD"
                 termCount: 140065
             createdOn: "2024-01-22T04:12:16-08:00"
             createdBy: "https://metadatacenter.org/users/25812a28-7019-4f23-8a16-23bf249e4f66"
@@ -1005,6 +1007,7 @@ children:
               - type: ontology
                 sourceAcronym: "APAONTO"
                 sourceName: "Psychology Ontology"
+                sourceUri: "https://data.bioontology.org/ontologies/APAONTO"
                 termCount: 6037
               - type: branch
                 sourceAcronym: "ONL-TASKS"
@@ -1254,6 +1257,7 @@ children:
           - type: ontology
             sourceAcronym: "STATO"
             sourceName: "Statistics Ontology"
+            sourceUri: "https://data.bioontology.org/ontologies/STATO"
             termCount: 889
           - type: branch
             sourceAcronym: "NIDM-RESULTS"
