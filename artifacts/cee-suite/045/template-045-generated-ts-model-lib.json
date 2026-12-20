@@ -855,6 +855,34 @@
                 "string",
                 "null"
               ]
+            },
+            "sourceSystem": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sourceIri": {
+              "type": "string",
+              "format": "uri",
+              "minLength": 1
+            },
+            "version": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "effectiveDate": {
+                  "type": "string"
+                },
+                "declaredVersion": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
             }
           },
           "schema:name": "Study Type",
@@ -1920,6 +1948,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Organism",
@@ -2369,6 +2425,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Tissue",
@@ -2456,6 +2540,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Cell Line",
@@ -2543,6 +2655,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Cell Type",
@@ -2630,6 +2770,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Cell Subtype",
@@ -2881,6 +3049,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Disease",
@@ -3461,6 +3657,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Race",

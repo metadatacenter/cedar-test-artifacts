@@ -1,0 +1,45 @@
+type: instance
+name: "Term Provenance metadata"
+id: "https://repo.metadatacenter.org/template-instances/8d2c4f7a-5e1b-4a93-9c60-3f7b1e8a2d45"
+isBasedOn: "https://repo.metadatacenter.org/templates/5d3a6b0e-91f4-4c2a-b7d8-2e6f0a1c9b54"
+createdOn: "2026-11-16T12:30:00-08:00"
+createdBy: "https://metadatacenter.org/users/c7dcc3ca-55fe-4ca8-b448-ab110bfe4c95"
+modifiedOn: "2026-11-16T12:30:00-08:00"
+modifiedBy: "https://metadatacenter.org/users/c7dcc3ca-55fe-4ca8-b448-ab110bfe4c95"
+children:
+  Disease:
+    id: "http://purl.obolibrary.org/obo/DOID_9351"
+    label: "diabetes mellitus"
+    notation: "DOID:9351"
+    sourceSystem: "bioportal"
+    sourceIri: "http://purl.obolibrary.org/obo/doid"
+    version:
+      id: "63ef56df1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5"
+      effectiveDate: "2026-07-01"
+      declaredVersion: "2026-06-30"
+  Note:
+    value: "Observed at intake"
+  Site:
+    id: "https://repo.metadatacenter.org/template-element-instances/1c6f2e8a-7b3d-4e59-a0c4-9d8e2f1b6a73"
+    children:
+      Street:
+        value: "Main Street"
+  Visits:
+    - id: "https://repo.metadatacenter.org/template-element-instances/6f1e9a3b-2c7d-4b58-8e04-1a9d3c7b5e62"
+      children:
+        Species:
+          id: "http://purl.obolibrary.org/obo/NCBITaxon_9606"
+          label: "Homo sapiens"
+          notation: "NCBITaxon:9606"
+          sourceSystem: "bioportal"
+          sourceIri: "http://purl.obolibrary.org/obo/ncbitaxon"
+          version:
+            id: "b7c1d2e3f4a5968778695a4b3c2d1e0f9a8b7c6d5e4f30211203f4e5d6c7b8a9"
+            effectiveDate: "2025-12-05"
+            declaredVersion: "1.40"
+    - id: "https://repo.metadatacenter.org/template-element-instances/0b7d3e9f-4a2c-4e61-9f85-7c1a6b2d8e34"
+      children:
+        Species:
+          id: "http://purl.obolibrary.org/obo/NCBITaxon_63221"
+          label: "Homo sapiens neanderthalensis"
+          notation: "NEAN"

@@ -2067,6 +2067,34 @@
                 "string",
                 "null"
               ]
+            },
+            "sourceSystem": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sourceIri": {
+              "type": "string",
+              "format": "uri",
+              "minLength": 1
+            },
+            "version": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "effectiveDate": {
+                  "type": "string"
+                },
+                "declaredVersion": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
             }
           },
           "schema:name": "Identifier Type",
@@ -4802,6 +4830,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Subject Identifier",
@@ -6357,6 +6413,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Type Of Content",
@@ -6837,6 +6921,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Creator Type",
@@ -7273,6 +7385,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Creator Identifier Scheme",
@@ -7623,6 +7763,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Creator Affiliation Identifier Scheme",
@@ -7715,6 +7883,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Creator Role",
@@ -8044,6 +8240,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Related Resource Identifier Type",
@@ -8222,6 +8446,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Related Resource Type Category",
@@ -8603,6 +8855,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Contributor Type",
@@ -9039,6 +9319,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Contributor Identifier Scheme",
@@ -9303,6 +9611,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Contributor Affiliation Identifier Scheme",
@@ -9481,6 +9817,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Contributor Role",
@@ -9697,6 +10061,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "License Name",
@@ -9990,6 +10382,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Event Type",
@@ -10494,6 +10914,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Study Identifier Scheme",
@@ -11079,6 +11527,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Award Page URL",
@@ -11429,6 +11905,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Funder Identifier Scheme",
@@ -11816,6 +12320,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Distribution Publisher Identifier",
@@ -11908,6 +12440,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Distribution Publisher Identifier Scheme",
@@ -12086,6 +12646,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Distribution Identifier Type",
@@ -12264,6 +12852,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Distribution Media Type",
@@ -13761,6 +14377,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Data Source Identifier Scheme",
@@ -14168,6 +14812,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Data Stream Identifier Scheme",
@@ -16979,6 +17651,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Vertical Extent Datum IRI",

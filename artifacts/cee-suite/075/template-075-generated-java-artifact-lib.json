@@ -663,6 +663,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Data Modality",
@@ -834,6 +862,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Data acqusition technique (neural data)",
@@ -1145,6 +1201,34 @@
                       "string",
                       "null"
                     ]
+                  },
+                  "sourceSystem": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourceIri": {
+                    "type": "string",
+                    "format": "uri",
+                    "minLength": 1
+                  },
+                  "version": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "effectiveDate": {
+                        "type": "string"
+                      },
+                      "declaredVersion": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "schema:name": "Preprocessing Pipeline",
@@ -1255,6 +1339,34 @@
                       "string",
                       "null"
                     ]
+                  },
+                  "sourceSystem": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourceIri": {
+                    "type": "string",
+                    "format": "uri",
+                    "minLength": 1
+                  },
+                  "version": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "effectiveDate": {
+                        "type": "string"
+                      },
+                      "declaredVersion": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "schema:name": "Preprocessing Script",
@@ -1610,6 +1722,34 @@
                       "string",
                       "null"
                     ]
+                  },
+                  "sourceSystem": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourceIri": {
+                    "type": "string",
+                    "format": "uri",
+                    "minLength": 1
+                  },
+                  "version": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "effectiveDate": {
+                        "type": "string"
+                      },
+                      "declaredVersion": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "schema:name": "Reference to Data Standard",
@@ -1845,6 +1985,34 @@
                       "string",
                       "null"
                     ]
+                  },
+                  "sourceSystem": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourceIri": {
+                    "type": "string",
+                    "format": "uri",
+                    "minLength": 1
+                  },
+                  "version": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "effectiveDate": {
+                        "type": "string"
+                      },
+                      "declaredVersion": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "schema:name": "Source Dataset Identifier",
@@ -2414,6 +2582,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Area of Research",
@@ -2522,6 +2718,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Clinical Trial",
@@ -2632,6 +2856,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Protocol",
@@ -2742,6 +2994,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Preregistration",
@@ -3025,6 +3305,34 @@
                       "string",
                       "null"
                     ]
+                  },
+                  "sourceSystem": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourceIri": {
+                    "type": "string",
+                    "format": "uri",
+                    "minLength": 1
+                  },
+                  "version": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "effectiveDate": {
+                        "type": "string"
+                      },
+                      "declaredVersion": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "schema:name": "Experimental Paradigm",
@@ -3145,6 +3453,34 @@
                       "string",
                       "null"
                     ]
+                  },
+                  "sourceSystem": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourceIri": {
+                    "type": "string",
+                    "format": "uri",
+                    "minLength": 1
+                  },
+                  "version": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "effectiveDate": {
+                        "type": "string"
+                      },
+                      "declaredVersion": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "schema:name": "Experimental Instruction",
@@ -3265,6 +3601,34 @@
                       "string",
                       "null"
                     ]
+                  },
+                  "sourceSystem": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourceIri": {
+                    "type": "string",
+                    "format": "uri",
+                    "minLength": 1
+                  },
+                  "version": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "effectiveDate": {
+                        "type": "string"
+                      },
+                      "declaredVersion": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "schema:name": "Sensory Modality",
@@ -3387,6 +3751,34 @@
                       "string",
                       "null"
                     ]
+                  },
+                  "sourceSystem": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourceIri": {
+                    "type": "string",
+                    "format": "uri",
+                    "minLength": 1
+                  },
+                  "version": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "effectiveDate": {
+                        "type": "string"
+                      },
+                      "declaredVersion": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "schema:name": "Stimulus",
@@ -3507,6 +3899,34 @@
                       "string",
                       "null"
                     ]
+                  },
+                  "sourceSystem": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourceIri": {
+                    "type": "string",
+                    "format": "uri",
+                    "minLength": 1
+                  },
+                  "version": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "effectiveDate": {
+                        "type": "string"
+                      },
+                      "declaredVersion": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "schema:name": "Response",
@@ -3627,6 +4047,34 @@
                       "string",
                       "null"
                     ]
+                  },
+                  "sourceSystem": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourceIri": {
+                    "type": "string",
+                    "format": "uri",
+                    "minLength": 1
+                  },
+                  "version": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "effectiveDate": {
+                        "type": "string"
+                      },
+                      "declaredVersion": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "schema:name": "Area of Interest",
@@ -3735,6 +4183,34 @@
                       "string",
                       "null"
                     ]
+                  },
+                  "sourceSystem": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourceIri": {
+                    "type": "string",
+                    "format": "uri",
+                    "minLength": 1
+                  },
+                  "version": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "effectiveDate": {
+                        "type": "string"
+                      },
+                      "declaredVersion": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "schema:name": "Publication",
@@ -4125,6 +4601,34 @@
                       "string",
                       "null"
                     ]
+                  },
+                  "sourceSystem": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourceIri": {
+                    "type": "string",
+                    "format": "uri",
+                    "minLength": 1
+                  },
+                  "version": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "effectiveDate": {
+                        "type": "string"
+                      },
+                      "declaredVersion": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "schema:name": "Attributes measured (demo)",
@@ -4247,6 +4751,34 @@
                       "string",
                       "null"
                     ]
+                  },
+                  "sourceSystem": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourceIri": {
+                    "type": "string",
+                    "format": "uri",
+                    "minLength": 1
+                  },
+                  "version": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "effectiveDate": {
+                        "type": "string"
+                      },
+                      "declaredVersion": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "schema:name": "Attributes Measured (medical)",
@@ -4369,6 +4901,34 @@
                       "string",
                       "null"
                     ]
+                  },
+                  "sourceSystem": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourceIri": {
+                    "type": "string",
+                    "format": "uri",
+                    "minLength": 1
+                  },
+                  "version": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "effectiveDate": {
+                        "type": "string"
+                      },
+                      "declaredVersion": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "schema:name": "Attributes Measured (occupation)",
@@ -4496,6 +5056,34 @@
                       "string",
                       "null"
                     ]
+                  },
+                  "sourceSystem": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourceIri": {
+                    "type": "string",
+                    "format": "uri",
+                    "minLength": 1
+                  },
+                  "version": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "effectiveDate": {
+                        "type": "string"
+                      },
+                      "declaredVersion": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "schema:name": "Attributes Measured (psychological)",
@@ -5212,6 +5800,34 @@
                       "string",
                       "null"
                     ]
+                  },
+                  "sourceSystem": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourceIri": {
+                    "type": "string",
+                    "format": "uri",
+                    "minLength": 1
+                  },
+                  "version": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "effectiveDate": {
+                        "type": "string"
+                      },
+                      "declaredVersion": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "schema:name": "Approval Document",
@@ -5513,6 +6129,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Analysis Pipeline",
@@ -5642,6 +6286,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Statistic Model",
@@ -5764,6 +6436,34 @@
                   "string",
                   "null"
                 ]
+              },
+              "sourceSystem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceIri": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "version": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "effectiveDate": {
+                    "type": "string"
+                  },
+                  "declaredVersion": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
               }
             },
             "schema:name": "Programming Language",
@@ -6277,6 +6977,34 @@
                     "string",
                     "null"
                   ]
+                },
+                "sourceSystem": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sourceIri": {
+                  "type": "string",
+                  "format": "uri",
+                  "minLength": 1
+                },
+                "version": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "effectiveDate": {
+                      "type": "string"
+                    },
+                    "declaredVersion": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
                 }
               },
               "schema:name": "Identifier",
@@ -6489,6 +7217,34 @@
                       "string",
                       "null"
                     ]
+                  },
+                  "sourceSystem": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sourceIri": {
+                    "type": "string",
+                    "format": "uri",
+                    "minLength": 1
+                  },
+                  "version": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "effectiveDate": {
+                        "type": "string"
+                      },
+                      "declaredVersion": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "schema:name": "Link to full metadata (if available)",
