@@ -52,6 +52,24 @@ class ConnectedResourceTest {
       TERMINOLOGY.createContext("/", exchange -> {
         terminologyCalls.incrementAndGet();
         String route = exchange.getRequestURI().toString();
+        // Release lookups use the deterministic stub below. Exercise real evaluation for
+        // explicit domains in the isolated terminology JVM. No external service is contacted.
+        if (route.equals("/value-constraints/expand") || route.equals("/bioportal/validate-term")) {
+          String portNumber = Files.readString(Path.of(System.getProperty("vc.smoke"), "terminology-port")).trim();
+          var evaluation = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + portNumber + route))
+              .header("Content-Type", "application/json")
+              .POST(HttpRequest.BodyPublishers.ofByteArray(exchange.getRequestBody().readAllBytes())).build();
+          try {
+            var response = TestHttpClient.send(evaluation);
+            byte[] payload = response.body().getBytes(StandardCharsets.UTF_8);
+            exchange.getResponseHeaders().set("Content-Type", "application/json");
+            exchange.sendResponseHeaders(response.statusCode(), payload.length);
+            try (var out = exchange.getResponseBody()) { out.write(payload); }
+          } catch (Exception e) {
+            throw new IOException("Isolated evaluation failed", e);
+          }
+          return;
+        }
         boolean floating = route.equals("/versions/current?source_acronym=CL");
         boolean known = floating || route.equals("/bioportal/ontologies/CL/versions");
         String result = floating ? "{\"id\":\"" + HASH + "\"}" :
@@ -310,6 +328,7 @@ class ConnectedResourceTest {
     var beforeGrant = request("GET", acl, authHeader, JSON, null, JSON, null, 200);
     var granted = request("PUT", acl, authHeader, JSON, grants(true), JSON,
         beforeGrant.headers().firstValue("ETag").orElseThrow(), 200);
+    var nested = createNested(id, other);
     var field = request("POST", "/template-fields", other, YAML, yamlBinding, JSON, null, 201);
     ObjectNode snapshot = (ObjectNode) JsonMapper.STRICT_MAPPER.readTree(field.body());
     Assertions.assertEquals(id, snapshot.at("/_valueConstraintRef/id").asText());
@@ -335,6 +354,7 @@ class ConnectedResourceTest {
     Assertions.assertTrue(boundYaml.body().contains("constraint:") && boundYaml.body().contains(id));
     request("PUT", acl, authHeader, JSON, grants(false), JSON,
         granted.headers().firstValue("ETag").orElseThrow(), 200);
+    checkNestedUpdate(id, nested, other);
     request("POST", copyCommand, other, JSON, copyField, JSON, null, 403);
     request("POST", "/artifact-validations/field", other, YAML, yamlBinding, JSON, null, 403);
     request("POST", convert, other, JSON, snapshot.toString(), YAML, null, 403);
@@ -400,6 +420,7 @@ class ConnectedResourceTest {
     testExplicitCodesWithoutTerminology();
     String branchId = testReleasePins(publish);
     testMixedTemplate(id, branchId, other);
+    generatedDomains(Long.getLong("vc.seed", 20261220L));
     var json = ArtifactYamlTranscoder.yamlToJsonString(body.replace("Specimen identifier","Second constraint"),
         CedarResourceType.VALUE_CONSTRAINT);
     var unused = request("POST", ROOT, authHeader, JSON, json, JSON, null, 201);
@@ -409,6 +430,136 @@ class ConnectedResourceTest {
     request("DELETE", unusedPath, authHeader, JSON, null, JSON,
         unused.headers().firstValue("ETag").orElseThrow(), 204);
     request("GET", unusedPath, authHeader, JSON, null, JSON, null, 404, 403);
+  }
+
+  private static String tag(HttpResponse<String> response) {
+    return response.headers().firstValue("ETag").orElseThrow();
+  }
+
+  private static String createNested(String id, String other) throws Exception {
+    String yaml = """
+        type: template
+        name: Nested use of an identifier
+        children:
+          - key: sample
+            type: element
+            name: Sample
+            configuration:
+              multiple: true
+              minItems: 0
+              maxItems: 3
+            children:
+              - key: first
+                type: text-field
+                name: First identifier
+                constraint: {id: "%s", version: 1.2.2}
+              - key: receipt
+                type: text-field
+                name: Receipt identifier
+        """.formatted(id);
+    var created = request("POST", "/templates", other, YAML, yaml, JSON, null, 201);
+    return "/templates/" + URLEncoder.encode(JsonMapper.STRICT_MAPPER.readTree(created.body())
+        .required("@id").asText(), StandardCharsets.UTF_8);
+  }
+
+  private static void checkNestedUpdate(String id, String path, String other) throws Exception {
+    var mapper = JsonMapper.STRICT_MAPPER;
+    var prior = request("GET", path, other, JSON, null, JSON, null, 200);
+    var snapshot = mapper.readTree(prior.body());
+    var changed = snapshot.deepCopy();
+    var fields = changed.at("/properties/sample/items/properties");
+    ObjectNode receipt = (ObjectNode) fields.required("receipt");
+    var first = fields.required("first");
+    Assertions.assertEquals(id, first.at("/_valueConstraintRef/id").asText());
+    Assertions.assertFalse(receipt.has("_valueConstraintRef"));
+    for (String key : List.of("_valueConstraintRef", "_valueConstraints", "schema:schemaVersion"))
+      receipt.set(key, first.required(key).deepCopy());
+    var yaml = request("GET", path, other, JSON, null, YAML, null, 200).body();
+    String added = yaml.replaceFirst("(?m)^( +)name: [^\\n]*Receipt identifier[^\\n]*$",
+        "$0\n$1constraint: {id: \"" + id + "\", version: 1.2.2}");
+    Assertions.assertNotEquals(yaml, added);
+    // As in JSON, opt the newly bound field into the model version that carries a binding.
+    added = added.replace("modelVersion: 1.6.0", "modelVersion: 1.7.0");
+    for (String format : List.of(JSON, YAML)) {
+      var denied = request("PUT", path, other, format, format.equals(JSON) ? changed.toString() : added,
+          JSON, tag(prior), 403);
+      var error = mapper.readTree(denied.body());
+      Assertions.assertEquals("dependency-unavailable", error.path("errorReasonKey").asText());
+      Assertions.assertFalse(denied.body().contains(id));
+      var reread = request("GET", path, other, JSON, null, JSON, null, 200);
+      Assertions.assertEquals(tag(prior), tag(reread));
+      Assertions.assertEquals(snapshot, mapper.readTree(reread.body()));
+    }
+    request("DELETE", path, other, JSON, null, JSON, tag(prior), 204);
+  }
+
+  // Generate finite domains so membership can be calculated independently from the published rules.
+  private static void generatedDomains(long seed) throws Exception {
+    var random = new java.util.Random(seed);
+    var mapper = JsonMapper.STRICT_MAPPER;
+    for (int trial = 0; trial < 5; trial++) {
+      String label = "Generated codes " + trial;
+      String prefix = "https://example.org/codes/";
+      var codes = new java.util.LinkedHashSet<String>();
+      int size = 2 + random.nextInt(5);
+      while (codes.size() < size) codes.add(prefix + random.nextInt(10));
+      var yaml = new StringBuilder("type: value-constraint\nname: " + label + "\ndatatype: iri\nvalues:\n");
+      for (String code : codes)
+        yaml.append("  - type: class\n    sourceAcronym: LOCAL\n    termIri: ").append(code)
+            .append("\n    termType: value\n    termLabel: Code ").append(random.nextInt(3)).append("\n");
+      var draft = request("POST", ROOT, authHeader, YAML, yaml.toString(), JSON, null, 201);
+      String id = mapper.readTree(draft.body()).required("@id").asText();
+      String path = ROOT + "/" + URLEncoder.encode(id, StandardCharsets.UTF_8);
+      String version = "1.0." + (1 + random.nextInt(20));
+      String field = "type: controlled-term-field\nname: " + label + " answer\nconstraint:\n  id: " + id
+          + "\n  version: " + version + "\n";
+      String publication = mapper.createObjectNode().put("newVersion", version).toString();
+      request("PATCH", path + "/publication", authHeader, JSON, publication, JSON, tag(draft), 200);
+      var stored = request("GET", path, authHeader, JSON, null, JSON, null, 200);
+      Assertions.assertEquals("bibo:published", mapper.readTree(stored.body()).required("bibo:status").asText());
+      Assertions.assertEquals(version, mapper.readTree(stored.body()).required("pav:version").asText());
+      Assertions.assertNotEquals(tag(draft), tag(stored));
+      var wrong = request("POST", "/template-fields", authHeader, YAML, field.replace(version, "2.0.0"), JSON, null, 400);
+      Assertions.assertEquals("version-mismatch", mapper.readTree(wrong.body()).required("errorReasonKey").asText());
+      var unused = request("GET", path + "/references", authHeader, JSON, null, JSON, null, 200);
+      Assertions.assertEquals(0, mapper.readTree(unused.body()).required("totalCount").asInt());
+      var bound = request("POST", "/template-fields", authHeader, YAML, field, JSON, null, 201);
+      var snapshot = mapper.readTree(bound.body());
+      Assertions.assertEquals(id, snapshot.at("/_valueConstraintRef/id").asText());
+      Assertions.assertEquals(version, snapshot.at("/_valueConstraintRef/version").asText());
+      var references = request("GET", path + "/references", authHeader, JSON, null, JSON, null, 200);
+      var uses = mapper.readTree(references.body());
+      Assertions.assertEquals(1, uses.required("totalCount").asInt());
+      Assertions.assertEquals(snapshot.required("@id"), uses.at("/references/0/@id"));
+      var projected = new java.util.HashSet<String>();
+      snapshot.at("/_valueConstraints/classes").forEach(term -> projected.add(term.required("uri").asText()));
+      Assertions.assertEquals(codes, projected);
+      var expanded = new java.util.HashSet<String>();
+      int limit = 1 + random.nextInt(size);
+      for (int offset = 0; offset < size; offset += limit) {
+        var page = request("GET", path + "/expand?offset=" + offset + "&limit=" + limit,
+            authHeader, JSON, null, JSON, null, 200);
+        var result = mapper.readTree(page.body());
+        Assertions.assertEquals("complete", result.required("status").asText(), result.toString());
+        Assertions.assertEquals(size, result.required("total").asInt());
+        Assertions.assertEquals(Math.min(size - offset, limit), result.required("members").size());
+        result.required("members").forEach(term -> Assertions.assertTrue(expanded.add(term.required("iri").asText())));
+      }
+      Assertions.assertEquals(codes, expanded, "seed " + seed + " trial " + trial);
+      for (String probe : List.of(codes.iterator().next(), prefix + "10")) {
+        String selector = mapper.createObjectNode().put("termIri", probe).toString();
+        var verdict = request("POST", path + "/validate-term", authHeader, JSON, selector, JSON, null, 200);
+        Assertions.assertEquals(codes.contains(probe) ? "passed" : "failed",
+            mapper.readTree(verdict.body()).required("status").asText());
+      }
+      var after = request("GET", path, authHeader, JSON, null, JSON, null, 200);
+      Assertions.assertEquals(tag(stored), tag(after));
+      Assertions.assertEquals(mapper.readTree(stored.body()), mapper.readTree(after.body()));
+      request("DELETE", path, authHeader, JSON, null, JSON, tag(after), 409);
+      String consumer = "/template-fields/" + URLEncoder.encode(snapshot.required("@id").asText(), StandardCharsets.UTF_8);
+      request("DELETE", consumer, authHeader, JSON, null, JSON, tag(bound), 204);
+      request("DELETE", path, authHeader, JSON, null, JSON, tag(after), 204);
+    }
   }
 
   // Two distinct permissible values can share a label. Their identities belong to the source domain.

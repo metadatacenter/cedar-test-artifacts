@@ -1,4 +1,4 @@
-"""Run a two-process value constraint check with embedded stores, all in disposable copies."""
+"""Run a multi-process value constraint check with embedded stores, all in disposable copies."""
 import argparse
 from pathlib import Path
 import shutil
@@ -15,7 +15,7 @@ LIBRARIES = [
 ]
 
 
-def stage(work, sources, component, cadsr):
+def stage(work, sources, component, cadsr, seed):
     folder = work / component
     name = f'cedar-{component}-server'
     modules = LIBRARIES + [name]
@@ -50,7 +50,7 @@ def stage(work, sources, component, cadsr):
     return ['./mvnw', '-o', '-f', '../pom.xml', '-pl', ':' + name + '-application', '-am',
             '-Dtest=' + suite, '-Dsurefire.failIfNoSpecifiedTests=false', '-Djacoco.skip=true',
             '-Dcedar.config.valueConstraints.definitionWrites=true',
-            '-Dcedar.config.valueConstraints.bindingWrites=true', '-Dvc.smoke=' + str(work), 'test']
+            '-Dcedar.config.valueConstraints.bindingWrites=true', '-Dvc.seed=' + str(seed), '-Dvc.smoke=' + str(work), 'test']
 
 
 def start(work, component, args):
@@ -78,21 +78,32 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('sources', type=Path, help='Directory containing the candidate CEDAR repositories')
     parser.add_argument('--cadsr', type=Path, help='Also check the direct importer from this cedar-cadsr-tools checkout')
+    parser.add_argument('--seed', type=int, default=20261220, help='Replay the bounded generated sequences')
     args = parser.parse_args()
+    if not -(1 << 63) <= args.seed < (1 << 63):
+        parser.error('--seed must fit in a signed 64-bit integer')
     with tempfile.TemporaryDirectory(prefix='cedar-vc-http-') as scratch:
         work = Path(scratch).resolve()
         shutil.copyfile(HERE.parent.parent / 'definitions/text.minimal.yaml', work / 'text.minimal.yaml')
         shutil.copyfile(HERE.parent.parent / 'bound/text.json', work / 'bound-text.json')
         shutil.copyfile(HERE.parent.parent / 'definitions/branch.minimal.yaml', work / 'branch.minimal.yaml')
         shutil.copyfile(HERE.parent.parent / 'definitions/numeric.minimal.yaml', work / 'numeric.minimal.yaml')
-        commands = {name: stage(work, args.sources.resolve(), name, args.cadsr) for name in ('artifact', 'resource')}
-        artifact = start(work, 'artifact', commands['artifact'])
+        services = {'artifact': 'port'}
+        if not args.cadsr:
+            services['terminology'] = 'terminology-port'
+            print(f'Generated domain seed {args.seed}', flush=True)
+        commands = {name: stage(work, args.sources.resolve(), name, args.cadsr, args.seed)
+                    for name in [*services, 'resource']}
+        running = {}
         try:
+            for name in services:
+                running[name] = start(work, name, commands[name])
             end = time.monotonic() + 240
-            while not (work / 'port').is_file() or not (work / 'port').read_text().strip():
-                if artifact.poll() is not None or time.monotonic() >= end:
-                    verify(work, 'artifact', 1)
-                time.sleep(0.25)
+            for name, port in services.items():
+                while not (work / port).is_file() or not (work / port).read_text().strip():
+                    if running[name].poll() is not None or time.monotonic() >= end:
+                        verify(work, name, 1)
+                    time.sleep(0.25)
             resource = start(work, 'resource', commands['resource'])
             try:
                 resource_result = resource.wait(timeout=270)
@@ -102,13 +113,14 @@ def main():
                     resource.wait(timeout=20)
         finally:
             (work / 'stop').touch()
-            try:
-                artifact_result = artifact.wait(timeout=60)
-            except subprocess.TimeoutExpired:
-                artifact.terminate()
-                artifact.wait(timeout=20)
-                raise
-        verify(work, 'artifact', artifact_result)
+            for process in running.values():
+                try:
+                    process.wait(timeout=60)
+                except subprocess.TimeoutExpired:
+                    process.terminate()
+                    process.wait(timeout=20)
+        for name, process in running.items():
+            verify(work, name, process.returncode)
         verify(work, 'resource', resource_result, 'ConnectedCadsrTest' if args.cadsr else None)
 
 

@@ -21,7 +21,7 @@ class ConnectedArtifactTest extends AbstractRestTest {
     users.createUser(admin);
     var dir = Path.of(System.getProperty("vc.smoke"));
     Files.writeString(dir.resolve("port"), Integer.toString(serverApplication.getLocalPort()));
-    for (int i = 0; i < 1200; i++) {
+    for (int i = 0; i < 1800; i++) {
       if (Files.isRegularFile(dir.resolve("stop"))) return;
       Thread.sleep(250);
     }

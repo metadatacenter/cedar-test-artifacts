@@ -3,14 +3,19 @@
 Run this check from the contract's `coverage` directory with Java 17, Python 3 and a warm local Maven cache. The argument is a directory containing the **candidate** repositories side by side. Use the assembled candidate source tree when changes span several worktrees.
 
 ```bash
-python3 connected/check.py "$CEDAR_HOME"
+python3 connected/check.py "$CEDAR_HOME" --seed 20261220
 ```
 
-The runner uses the Maven wrapper in the copied microservice libraries with offline dependency resolution and the `test` goal. It needs `cedar-model-library`, `cedar-core-library`, `cedar-config-library`, `cedar-model-validation-library`, `cedar-artifact-library`, `cedar-microservice-libraries`, `cedar-resource-server` and `cedar-artifact-server`. It creates private temporary source copies and a disposable Maven aggregator per server. It installs no artifacts and leaves the supplied sources alone.
+The runner uses the Maven wrapper in the copied microservice libraries with offline dependency resolution and the `test` goal. It needs `cedar-model-library`, `cedar-core-library`, `cedar-config-library`, `cedar-model-validation-library`, `cedar-artifact-library`, `cedar-microservice-libraries`, `cedar-resource-server`, `cedar-terminology-server` and `cedar-artifact-server`. It creates private temporary source copies and a disposable Maven aggregator per server. It installs no artifacts and leaves the supplied sources alone.
 
-The two Dropwizard applications run in separate JVMs. The resource server uses the normal test identities, embedded Neo4j and the test index service. The artifact server uses embedded MongoDB. The resource server reaches the artifact server over HTTP on an operating-system-assigned loopback port. Only the test JVMs enable `cedar.config.valueConstraints.definitionWrites` and `cedar.config.valueConstraints.bindingWrites`. A loopback terminology stub serves the current and historical Cell Ontology releases and simulates an outage. The runner exits unsuccessfully if either application test fails or is skipped.
+The three Dropwizard applications run in separate JVMs. The resource server uses the normal test identities, embedded Neo4j and the test index service. The artifact server uses embedded MongoDB. The resource server reaches the artifact server over HTTP on an operating-system-assigned loopback port. Only the test JVMs enable `cedar.config.valueConstraints.definitionWrites` and `cedar.config.valueConstraints.bindingWrites`. A loopback terminology stub serves the current and historical Cell Ontology releases and simulates an outage. The stub forwards expansion and verification to the real terminology application with a disposable 11-concept SQLite catalog. The runner exits unsuccessfully if any application test fails or is skipped.
+
+The default seed is `20261220`. Use `--seed` with another signed 64-bit integer for a new set of five finite domains. The seed controls membership, label collisions, publication versions and page sizes. Term identities and the expected verdicts come from the generated inputs. The optional caDSR test runs separately with the two services it needs.
 
 ## What the exchanges establish
+
+- After access is revoked, adding another use to a repeated element is refused with 403 and `dependency-unavailable` in both JSON and YAML. The original document and ETag must remain unchanged.
+- Generated cases publish a revision, refuse a wrong version, bind the correct revision and compare the snapshot, every page of the expansion, and included and excluded term verdicts. A failed binding must leave no reverse use. Deletion stays blocked until the field is gone.
 
 - A minimal YAML draft gets its own identity and version. JSON, full and compact YAML, file downloads and a subsequent YAML edit exercise the real serialization paths.
 - The owner and a second user take different paths through the same routes. Private reads, wrong-kind selectors, grants, viewer rights, stale permission revisions and revocation are checked. An old cache tag gives no access after revocation.
@@ -31,7 +36,7 @@ This check uses synthetic fixtures. It does not test a running deployment, Keycl
 ### Optional direct caDSR import
 
 Pass `--cadsr /path/to/cedar-cadsr-tools` alongside the normal sources directory. The
-check stages the importer classes in the temporary test build. It uses the same two
+check stages the importer classes in the temporary test build. It uses the resource and artifact
 loopback services and synthetic credentials. It never reads a real export.
 
 Two coded fields share one definition with distinct codes for the same meaning. A
