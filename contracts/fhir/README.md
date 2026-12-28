@@ -1,6 +1,6 @@
 # FHIR ValueSet test corpus
 
-[packages.json](packages.json) pins five public HL7 archives by URL, package name, release,
+[packages.json](packages.json) pins eight public CC0 HL7 archives by URL, package name, release,
 FHIR version, SHA-256 and expected counts. Include only direct `package/ValueSet-*.json`
 resources. The core packages include teaching examples. Index each definition by canonical
 URL and business version, retaining its source package and resource ID for retrieval.
@@ -9,9 +9,12 @@ URL and business version, retaining its source package and resource ID for retri
 | --- | --- | ---: |
 | FHIR R4 Core | 4.0.1 | 1,316 |
 | FHIR R5 Core | 5.0.0 | 788 |
+| HL7 Terminology (THO) | 7.5.0 | 2,540 |
+| FHIR Extensions Pack | 5.4.1 | 80 |
 | US Core | 7.0.0 | 29 |
 | International Patient Summary | 2.0.0 | 36 |
 | Genomics Reporting | 3.0.0 | 19 |
+| mCODE | 4.0.0 | 103 |
 
 ## Test inputs
 
