@@ -1,0 +1,742 @@
+[
+  {
+    "id": "exact-explicit-ncit",
+    "kind": "roundtrip",
+    "fhirVersion": "4.0.1",
+    "description": "Explicit NCIt concepts with unique held version round-trip losslessly in plain FHIR.",
+    "fhir": {
+      "resourceType": "ValueSet",
+      "url": "https://example.org/fhir/ValueSet/ncit-neoplasm-sample",
+      "version": "1.0.0",
+      "name": "NcitNeoplasmSample",
+      "title": "NCIt Neoplasm Sample",
+      "status": "active",
+      "description": "Selected NCIt neoplasm concepts.",
+      "publisher": "Example Clinical Group",
+      "compose": {
+        "include": [
+          {
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "version": "26.11e",
+            "concept": [
+              {
+                "code": "C3224",
+                "display": "Melanoma"
+              },
+              {
+                "code": "C25190",
+                "display": "Neoplasm"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "expect": {
+      "importFidelity": "exact",
+      "exportPlainFidelity": "exact",
+      "exportWithExtensionsFidelity": "exact",
+      "identifier": "https://example.org/fhir/ValueSet/ncit-neoplasm-sample",
+      "cedarVersion": "1.0.0",
+      "status": "published",
+      "valuesCount": 2,
+      "excludeCount": 0,
+      "includeInactive": false,
+      "droppedMetadataContains": [
+        "/publisher"
+      ],
+      "pinPrecisionLossCount": 0,
+      "plainRoundTripExactVersionIds": true
+    }
+  },
+  {
+    "id": "genomics-hpo-and-so-aliases",
+    "kind": "roundtrip",
+    "fhirVersion": "4.0.1",
+    "description": "HL7 Genomics Reporting HPO and SO canonical URLs resolve to held BioPortal HP and SO.",
+    "fhir": {
+      "resourceType": "ValueSet",
+      "url": "http://hl7.org/fhir/uv/genomics-reporting/ValueSet/sample-genomics",
+      "version": "3.0.0",
+      "title": "Genomics Sample",
+      "status": "active",
+      "compose": {
+        "include": [
+          {
+            "system": "http://human-phenotype-ontology.org",
+            "version": "2025-05-06",
+            "concept": [
+              {
+                "code": "HP:0000006",
+                "display": "Autosomal dominant inheritance"
+              },
+              {
+                "code": "HP:0000007",
+                "display": "Autosomal recessive inheritance"
+              }
+            ]
+          },
+          {
+            "system": "http://www.sequenceontology.org",
+            "version": "2025-03-14",
+            "filter": [
+              {
+                "property": "concept",
+                "op": "is-a",
+                "value": "SO:0001059"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "expect": {
+      "importFidelity": "exact",
+      "exportPlainFidelity": "exact",
+      "exportWithExtensionsFidelity": "exact",
+      "identifier": "http://hl7.org/fhir/uv/genomics-reporting/ValueSet/sample-genomics",
+      "valuesCount": 3,
+      "excludeCount": 0,
+      "expectedAcronyms": [
+        "HP",
+        "HP",
+        "SO"
+      ],
+      "pinPrecisionLossCount": 0,
+      "plainRoundTripExactVersionIds": true
+    }
+  },
+  {
+    "id": "branch-operators-r5",
+    "kind": "roundtrip",
+    "fhirVersion": "5.0.0",
+    "description": "R5 branch operators is-a, descendent-of, and descendent-leaf map to CEDAR BranchOperator spellings and back.",
+    "fhir": {
+      "resourceType": "ValueSet",
+      "url": "https://example.org/fhir/ValueSet/r5-branch-ops",
+      "version": "1.0.0",
+      "title": "R5 Branch Operators",
+      "status": "active",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "version": "http://snomed.info/sct/900000000000207008/version/20250901",
+            "filter": [
+              {
+                "property": "concept",
+                "op": "is-a",
+                "value": "73211009"
+              }
+            ]
+          },
+          {
+            "system": "http://snomed.info/sct",
+            "version": "http://snomed.info/sct/900000000000207008/version/20250901",
+            "filter": [
+              {
+                "property": "concept",
+                "op": "descendent-of",
+                "value": "123038009"
+              }
+            ]
+          },
+          {
+            "system": "http://snomed.info/sct",
+            "version": "http://snomed.info/sct/900000000000207008/version/20250901",
+            "filter": [
+              {
+                "property": "concept",
+                "op": "descendent-leaf",
+                "value": "404684003"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "expect": {
+      "importFidelity": "exact",
+      "exportPlainFidelity": "exact",
+      "exportWithExtensionsFidelity": "exact",
+      "exportR4Fidelity": "unsupported",
+      "exportR4ErrorCode": "unsupportedOperatorInFhirR4",
+      "valuesCount": 3,
+      "expectedBranchOperators": [
+        "is-a",
+        "descendant-of",
+        "descendant-leaf"
+      ],
+      "expectedFhirFilterOps": [
+        "is-a",
+        "descendent-of",
+        "descendent-leaf"
+      ]
+    }
+  },
+  {
+    "id": "composed-exclude-and-inactive",
+    "kind": "roundtrip",
+    "fhirVersion": "5.0.0",
+    "description": "compose.inactive=true plus exclusions of explicit concepts and strict descendant branches.",
+    "fhir": {
+      "resourceType": "ValueSet",
+      "url": "https://example.org/fhir/ValueSet/composed-exclude-inactive",
+      "version": "2.0.0",
+      "title": "Composed Exclude Inactive",
+      "status": "draft",
+      "compose": {
+        "inactive": true,
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/account-status",
+            "version": "5.0.0"
+          }
+        ],
+        "exclude": [
+          {
+            "system": "http://hl7.org/fhir/account-status",
+            "version": "5.0.0",
+            "concept": [
+              {
+                "code": "entered-in-error",
+                "display": "Entered in error"
+              }
+            ]
+          },
+          {
+            "system": "http://snomed.info/sct",
+            "version": "http://snomed.info/sct/900000000000207008/version/20250901",
+            "filter": [
+              {
+                "property": "concept",
+                "op": "descendent-of",
+                "value": "123038009"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "expect": {
+      "importFidelity": "exact",
+      "exportWithExtensionsFidelity": "exact",
+      "status": "draft",
+      "valuesCount": 1,
+      "excludeCount": 2,
+      "includeInactive": true
+    }
+  },
+  {
+    "id": "intersection-system-and-valueset",
+    "kind": "roundtrip",
+    "fhirVersion": "4.0.1",
+    "description": "Single include group combining system and valueSet maps to CEDAR IntersectionOperand.",
+    "fhir": {
+      "resourceType": "ValueSet",
+      "url": "https://example.org/fhir/ValueSet/intersection-sample",
+      "version": "1.0.0",
+      "title": "Intersection Sample",
+      "status": "active",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "version": "4.0.1",
+            "valueSet": [
+              "http://hl7.org/fhir/ValueSet/administrative-gender|4.0.1"
+            ]
+          }
+        ]
+      }
+    },
+    "expect": {
+      "importFidelity": "exact",
+      "exportPlainFidelity": "exact",
+      "exportWithExtensionsFidelity": "exact",
+      "valuesCount": 1,
+      "hasIntersection": true,
+      "hasReference": true
+    }
+  },
+  {
+    "id": "reused-version-icd10cm-code-mapping",
+    "kind": "cedar-roundtrip",
+    "fhirVersion": "4.0.1",
+    "description": "ICD-10-CM pinned to older snapshot under reused version 2026 requires codeMapping / pin extension for exact round-trip.",
+    "cedar": {
+      "name": "ICD-10-CM Diabetes (2026 older)",
+      "description": "Pinned to the older of two 2026 snapshots.",
+      "identifier": "https://example.org/fhir/ValueSet/icd10cm-diabetes-2026",
+      "version": "1.0.0",
+      "status": "published",
+      "values": [
+        {
+          "type": "class",
+          "uri": "http://purl.bioontology.org/ontology/ICD10CM/E11.9",
+          "source": "ICD10CM",
+          "label": "Type 2 diabetes mellitus without complications",
+          "prefLabel": "Type 2 diabetes mellitus without complications",
+          "sourceSystem": "bioportal",
+          "iri": "http://purl.bioontology.org/ontology/ICD10CM",
+          "version": {
+            "id": "bb00000000000000000000000000000000000000000000000000000000000001",
+            "effectiveDate": "2025-10-01",
+            "declaredVersion": "2026"
+          }
+        }
+      ]
+    },
+    "expect": {
+      "exportWithExtensionsFidelity": "exact-with-code-mapping",
+      "exportPlainFidelity": "lossy",
+      "pinPrecisionLossReasons": [
+        "ambiguousPublisherVersion",
+        "derivedCodeMapping"
+      ],
+      "plainPinPrecisionLossReasons": [
+        "ambiguousPublisherVersion",
+        "derivedCodeMapping",
+        "pinDroppedWithoutExtension"
+      ],
+      "roundTripWithExtensionsExactVersionId": "bb00000000000000000000000000000000000000000000000000000000000001",
+      "roundTripPlainDriftsToVersionId": "bb00000000000000000000000000000000000000000000000000000000000002"
+    }
+  },
+  {
+    "id": "reused-version-loinc-code-mapping",
+    "kind": "cedar-roundtrip",
+    "fhirVersion": "4.0.1",
+    "description": "LOINC pinned to older snapshot under reused version 281 / 2.81 requires codeMapping / pin extension for exact round-trip.",
+    "cedar": {
+      "name": "LOINC Cholesterol (2.81 older)",
+      "description": "Pinned to the older of two LOINC 281 snapshots.",
+      "identifier": "https://example.org/fhir/ValueSet/loinc-cholesterol-281",
+      "version": "1.0.0",
+      "status": "published",
+      "values": [
+        {
+          "type": "class",
+          "uri": "http://purl.bioontology.org/ontology/LNC/2093-3",
+          "source": "LOINC",
+          "label": "Cholesterol [Mass/volume] in Serum or Plasma",
+          "prefLabel": "Cholesterol [Mass/volume] in Serum or Plasma",
+          "sourceSystem": "bioportal",
+          "iri": "http://purl.bioontology.org/ontology/LNC",
+          "version": {
+            "id": "cc00000000000000000000000000000000000000000000000000000000000001",
+            "effectiveDate": "2025-08-01",
+            "declaredVersion": "281"
+          }
+        }
+      ]
+    },
+    "expect": {
+      "exportWithExtensionsFidelity": "exact-with-code-mapping",
+      "exportPlainFidelity": "lossy",
+      "exportedFhirVersionString": "2.81",
+      "pinPrecisionLossReasons": [
+        "ambiguousPublisherVersion",
+        "derivedCodeMapping"
+      ],
+      "roundTripWithExtensionsExactVersionId": "cc00000000000000000000000000000000000000000000000000000000000001",
+      "roundTripPlainDriftsToVersionId": "cc00000000000000000000000000000000000000000000000000000000000002"
+    }
+  },
+  {
+    "id": "no-publisher-version-iso21089",
+    "kind": "cedar-roundtrip",
+    "fhirVersion": "4.0.1",
+    "description": "CodeSystem with no publisher version loses its snapshot pin in plain FHIR unless cedar-source-pin is included.",
+    "cedar": {
+      "name": "ISO 21089 Lifecycle Events",
+      "description": "Pinned snapshot on a CodeSystem that declares no publisher version.",
+      "identifier": "https://example.org/fhir/ValueSet/iso-21089-pinned",
+      "version": "1.0.0",
+      "status": "published",
+      "values": [
+        {
+          "type": "class",
+          "uri": "http://terminology.hl7.org/CodeSystem/iso-21089-lifecycle#amend",
+          "source": "tho-iso-21089-lifecycle",
+          "label": "Amend (Update) Record Lifecycle Event",
+          "prefLabel": "Amend (Update) Record Lifecycle Event",
+          "sourceSystem": "fhir",
+          "iri": "http://terminology.hl7.org/CodeSystem/iso-21089-lifecycle",
+          "version": {
+            "id": "ee00000000000000000000000000000000000000000000000000000000000001"
+          }
+        }
+      ]
+    },
+    "expect": {
+      "exportWithExtensionsFidelity": "exact-with-code-mapping",
+      "exportPlainFidelity": "lossy",
+      "exportedFhirVersionOmitted": true,
+      "pinPrecisionLossReasons": [
+        "missingPublisherVersion"
+      ],
+      "plainPinPrecisionLossReasons": [
+        "missingPublisherVersion",
+        "pinDroppedWithoutExtension"
+      ],
+      "roundTripWithExtensionsExactVersionId": "ee00000000000000000000000000000000000000000000000000000000000001"
+    }
+  },
+  {
+    "id": "identical-content-r4-vs-r5-account-status",
+    "kind": "identical-content-pair",
+    "description": "R4 (4.0.1) and R5 (5.0.0) of account-status share one content hash; declaredVersion preserves the authored release label on export.",
+    "fhirR4": {
+      "resourceType": "ValueSet",
+      "url": "http://hl7.org/fhir/ValueSet/account-status",
+      "version": "4.0.1",
+      "title": "AccountStatus",
+      "status": "active",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/account-status",
+            "version": "4.0.1"
+          }
+        ]
+      }
+    },
+    "fhirR5": {
+      "resourceType": "ValueSet",
+      "url": "http://hl7.org/fhir/ValueSet/account-status",
+      "version": "5.0.0",
+      "title": "AccountStatus",
+      "status": "active",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/account-status",
+            "version": "5.0.0"
+          }
+        ]
+      }
+    },
+    "expect": {
+      "sharedVersionId": "ff00000000000000000000000000000000000000000000000000000000000001",
+      "r4ExportedIncludeVersion": "4.0.1",
+      "r5ExportedIncludeVersion": "5.0.0"
+    }
+  },
+  {
+    "id": "normalized-is-not-a-single-system",
+    "kind": "import-and-export",
+    "fhirVersion": "4.0.1",
+    "description": "Single-system concept is-not-a rewrites safely to ontology include + is-a branch exclude with a diagnostic note.",
+    "fhir": {
+      "resourceType": "ValueSet",
+      "url": "http://hl7.org/fhir/ValueSet/patient-contactrelationship",
+      "version": "4.0.1",
+      "title": "Patient Contact Relationship",
+      "status": "active",
+      "compose": {
+        "include": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v2-0131",
+            "version": "2.9",
+            "filter": [
+              {
+                "property": "concept",
+                "op": "is-not-a",
+                "value": "O"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "expect": {
+      "importFidelity": "exact",
+      "diagnosticCodesContains": [
+        "normalizedIsNotA"
+      ],
+      "valuesCount": 1,
+      "excludeCount": 1
+    }
+  },
+  {
+    "id": "refused-is-not-a-multi-include-same-system",
+    "kind": "import-refusal",
+    "fhirVersion": "4.0.1",
+    "description": "is-not-a cannot be rewritten to top-level exclude when another include references the same system.",
+    "fhir": {
+      "resourceType": "ValueSet",
+      "url": "https://example.org/fhir/ValueSet/multi-include-is-not-a",
+      "version": "1.0.0",
+      "title": "Multi-include is-not-a",
+      "status": "draft",
+      "compose": {
+        "include": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v2-0131",
+            "version": "2.9",
+            "filter": [
+              {
+                "property": "concept",
+                "op": "is-not-a",
+                "value": "O"
+              }
+            ]
+          },
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v2-0131",
+            "version": "2.9",
+            "concept": [
+              {
+                "code": "O",
+                "display": "Other"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "expect": {
+      "importFidelity": "unsupported",
+      "errorCodesContains": [
+        "unsupportedFilterOperator"
+      ]
+    }
+  },
+  {
+    "id": "refused-property-filter-loinc",
+    "kind": "import-refusal",
+    "fhirVersion": "4.0.1",
+    "description": "Non-hierarchy property filters (e.g., LOINC SCALE_TYP = Doc) are explicitly refused.",
+    "fhir": {
+      "resourceType": "ValueSet",
+      "url": "http://hl7.org/fhir/ValueSet/doc-typecodes",
+      "version": "4.0.1",
+      "title": "FHIR Document Type Codes",
+      "status": "active",
+      "compose": {
+        "include": [
+          {
+            "system": "http://loinc.org",
+            "filter": [
+              {
+                "property": "SCALE_TYP",
+                "op": "=",
+                "value": "Doc"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "expect": {
+      "importFidelity": "unsupported",
+      "errorCodesContains": [
+        "unsupportedFilterProperty"
+      ]
+    }
+  },
+  {
+    "id": "refused-locked-date",
+    "kind": "import-refusal",
+    "fhirVersion": "4.0.1",
+    "description": "compose.lockedDate is explicitly refused rather than silently ignored.",
+    "fhir": {
+      "resourceType": "ValueSet",
+      "url": "http://hl7.org/fhir/ValueSet/example-extensional",
+      "version": "4.0.1",
+      "title": "Locked Date Example",
+      "status": "draft",
+      "compose": {
+        "lockedDate": "2012-06-13",
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "version": "4.0.1"
+          }
+        ]
+      }
+    },
+    "expect": {
+      "importFidelity": "unsupported",
+      "errorCodesContains": [
+        "unsupportedLockedDate"
+      ]
+    }
+  },
+  {
+    "id": "refused-invalid-system-uri",
+    "kind": "import-refusal",
+    "fhirVersion": "4.0.1",
+    "description": "Relative or malformed CodeSystem URIs such as #hacked are refused.",
+    "fhir": {
+      "resourceType": "ValueSet",
+      "url": "http://hl7.org/fhir/ValueSet/example-hierarchical",
+      "version": "4.0.1",
+      "title": "Invalid System URI",
+      "status": "draft",
+      "compose": {
+        "include": [
+          {
+            "system": "#hacked",
+            "concept": [
+              {
+                "code": "invalid"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "expect": {
+      "importFidelity": "unsupported",
+      "errorCodesContains": [
+        "invalidSystemUri"
+      ]
+    }
+  },
+  {
+    "id": "refused-unheld-pins",
+    "kind": "import-refusal",
+    "fhirVersion": "4.0.1",
+    "description": "Unheld explicit pins (SNOMED US Edition, LOINC 2.36) are never silently downgraded to latest.",
+    "fhir": {
+      "resourceType": "ValueSet",
+      "url": "https://example.org/fhir/ValueSet/unheld-pins",
+      "version": "1.0.0",
+      "title": "Unheld Pins",
+      "status": "active",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "version": "http://snomed.info/sct/731000124108/version/20240901",
+            "concept": [
+              {
+                "code": "73211009",
+                "display": "Diabetes mellitus"
+              }
+            ]
+          },
+          {
+            "system": "http://loinc.org",
+            "version": "2.36",
+            "concept": [
+              {
+                "code": "2093-3"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "expect": {
+      "importFidelity": "unsupported",
+      "errorCodesContains": [
+        "editionNotHeld",
+        "versionNotHeld"
+      ]
+    }
+  },
+  {
+    "id": "vsac-shaped-oid-grouping",
+    "kind": "import-and-export",
+    "fhirVersion": "4.0.1",
+    "description": "Synthetic public-safe VSAC-shaped ValueSet using OID canonical URL, urn:oid system alias, non-semver version, and grouping valueSet reference.",
+    "fhir": {
+      "resourceType": "ValueSet",
+      "id": "2.16.840.1.113883.3.464.1003.103.12.1099",
+      "url": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.103.12.1099",
+      "version": "20240307",
+      "name": "DiabetesGroupingSample",
+      "title": "Diabetes Grouping (VSAC-shaped)",
+      "status": "active",
+      "publisher": "Synthetic VSAC Steward",
+      "compose": {
+        "include": [
+          {
+            "system": "urn:oid:2.16.840.1.113883.6.96",
+            "version": "http://snomed.info/sct/900000000000207008/version/20250901",
+            "concept": [
+              {
+                "code": "73211009",
+                "display": "Diabetes mellitus"
+              }
+            ]
+          },
+          {
+            "valueSet": [
+              "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.103.12.1001|20240307"
+            ]
+          }
+        ]
+      }
+    },
+    "expect": {
+      "importFidelity": "exact",
+      "identifier": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.103.12.1099",
+      "cedarVersionOmitted": true,
+      "diagnosticCodesContains": [
+        "nonSemverFhirVersion"
+      ],
+      "valuesCount": 2,
+      "hasReference": true
+    }
+  },
+  {
+    "id": "export-lossy-max-depth",
+    "kind": "cedar-export",
+    "fhirVersion": "4.0.1",
+    "description": "CEDAR branch maxDepth > 0 has no portable FHIR filter equivalent and exports as lossy with droppedMaxDepth warning.",
+    "cedar": {
+      "name": "Limited Depth Branch",
+      "description": "Branch capped at depth 2.",
+      "identifier": "https://example.org/fhir/ValueSet/max-depth-branch",
+      "version": "1.0.0",
+      "status": "published",
+      "values": [
+        {
+          "type": "branch",
+          "uri": "http://purl.bioontology.org/ontology/SNOMEDCT/73211009",
+          "source": "SNOMED CT",
+          "acronym": "SNOMEDCT",
+          "name": "Diabetes mellitus",
+          "maxDepth": 2,
+          "sourceSystem": "bioportal",
+          "iri": "http://purl.bioontology.org/ontology/SNOMEDCT",
+          "operator": "is-a",
+          "version": {
+            "id": "dd00000000000000000000000000000000000000000000000000000000000001",
+            "effectiveDate": "2025-09-01",
+            "declaredVersion": "http://snomed.info/sct/900000000000207008/version/20250901"
+          }
+        }
+      ]
+    },
+    "expect": {
+      "exportWithExtensionsFidelity": "lossy",
+      "diagnosticCodesContains": [
+        "droppedMaxDepth"
+      ]
+    }
+  },
+  {
+    "id": "export-refused-non-coded",
+    "kind": "cedar-export",
+    "fhirVersion": "4.0.1",
+    "description": "Non-coded value constraints (xsd:string) are refused for FHIR ValueSet export.",
+    "cedar": {
+      "name": "Sample Text Rule",
+      "description": "String length constraint.",
+      "datatype": "xsd:string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "expect": {
+      "exportWithExtensionsFidelity": "unsupported",
+      "errorCodesContains": [
+        "nonCodedValueConstraint"
+      ]
+    }
+  }
+]

@@ -1,0 +1,463 @@
+{
+  "schemaVersion": "1",
+  "registryVersion": "contract-fixture-1",
+  "codeSystems": [
+    {
+      "canonicalSystem": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+      "aliases": [
+        "urn:oid:2.16.840.1.113883.3.26.1.1"
+      ],
+      "sourceSystem": "bioportal",
+      "sourceAcronym": "NCIT",
+      "sourceIri": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+      "name": "NCI Thesaurus",
+      "tier": "curated",
+      "versionStyle": "exact",
+      "iriPrefix": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#",
+      "snapshots": [
+        {
+          "id": "aa00000000000000000000000000000000000000000000000000000000000001",
+          "effectiveDate": "2026-11-30",
+          "declaredVersions": [
+            "26.11e"
+          ],
+          "latest": true,
+          "notationsCaptured": true,
+          "caseSensitive": true,
+          "codes": {
+            "C3224": {
+              "iri": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3224",
+              "label": "Melanoma"
+            },
+            "C12345": {
+              "iri": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C12345",
+              "label": "Cell"
+            },
+            "C25190": {
+              "iri": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C25190",
+              "label": "Neoplasm"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonicalSystem": "http://purl.obolibrary.org/obo/hp.owl",
+      "aliases": [
+        "http://purl.obolibrary.org/obo/hp",
+        "http://human-phenotype-ontology.org"
+      ],
+      "sourceSystem": "bioportal",
+      "sourceAcronym": "HP",
+      "sourceIri": "http://purl.obolibrary.org/obo/hp.owl",
+      "name": "Human Phenotype Ontology (HPO)",
+      "tier": "curated",
+      "versionStyle": "oboDate",
+      "iriPrefix": "http://purl.obolibrary.org/obo/HP_",
+      "snapshots": [
+        {
+          "id": "aa00000000000000000000000000000000000000000000000000000000000002",
+          "effectiveDate": "2025-05-06",
+          "declaredVersions": [
+            "2025-05-06"
+          ],
+          "latest": true,
+          "notationsCaptured": true,
+          "caseSensitive": true,
+          "codes": {
+            "HP:0000006": {
+              "iri": "http://purl.obolibrary.org/obo/HP_0000006",
+              "label": "Autosomal dominant inheritance"
+            },
+            "HP:0000007": {
+              "iri": "http://purl.obolibrary.org/obo/HP_0000007",
+              "label": "Autosomal recessive inheritance"
+            },
+            "HP:0001250": {
+              "iri": "http://purl.obolibrary.org/obo/HP_0001250",
+              "label": "Seizure"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonicalSystem": "http://purl.obolibrary.org/obo/so.owl",
+      "aliases": [
+        "http://purl.obolibrary.org/obo/so",
+        "http://www.sequenceontology.org"
+      ],
+      "sourceSystem": "bioportal",
+      "sourceAcronym": "SO",
+      "sourceIri": "http://purl.obolibrary.org/obo/so.owl",
+      "name": "Sequence Ontology (SO)",
+      "tier": "curated",
+      "versionStyle": "oboDate",
+      "iriPrefix": "http://purl.obolibrary.org/obo/SO_",
+      "snapshots": [
+        {
+          "id": "aa00000000000000000000000000000000000000000000000000000000000003",
+          "effectiveDate": "2025-03-14",
+          "declaredVersions": [
+            "2025-03-14"
+          ],
+          "latest": true,
+          "notationsCaptured": true,
+          "caseSensitive": true,
+          "codes": {
+            "SO:0001059": {
+              "iri": "http://purl.obolibrary.org/obo/SO_0001059",
+              "label": "sequence_alteration"
+            },
+            "SO:0001583": {
+              "iri": "http://purl.obolibrary.org/obo/SO_0001583",
+              "label": "missense_variant"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonicalSystem": "http://hl7.org/fhir/sid/icd-10-cm",
+      "aliases": [
+        "urn:oid:2.16.840.1.113883.6.90"
+      ],
+      "sourceSystem": "bioportal",
+      "sourceAcronym": "ICD10CM",
+      "sourceIri": "http://purl.bioontology.org/ontology/ICD10CM",
+      "name": "ICD-10-CM",
+      "tier": "curated",
+      "versionStyle": "exact",
+      "iriPrefix": "http://purl.bioontology.org/ontology/ICD10CM/",
+      "snapshots": [
+        {
+          "id": "bb00000000000000000000000000000000000000000000000000000000000001",
+          "effectiveDate": "2025-10-01",
+          "declaredVersions": [
+            "2026"
+          ],
+          "latest": false,
+          "notationsCaptured": false,
+          "caseSensitive": true,
+          "codeMappingId": "cm-icd10cm-2026-older",
+          "codes": {
+            "E11.9": {
+              "iri": "http://purl.bioontology.org/ontology/ICD10CM/E11.9",
+              "label": "Type 2 diabetes mellitus without complications"
+            }
+          }
+        },
+        {
+          "id": "bb00000000000000000000000000000000000000000000000000000000000002",
+          "effectiveDate": "2026-04-01",
+          "declaredVersions": [
+            "2026"
+          ],
+          "latest": true,
+          "notationsCaptured": false,
+          "caseSensitive": true,
+          "codeMappingId": "cm-icd10cm-2026-newer",
+          "codes": {
+            "E11.9": {
+              "iri": "http://purl.bioontology.org/ontology/ICD10CM/E11.9",
+              "label": "Type 2 diabetes mellitus without complications"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonicalSystem": "http://loinc.org",
+      "aliases": [
+        "urn:oid:2.16.840.1.113883.6.1"
+      ],
+      "sourceSystem": "bioportal",
+      "sourceAcronym": "LOINC",
+      "sourceIri": "http://purl.bioontology.org/ontology/LNC",
+      "name": "LOINC",
+      "tier": "curated",
+      "versionStyle": "loinc",
+      "iriPrefix": "http://purl.bioontology.org/ontology/LNC/",
+      "snapshots": [
+        {
+          "id": "cc00000000000000000000000000000000000000000000000000000000000001",
+          "effectiveDate": "2025-08-01",
+          "declaredVersions": [
+            "281"
+          ],
+          "latest": false,
+          "notationsCaptured": false,
+          "caseSensitive": true,
+          "codeMappingId": "cm-loinc-281-older",
+          "codes": {
+            "2093-3": {
+              "iri": "http://purl.bioontology.org/ontology/LNC/2093-3",
+              "label": "Cholesterol [Mass/volume] in Serum or Plasma"
+            }
+          }
+        },
+        {
+          "id": "cc00000000000000000000000000000000000000000000000000000000000002",
+          "effectiveDate": "2025-11-01",
+          "declaredVersions": [
+            "281"
+          ],
+          "latest": true,
+          "notationsCaptured": false,
+          "caseSensitive": true,
+          "codeMappingId": "cm-loinc-281-newer",
+          "codes": {
+            "2093-3": {
+              "iri": "http://purl.bioontology.org/ontology/LNC/2093-3",
+              "label": "Cholesterol [Mass/volume] in Serum or Plasma"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonicalSystem": "http://snomed.info/sct",
+      "aliases": [
+        "urn:oid:2.16.840.1.113883.6.96"
+      ],
+      "sourceSystem": "bioportal",
+      "sourceAcronym": "SNOMEDCT",
+      "sourceIri": "http://purl.bioontology.org/ontology/SNOMEDCT",
+      "name": "SNOMED CT",
+      "tier": "curated",
+      "versionStyle": "snomed",
+      "iriPrefix": "http://purl.bioontology.org/ontology/SNOMEDCT/",
+      "snapshots": [
+        {
+          "id": "dd00000000000000000000000000000000000000000000000000000000000001",
+          "effectiveDate": "2025-09-01",
+          "declaredVersions": [
+            "http://snomed.info/sct/900000000000207008/version/20250901"
+          ],
+          "latest": true,
+          "notationsCaptured": true,
+          "caseSensitive": true,
+          "codes": {
+            "73211009": {
+              "iri": "http://purl.bioontology.org/ontology/SNOMEDCT/73211009",
+              "label": "Diabetes mellitus"
+            },
+            "404684003": {
+              "iri": "http://purl.bioontology.org/ontology/SNOMEDCT/404684003",
+              "label": "Clinical finding"
+            },
+            "123038009": {
+              "iri": "http://purl.bioontology.org/ontology/SNOMEDCT/123038009",
+              "label": "Specimen"
+            },
+            "119297000": {
+              "iri": "http://purl.bioontology.org/ontology/SNOMEDCT/119297000",
+              "label": "Blood specimen"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonicalSystem": "http://terminology.hl7.org/CodeSystem/iso-21089-lifecycle",
+      "aliases": [],
+      "sourceSystem": "fhir",
+      "sourceAcronym": "tho-iso-21089-lifecycle",
+      "sourceIri": "http://terminology.hl7.org/CodeSystem/iso-21089-lifecycle",
+      "name": "ISO 21089-2017 Health Record Lifecycle Events",
+      "tier": "catalog",
+      "versionStyle": "exact",
+      "iriPrefix": "http://terminology.hl7.org/CodeSystem/iso-21089-lifecycle#",
+      "snapshots": [
+        {
+          "id": "ee00000000000000000000000000000000000000000000000000000000000001",
+          "effectiveDate": null,
+          "declaredVersions": [],
+          "latest": true,
+          "notationsCaptured": true,
+          "caseSensitive": true,
+          "codes": {
+            "originate": {
+              "iri": "http://terminology.hl7.org/CodeSystem/iso-21089-lifecycle#originate",
+              "label": "Originate/Retain Record Lifecycle Event"
+            },
+            "amend": {
+              "iri": "http://terminology.hl7.org/CodeSystem/iso-21089-lifecycle#amend",
+              "label": "Amend (Update) Record Lifecycle Event"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonicalSystem": "http://hl7.org/fhir/account-status",
+      "aliases": [],
+      "sourceSystem": "fhir",
+      "sourceAcronym": "fhir-account-status",
+      "sourceIri": "http://hl7.org/fhir/account-status",
+      "name": "AccountStatus",
+      "tier": "catalog",
+      "versionStyle": "exact",
+      "iriPrefix": "http://hl7.org/fhir/account-status#",
+      "snapshots": [
+        {
+          "id": "ff00000000000000000000000000000000000000000000000000000000000001",
+          "effectiveDate": "2023-03-26",
+          "declaredVersions": [
+            "4.0.1",
+            "5.0.0"
+          ],
+          "latest": true,
+          "notationsCaptured": true,
+          "caseSensitive": true,
+          "codes": {
+            "active": {
+              "iri": "http://hl7.org/fhir/account-status#active",
+              "label": "Active"
+            },
+            "inactive": {
+              "iri": "http://hl7.org/fhir/account-status#inactive",
+              "label": "Inactive"
+            },
+            "entered-in-error": {
+              "iri": "http://hl7.org/fhir/account-status#entered-in-error",
+              "label": "Entered in error"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonicalSystem": "http://terminology.hl7.org/CodeSystem/v2-0131",
+      "aliases": [],
+      "sourceSystem": "fhir",
+      "sourceAcronym": "tho-v2-0131",
+      "sourceIri": "http://terminology.hl7.org/CodeSystem/v2-0131",
+      "name": "contactRole2",
+      "tier": "catalog",
+      "versionStyle": "exact",
+      "iriPrefix": "http://terminology.hl7.org/CodeSystem/v2-0131#",
+      "snapshots": [
+        {
+          "id": "1100000000000000000000000000000000000000000000000000000000000001",
+          "effectiveDate": "2018-08-12",
+          "declaredVersions": [
+            "2.9"
+          ],
+          "latest": true,
+          "notationsCaptured": true,
+          "caseSensitive": true,
+          "codes": {
+            "C": {
+              "iri": "http://terminology.hl7.org/CodeSystem/v2-0131#C",
+              "label": "Emergency Contact"
+            },
+            "E": {
+              "iri": "http://terminology.hl7.org/CodeSystem/v2-0131#E",
+              "label": "Employer"
+            },
+            "O": {
+              "iri": "http://terminology.hl7.org/CodeSystem/v2-0131#O",
+              "label": "Other"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonicalSystem": "http://hl7.org/fhir/administrative-gender",
+      "aliases": [],
+      "sourceSystem": "fhir",
+      "sourceAcronym": "fhir-administrative-gender",
+      "sourceIri": "http://hl7.org/fhir/administrative-gender",
+      "name": "AdministrativeGender",
+      "tier": "catalog",
+      "versionStyle": "exact",
+      "iriPrefix": "http://hl7.org/fhir/administrative-gender#",
+      "snapshots": [
+        {
+          "id": "2200000000000000000000000000000000000000000000000000000000000001",
+          "effectiveDate": "2019-11-01",
+          "declaredVersions": [
+            "4.0.1"
+          ],
+          "latest": false,
+          "notationsCaptured": true,
+          "caseSensitive": true,
+          "codes": {
+            "male": {
+              "iri": "http://hl7.org/fhir/administrative-gender#male",
+              "label": "Male"
+            },
+            "female": {
+              "iri": "http://hl7.org/fhir/administrative-gender#female",
+              "label": "Female"
+            },
+            "other": {
+              "iri": "http://hl7.org/fhir/administrative-gender#other",
+              "label": "Other"
+            },
+            "unknown": {
+              "iri": "http://hl7.org/fhir/administrative-gender#unknown",
+              "label": "Unknown"
+            }
+          }
+        },
+        {
+          "id": "2200000000000000000000000000000000000000000000000000000000000002",
+          "effectiveDate": "2023-03-26",
+          "declaredVersions": [
+            "5.0.0"
+          ],
+          "latest": true,
+          "notationsCaptured": true,
+          "caseSensitive": true,
+          "codes": {
+            "male": {
+              "iri": "http://hl7.org/fhir/administrative-gender#male",
+              "label": "Male"
+            },
+            "female": {
+              "iri": "http://hl7.org/fhir/administrative-gender#female",
+              "label": "Female"
+            },
+            "other": {
+              "iri": "http://hl7.org/fhir/administrative-gender#other",
+              "label": "Other"
+            },
+            "unknown": {
+              "iri": "http://hl7.org/fhir/administrative-gender#unknown",
+              "label": "Unknown"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "canonicalSystem": "http://unitsofmeasure.org",
+      "aliases": [],
+      "sourceSystem": "external",
+      "sourceAcronym": "UCUM",
+      "sourceIri": "http://unitsofmeasure.org",
+      "name": "Unified Code for Units of Measure (UCUM)",
+      "tier": "curated",
+      "versionStyle": "exact",
+      "iriPrefix": "http://unitsofmeasure.org#",
+      "snapshots": []
+    }
+  ],
+  "valueSetReferences": [
+    {
+      "canonicalUrl": "http://hl7.org/fhir/ValueSet/administrative-gender",
+      "version": "4.0.1",
+      "cedarId": "https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000001",
+      "cedarVersion": "1.0.0"
+    },
+    {
+      "canonicalUrl": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.103.12.1001",
+      "version": "20240307",
+      "cedarId": "https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000002",
+      "cedarVersion": "1.0.0"
+    }
+  ]
+}

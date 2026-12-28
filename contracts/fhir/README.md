@@ -33,3 +33,7 @@ Run the [corpus tool](https://github.com/metadatacenter/cedar-development/blob/d
 from the CEDAR workspace. Keep downloaded packages, real resource bodies, generated indexes
 and external expansions outside Git. Keep the test fixtures here separate from the automatic
 CEDAR reader corpus under `artifacts/`.
+
+## Bidirectional exchange contract
+
+- [Exchange contract guide](exchange/README.md) · [resolver fixtures](exchange/resolver-fixtures.json) · [golden exchange cases](exchange/cases.json)
