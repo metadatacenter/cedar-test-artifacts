@@ -101,7 +101,11 @@
                 "xsd:string"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "schema:isBasedOn": {
           "type": "object",
@@ -112,7 +116,11 @@
                 "@id"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "schema:name": {
           "type": "object",
@@ -123,7 +131,11 @@
                 "xsd:string"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "schema:description": {
           "type": "object",
@@ -134,7 +146,11 @@
                 "xsd:string"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "pav:derivedFrom": {
           "type": "object",
@@ -145,7 +161,11 @@
                 "@id"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "pav:createdOn": {
           "type": "object",
@@ -156,7 +176,11 @@
                 "xsd:dateTime"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "pav:createdBy": {
           "type": "object",
@@ -167,7 +191,11 @@
                 "@id"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "pav:lastUpdatedOn": {
           "type": "object",
@@ -178,7 +206,11 @@
                 "xsd:dateTime"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "oslc:modifiedBy": {
           "type": "object",
@@ -189,7 +221,11 @@
                 "@id"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "skos:notation": {
           "type": "object",
@@ -200,7 +236,11 @@
                 "xsd:string"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "Element 3": {
           "enum": [
@@ -371,6 +411,12 @@
         "@context": {
           "type": "object",
           "properties": {
+            "_annotations": {
+              "type": "string",
+              "enum": [
+                "@nest"
+              ]
+            },
             "Element 2": {
               "enum": [
                 "https://schema.metadatacenter.org/properties/1be42ccb-b41e-4d13-9904-6d0d6f618061"
@@ -405,6 +451,40 @@
               "uniqueItems": true
             }
           ]
+        },
+        "_annotations": {
+          "type": "object",
+          "patternProperties": {
+            "^.+$": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "@id": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "@value": {
+                      "type": [
+                        "string",
+                        "number",
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
         },
         "Element 2": {
           "type": "array",
@@ -456,6 +536,12 @@
               "@context": {
                 "type": "object",
                 "properties": {
+                  "_annotations": {
+                    "type": "string",
+                    "enum": [
+                      "@nest"
+                    ]
+                  },
                   "Element 1": {
                     "enum": [
                       "https://schema.metadatacenter.org/properties/2d0c8610-be06-4ea4-8be3-f75b75b5ecd5"
@@ -490,6 +576,40 @@
                     "uniqueItems": true
                   }
                 ]
+              },
+              "_annotations": {
+                "type": "object",
+                "patternProperties": {
+                  "^.+$": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "@id": {
+                            "type": "string",
+                            "format": "uri"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "@value": {
+                            "type": [
+                              "string",
+                              "number",
+                              "boolean",
+                              "null"
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                },
+                "additionalProperties": false
               },
               "Element 1": {
                 "type": "array",
@@ -541,6 +661,12 @@
                     "@context": {
                       "type": "object",
                       "properties": {
+                        "_annotations": {
+                          "type": "string",
+                          "enum": [
+                            "@nest"
+                          ]
+                        },
                         "Text 1": {
                           "enum": [
                             "https://schema.metadatacenter.org/properties/8c2de61a-23df-40fc-a684-275f459222d7"
@@ -575,6 +701,40 @@
                           "uniqueItems": true
                         }
                       ]
+                    },
+                    "_annotations": {
+                      "type": "object",
+                      "patternProperties": {
+                        "^.+$": {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "@id": {
+                                  "type": "string",
+                                  "format": "uri"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "@value": {
+                                  "type": [
+                                    "string",
+                                    "number",
+                                    "boolean",
+                                    "null"
+                                  ]
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          ]
+                        }
+                      },
+                      "additionalProperties": false
                     },
                     "Text 1": {
                       "@id": "https://repo.metadatacenter.org/template-fields/83eed1ec-ee22-424e-87d6-30922bf84b66",

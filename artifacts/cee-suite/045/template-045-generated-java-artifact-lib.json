@@ -116,7 +116,11 @@
                 "xsd:string"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "schema:isBasedOn": {
           "type": "object",
@@ -127,7 +131,11 @@
                 "@id"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "schema:name": {
           "type": "object",
@@ -138,7 +146,11 @@
                 "xsd:string"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "schema:description": {
           "type": "object",
@@ -149,7 +161,11 @@
                 "xsd:string"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "pav:derivedFrom": {
           "type": "object",
@@ -160,7 +176,11 @@
                 "@id"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "pav:createdOn": {
           "type": "object",
@@ -171,7 +191,11 @@
                 "xsd:dateTime"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "pav:createdBy": {
           "type": "object",
@@ -182,7 +206,11 @@
                 "@id"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "pav:lastUpdatedOn": {
           "type": "object",
@@ -193,7 +221,11 @@
                 "xsd:dateTime"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "oslc:modifiedBy": {
           "type": "object",
@@ -204,7 +236,11 @@
                 "@id"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "skos:notation": {
           "type": "object",
@@ -215,7 +251,11 @@
                 "xsd:string"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "Release Date": {
           "enum": [
@@ -525,6 +565,12 @@
         "@context": {
           "type": "object",
           "properties": {
+            "_annotations": {
+              "type": "string",
+              "enum": [
+                "@nest"
+              ]
+            },
             "Study ID": {
               "enum": [
                 "https://schema.metadatacenter.org/properties/88119527-3676-4ff8-9889-4e711d1d6e9a"
@@ -607,6 +653,40 @@
               "uniqueItems": true
             }
           ]
+        },
+        "_annotations": {
+          "type": "object",
+          "patternProperties": {
+            "^.+$": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "@id": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "@value": {
+                      "type": [
+                        "string",
+                        "number",
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
         },
         "Study ID": {
           "@id": "https://repo.staging.metadatacenter.net/template-fields/a7fb387f-b081-4667-9771-ec3767121f92",
@@ -1532,6 +1612,12 @@
           "@context": {
             "type": "object",
             "properties": {
+              "_annotations": {
+                "type": "string",
+                "enum": [
+                  "@nest"
+                ]
+              },
               "Sample Name": {
                 "enum": [
                   "https://schema.metadatacenter.org/properties/d2f6f0d4-c2d5-44e3-b467-307bc8539de1"
@@ -1704,6 +1790,40 @@
                 "uniqueItems": true
               }
             ]
+          },
+          "_annotations": {
+            "type": "object",
+            "patternProperties": {
+              "^.+$": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "@id": {
+                        "type": "string",
+                        "format": "uri"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "@value": {
+                        "type": [
+                          "string",
+                          "number",
+                          "boolean",
+                          "null"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
           },
           "Sample Name": {
             "@id": "https://repo.metadatacenter.org/template-fields/0f22e0d1-1c6e-40ee-a816-61679f5ec2f5",
@@ -4070,6 +4190,12 @@
           "@context": {
             "type": "object",
             "properties": {
+              "_annotations": {
+                "type": "string",
+                "enum": [
+                  "@nest"
+                ]
+              },
               "Sample Name": {
                 "enum": [
                   "https://schema.metadatacenter.org/properties/417bce6e-0a00-4b91-ba3b-f7deb2eb3057"
@@ -4167,6 +4293,40 @@
                 "uniqueItems": true
               }
             ]
+          },
+          "_annotations": {
+            "type": "object",
+            "patternProperties": {
+              "^.+$": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "@id": {
+                        "type": "string",
+                        "format": "uri"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "@value": {
+                        "type": [
+                          "string",
+                          "number",
+                          "boolean",
+                          "null"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
           },
           "Sample Name": {
             "@id": "https://repo.staging.metadatacenter.org/template-fields/e9a10ebb-5a10-44ee-bdd6-5684650a3a4f",
@@ -5577,6 +5737,12 @@
         "@context": {
           "type": "object",
           "properties": {
+            "_annotations": {
+              "type": "string",
+              "enum": [
+                "@nest"
+              ]
+            },
             "User Annotations": {
               "enum": [
                 "https://schema.metadatacenter.org/properties/c8da19ce-de5c-4f74-87be-3c6ed0d15be3"
@@ -5611,6 +5777,40 @@
               "uniqueItems": true
             }
           ]
+        },
+        "_annotations": {
+          "type": "object",
+          "patternProperties": {
+            "^.+$": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "@id": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "@value": {
+                      "type": [
+                        "string",
+                        "number",
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
         },
         "Template Annotations": {
           "@id": "https://repo.metadatacenter.org/template-fields/111290cb-34a4-43b9-b1da-330a6f944370",

@@ -7,3 +7,9 @@ children:
     type: text-field
     name: "Textfield"
     description: "Help Text"
+  - key: "TextfieldChildExtra"
+    type: text-field
+    name: "Textfield extra"
+    description: "Help Text"
+    configuration:
+      overrideLabel: "TextfieldChildExtra"

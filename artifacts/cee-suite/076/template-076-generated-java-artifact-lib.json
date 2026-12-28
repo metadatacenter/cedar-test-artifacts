@@ -105,7 +105,11 @@
                 "xsd:string"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "schema:isBasedOn": {
           "type": "object",
@@ -116,7 +120,11 @@
                 "@id"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "schema:name": {
           "type": "object",
@@ -127,7 +135,11 @@
                 "xsd:string"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "schema:description": {
           "type": "object",
@@ -138,7 +150,11 @@
                 "xsd:string"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "pav:derivedFrom": {
           "type": "object",
@@ -149,7 +165,11 @@
                 "@id"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "pav:createdOn": {
           "type": "object",
@@ -160,7 +180,11 @@
                 "xsd:dateTime"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "pav:createdBy": {
           "type": "object",
@@ -171,7 +195,11 @@
                 "@id"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "pav:lastUpdatedOn": {
           "type": "object",
@@ -182,7 +210,11 @@
                 "xsd:dateTime"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "oslc:modifiedBy": {
           "type": "object",
@@ -193,7 +225,11 @@
                 "@id"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "skos:notation": {
           "type": "object",
@@ -204,7 +240,11 @@
                 "xsd:string"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "bioCADDIEDatasetIsh": {
           "enum": [
@@ -395,6 +435,12 @@
         "@context": {
           "type": "object",
           "properties": {
+            "_annotations": {
+              "type": "string",
+              "enum": [
+                "@nest"
+              ]
+            },
             "resolvableDatasetID": {
               "enum": [
                 "https://schema.metadatacenter.net/properties/resolvableDatasetID"
@@ -441,6 +487,40 @@
               "uniqueItems": true
             }
           ]
+        },
+        "_annotations": {
+          "type": "object",
+          "patternProperties": {
+            "^.+$": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "@id": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "@value": {
+                      "type": [
+                        "string",
+                        "number",
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
         },
         "resolvableDatasetID": {
           "@id": "https://repo.metadatacenter.net/template-fields/71507660-0f94-4eca-88c2-7d4469f5f3a1",
@@ -904,6 +984,12 @@
         "@context": {
           "type": "object",
           "properties": {
+            "_annotations": {
+              "type": "string",
+              "enum": [
+                "@nest"
+              ]
+            },
             "datasetName": {
               "enum": [
                 "https://schema.metadatacenter.net/properties/datasetName"
@@ -944,6 +1030,40 @@
               "uniqueItems": true
             }
           ]
+        },
+        "_annotations": {
+          "type": "object",
+          "patternProperties": {
+            "^.+$": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "@id": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "@value": {
+                      "type": [
+                        "string",
+                        "number",
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
         },
         "datasetName": {
           "@id": "https://repo.metadatacenter.net/template-fields/693cb0ee-1667-462c-94bf-50b430a609c9",

@@ -47,6 +47,12 @@
     "@context": {
       "type": "object",
       "properties": {
+        "_annotations": {
+          "type": "string",
+          "enum": [
+            "@nest"
+          ]
+        },
         "Type of medium of performance": {
           "enum": [
             "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
@@ -93,6 +99,40 @@
           "uniqueItems": true
         }
       ]
+    },
+    "_annotations": {
+      "type": "object",
+      "patternProperties": {
+        "^.+$": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "@id": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@value": {
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean",
+                    "null"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
     },
     "Type of medium of performance": {
       "@id": "https://repo.metadatacenter.org/template-fields/c565c78f-040c-47e3-bd50-ea92f2fc9efc",

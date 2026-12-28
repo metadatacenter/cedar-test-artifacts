@@ -50,6 +50,12 @@
     "@context": {
       "type": "object",
       "properties": {
+        "_annotations": {
+          "type": "string",
+          "enum": [
+            "@nest"
+          ]
+        },
         "Text field": {
           "enum": [
             "https://schema.metadatacenter.org/properties/567002c1-5ce2-4c12-b468-86cb585e474a"
@@ -96,6 +102,40 @@
           "uniqueItems": true
         }
       ]
+    },
+    "_annotations": {
+      "type": "object",
+      "patternProperties": {
+        "^.+$": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "@id": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "@value": {
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean",
+                    "null"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
     },
     "Text field": {
       "@id": "https://repo.metadatacenter.org/template-fields/fae6da00-d104-4787-bf62-1506a79ce4f8",

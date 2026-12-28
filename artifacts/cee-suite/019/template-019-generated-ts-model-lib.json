@@ -107,7 +107,11 @@
                 "xsd:string"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "schema:isBasedOn": {
           "type": "object",
@@ -118,7 +122,11 @@
                 "@id"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "schema:name": {
           "type": "object",
@@ -129,7 +137,11 @@
                 "xsd:string"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "schema:description": {
           "type": "object",
@@ -140,7 +152,11 @@
                 "xsd:string"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "pav:derivedFrom": {
           "type": "object",
@@ -151,7 +167,11 @@
                 "@id"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "pav:createdOn": {
           "type": "object",
@@ -162,7 +182,11 @@
                 "xsd:dateTime"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "pav:createdBy": {
           "type": "object",
@@ -173,7 +197,11 @@
                 "@id"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "pav:lastUpdatedOn": {
           "type": "object",
@@ -184,7 +212,11 @@
                 "xsd:dateTime"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "oslc:modifiedBy": {
           "type": "object",
@@ -195,7 +227,11 @@
                 "@id"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "skos:notation": {
           "type": "object",
@@ -206,7 +242,11 @@
                 "xsd:string"
               ]
             }
-          }
+          },
+          "required": [
+            "@type"
+          ],
+          "additionalProperties": false
         },
         "Paragraph Element": {
           "enum": [
@@ -395,6 +435,12 @@
           "@context": {
             "type": "object",
             "properties": {
+              "_annotations": {
+                "type": "string",
+                "enum": [
+                  "@nest"
+                ]
+              },
               "Paragraph Field Multiple Inside Element": {
                 "enum": [
                   "https://schema.metadatacenter.org/properties/d5c3a923-d727-46b8-a2b2-a7cf3620c1e4"
@@ -441,6 +487,40 @@
                 "uniqueItems": true
               }
             ]
+          },
+          "_annotations": {
+            "type": "object",
+            "patternProperties": {
+              "^.+$": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "@id": {
+                        "type": "string",
+                        "format": "uri"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "@value": {
+                        "type": [
+                          "string",
+                          "number",
+                          "boolean",
+                          "null"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
           },
           "Paragraph Field Multiple Inside Element": {
             "type": "array",
