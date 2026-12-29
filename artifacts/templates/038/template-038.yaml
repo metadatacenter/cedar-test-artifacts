@@ -202,7 +202,7 @@ children:
     modelVersion: 1.6.0
     datatype: iri
     default:
-      value: "http://purl.obolibrary.org/obo/DOID_1909"
+      id: "http://purl.obolibrary.org/obo/DOID_1909"
       label: "melanoma"
     values:
       - type: ontology

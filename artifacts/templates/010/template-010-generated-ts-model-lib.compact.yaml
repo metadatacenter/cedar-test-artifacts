@@ -19,7 +19,7 @@ children:
     granularity: second
     default: "14:30:45-07:00"
     inputTimeFormat: 12h
-    inputTimeZone: true
+    timezoneEnabled: true
   - key: "Complex datetime"
     type: temporal-field
     name: "Complex datetime"
@@ -32,7 +32,7 @@ children:
     granularity: decimalSecond
     default: "2026-08-20T14:30:45.125-07:00"
     inputTimeFormat: 12h
-    inputTimeZone: true
+    timezoneEnabled: true
     configuration:
       required: true
       multiple: true

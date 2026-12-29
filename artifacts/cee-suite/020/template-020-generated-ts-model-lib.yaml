@@ -77,7 +77,7 @@ children:
         datatype: xsd:dateTime
         granularity: second
         inputTimeFormat: 12h
-        inputTimeZone: true
+        timezoneEnabled: true
         createdOn: "2022-01-12T12:06:51-08:00"
         createdBy: "https://metadatacenter.org/users/5db4afaf-aef3-476c-ae29-01676e1ceb15"
         modifiedOn: "2022-01-12T12:06:51-08:00"

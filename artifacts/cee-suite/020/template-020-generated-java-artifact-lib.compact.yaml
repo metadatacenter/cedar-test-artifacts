@@ -40,7 +40,7 @@ children:
         datatype: xsd:dateTime
         granularity: second
         inputTimeFormat: 12h
-        inputTimeZone: true
+        timezoneEnabled: true
         configuration:
           multiple: true
           minItems: 1

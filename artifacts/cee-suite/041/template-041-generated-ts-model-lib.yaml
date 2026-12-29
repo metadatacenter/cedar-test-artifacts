@@ -72,7 +72,7 @@ children:
         modelVersion: 1.6.0
         datatype: iri
         default:
-          value: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C131506"
+          id: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C131506"
           label: "Childhood Melanoma"
         values:
           - type: class
@@ -127,7 +127,7 @@ children:
     modelVersion: 1.6.0
     datatype: iri
     default:
-      value: "http://purl.bioontology.org/ontology/CSP/0603-8552"
+      id: "http://purl.bioontology.org/ontology/CSP/0603-8552"
       label: "cell type"
     values:
       - type: class

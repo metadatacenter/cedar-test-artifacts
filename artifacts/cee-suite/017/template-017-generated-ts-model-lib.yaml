@@ -33,7 +33,7 @@ children:
     datatype: xsd:time
     granularity: decimalSecond
     inputTimeFormat: 12h
-    inputTimeZone: true
+    timezoneEnabled: true
     createdOn: "2021-12-09T10:57:29-08:00"
     createdBy: "https://metadatacenter.org/users/5db4afaf-aef3-476c-ae29-01676e1ceb15"
     modifiedOn: "2021-12-09T10:57:29-08:00"
@@ -49,7 +49,7 @@ children:
     datatype: xsd:dateTime
     granularity: decimalSecond
     inputTimeFormat: 12h
-    inputTimeZone: false
+    timezoneEnabled: false
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/b9625bd5-a9ab-4360-a1f1-5eaaf81695ba"
   - key: "Datetime Field 4 (datetime multiple)"
@@ -61,7 +61,7 @@ children:
     datatype: xsd:dateTime
     granularity: second
     inputTimeFormat: 12h
-    inputTimeZone: true
+    timezoneEnabled: true
     createdOn: "2021-12-09T10:57:29-08:00"
     createdBy: "https://metadatacenter.org/users/5db4afaf-aef3-476c-ae29-01676e1ceb15"
     modifiedOn: "2021-12-09T10:57:29-08:00"

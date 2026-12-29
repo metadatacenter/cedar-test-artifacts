@@ -96,7 +96,7 @@ children:
         description: "Binomial designation of experimental subject's species (Example: 'Homo sapiens')"
         datatype: iri
         default:
-          value: "http://purl.bioontology.org/ontology/NCBITAXON/9606"
+          id: "http://purl.bioontology.org/ontology/NCBITAXON/9606"
           label: "Homo sapiens"
         values:
           - type: ontology

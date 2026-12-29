@@ -34,7 +34,7 @@ children:
     datatype: xsd:time
     granularity: minute
     inputTimeFormat: 12h
-    inputTimeZone: true
+    timezoneEnabled: true
     configuration:
       multiple: true
       minItems: 1
@@ -45,7 +45,7 @@ children:
     datatype: xsd:dateTime
     granularity: decimalSecond
     inputTimeFormat: 12h
-    inputTimeZone: true
+    timezoneEnabled: true
     configuration:
       multiple: true
       minItems: 1

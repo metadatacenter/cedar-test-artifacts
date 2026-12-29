@@ -15,7 +15,7 @@ children:
     datatype: xsd:time
     granularity: decimalSecond
     inputTimeFormat: 12h
-    inputTimeZone: true
+    timezoneEnabled: true
   - key: "Datetime Field 3 (datetime no timezone)"
     type: temporal-field
     name: "Datetime Field 3 (datetime no timezone)"
@@ -23,7 +23,7 @@ children:
     datatype: xsd:dateTime
     granularity: decimalSecond
     inputTimeFormat: 12h
-    inputTimeZone: false
+    timezoneEnabled: false
   - key: "Datetime Field 4 (datetime multiple)"
     type: temporal-field
     name: "Datetime Field 4 (datetime multiple)"
@@ -31,7 +31,7 @@ children:
     datatype: xsd:dateTime
     granularity: second
     inputTimeFormat: 12h
-    inputTimeZone: true
+    timezoneEnabled: true
     configuration:
       multiple: true
       minItems: 1

@@ -2313,7 +2313,7 @@ children:
         prefLabel: "Type Of Content"
         datatype: iri
         default:
-          value: "http://vocab.fairdatacollective.org/gdmt/Dataset"
+          id: "http://vocab.fairdatacollective.org/gdmt/Dataset"
           label: "Dataset"
         values:
           - type: branch
@@ -2385,7 +2385,7 @@ children:
         prefLabel: "Creator Type"
         datatype: iri
         default:
-          value: "http://vocab.fairdatacollective.org/gdmt/Person"
+          id: "http://vocab.fairdatacollective.org/gdmt/Person"
           label: "Person"
         values:
           - type: branch
@@ -2692,7 +2692,7 @@ children:
         prefLabel: "Contributor Type"
         datatype: iri
         default:
-          value: "http://vocab.fairdatacollective.org/gdmt/Person"
+          id: "http://vocab.fairdatacollective.org/gdmt/Person"
           label: "Person"
         values:
           - type: branch
@@ -3444,7 +3444,7 @@ children:
             prefLabel: "Publication Date Type"
             datatype: iri
             default:
-              value: "http://vocab.fairdatacollective.org/gdmt/Published"
+              id: "http://vocab.fairdatacollective.org/gdmt/Published"
               label: "Published"
             values:
               - type: branch

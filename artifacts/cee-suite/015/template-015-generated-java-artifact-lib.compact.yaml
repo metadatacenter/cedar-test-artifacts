@@ -13,7 +13,7 @@ children:
         description: "Help Text"
         datatype: iri
         default:
-          value: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C114901"
+          id: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C114901"
           label: "Bodily Pain"
         values:
           - type: class
