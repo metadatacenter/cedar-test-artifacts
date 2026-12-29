@@ -1,0 +1,28 @@
+{
+  "caseIds": [
+    "exact-explicit-ncit",
+    "genomics-hpo-and-so-aliases",
+    "branch-operators-r5",
+    "composed-exclude-and-inactive",
+    "intersection-system-and-valueset",
+    "reused-version-icd10cm-code-mapping",
+    "reused-version-loinc-code-mapping",
+    "no-publisher-version-iso21089",
+    "identical-content-r4-vs-r5-account-status",
+    "normalized-is-not-a-single-system",
+    "refused-is-not-a-multi-include-same-system",
+    "refused-property-filter-loinc",
+    "refused-locked-date",
+    "refused-invalid-system-uri",
+    "refused-unheld-pins",
+    "vsac-shaped-oid-grouping",
+    "export-lossy-max-depth",
+    "export-refused-non-coded",
+    "duplicate-concepts-deduplicated",
+    "concept-equals-and-in-filters"
+  ],
+  "sha256": {
+    "cases.json": "27454520e185186e85ce7d09f9723b9fdaed02849997eb72135ac36c20343017",
+    "resolver-fixtures.json": "76a632972c31a0e2a18d8a98c588a40a4f2d8993caecd9a6d3442f4cf2b0b76d"
+  }
+}
