@@ -812,5 +812,75 @@
         "duplicateOperandDeduplicated"
       ]
     }
+  },
+  {
+    "id": "concept-equals-and-in-filters",
+    "kind": "roundtrip",
+    "fhirVersion": "4.0.1",
+    "description": "VSAC-style 'concept =' and 'concept in <csv>' filters normalize cleanly to explicit CEDAR class operands across include and exclude.",
+    "fhir": {
+      "resourceType": "ValueSet",
+      "url": "https://example.org/fhir/ValueSet/concept-equals-and-in",
+      "version": "1.0.0",
+      "name": "ConceptEqualsAndIn",
+      "title": "Concept Equals and In Filter Sample",
+      "status": "active",
+      "description": "Tests concept = and concept in filters.",
+      "compose": {
+        "include": [
+          {
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "version": "26.11e",
+            "filter": [
+              {
+                "property": "concept",
+                "op": "in",
+                "value": "C3224, C25190"
+              }
+            ]
+          },
+          {
+            "system": "http://purl.obolibrary.org/obo/hp.owl",
+            "version": "2025-05-06",
+            "filter": [
+              {
+                "property": "concept",
+                "op": "=",
+                "value": "HP:0001250"
+              }
+            ]
+          }
+        ],
+        "exclude": [
+          {
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "version": "26.11e",
+            "filter": [
+              {
+                "property": "concept",
+                "op": "=",
+                "value": "C12345"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "expect": {
+      "importFidelity": "exact",
+      "exportWithExtensionsFidelity": "exact",
+      "exportPlainFidelity": "exact",
+      "plainRoundTripExactVersionIds": true,
+      "valuesCount": 3,
+      "excludeCount": 1,
+      "expectedAcronyms": [
+        "NCIT",
+        "NCIT",
+        "HP"
+      ],
+      "diagnosticCodesContains": [
+        "normalizedConceptFilter"
+      ]
+    }
   }
 ]
