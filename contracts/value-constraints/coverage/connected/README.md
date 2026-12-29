@@ -1,6 +1,6 @@
 # Connected value constraint checks
 
-Run this check from the contract's `coverage` directory with Java 17, Python 3 and a warm local Maven cache. The argument is a directory containing the **candidate** repositories side by side. Use the assembled candidate source tree when changes span several worktrees.
+Run this check from the contract's `coverage` directory with Java 17, Python 3 and a warm local Maven cache. The argument is a directory containing the **candidate** repositories side by side. For changes spanning repositories, use their existing checkouts under the same Mac's `$CEDAR_HOME`.
 
 ```bash
 python3 connected/check.py "$CEDAR_HOME" --seed 20261220
