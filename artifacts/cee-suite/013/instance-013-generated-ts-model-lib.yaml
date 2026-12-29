@@ -26,3 +26,5 @@ Attribute Value Field Root:
   Attribute Value Field Root 2:
     value: "value 2"
     propertyIri: "https://schema.metadatacenter.org/properties/9f9cc15a-98d5-4fca-a4cd-2190d9373644"
+  Attribute Value Field Root 3:
+    propertyIri: "https://schema.metadatacenter.org/properties/a1b2e9a6-04c7-4894-b4ea-4fb6591895db"
