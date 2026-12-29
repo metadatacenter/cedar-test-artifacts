@@ -738,5 +738,79 @@
         "nonCodedValueConstraint"
       ]
     }
+  },
+  {
+    "id": "duplicate-concepts-deduplicated",
+    "kind": "roundtrip",
+    "fhirVersion": "4.0.1",
+    "description": "Upstream HL7 ValueSets listing duplicate explicit concepts in compose.include or compose.exclude are deduplicated cleanly with an info diagnostic to satisfy CEDAR uniqueItems.",
+    "fhir": {
+      "resourceType": "ValueSet",
+      "url": "https://example.org/fhir/ValueSet/duplicate-concepts",
+      "version": "1.0.0",
+      "name": "DuplicateConcepts",
+      "title": "Duplicate Concepts Sample",
+      "status": "active",
+      "description": "Contains duplicate NCIt codes in include and exclude.",
+      "compose": {
+        "include": [
+          {
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "version": "26.11e",
+            "concept": [
+              {
+                "code": "C3224",
+                "display": "Melanoma"
+              },
+              {
+                "code": "C3224",
+                "display": "Melanoma"
+              },
+              {
+                "code": "C25190",
+                "display": "Neoplasm"
+              }
+            ]
+          },
+          {
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "version": "26.11e",
+            "concept": [
+              {
+                "code": "C3224",
+                "display": "Malignant Melanoma"
+              }
+            ]
+          }
+        ],
+        "exclude": [
+          {
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "version": "26.11e",
+            "concept": [
+              {
+                "code": "C12345",
+                "display": "Cell"
+              },
+              {
+                "code": "C12345",
+                "display": "Cell"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "expect": {
+      "importFidelity": "exact",
+      "exportWithExtensionsFidelity": "exact",
+      "exportPlainFidelity": "exact",
+      "plainRoundTripExactVersionIds": true,
+      "valuesCount": 2,
+      "excludeCount": 1,
+      "diagnosticCodesContains": [
+        "duplicateOperandDeduplicated"
+      ]
+    }
   }
 ]
