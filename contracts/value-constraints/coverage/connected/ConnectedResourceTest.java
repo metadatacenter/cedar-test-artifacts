@@ -505,8 +505,8 @@ class ConnectedResourceTest {
       while (codes.size() < size) codes.add(prefix + random.nextInt(10));
       var yaml = new StringBuilder("type: value-constraint\nname: " + label + "\ndatatype: iri\nvalues:\n");
       for (String code : codes)
-        yaml.append("  - type: class\n    sourceAcronym: LOCAL\n    termIri: ").append(code)
-            .append("\n    termType: value\n    termLabel: Code ").append(random.nextInt(3)).append("\n");
+        yaml.append("  - type: term\n    sourceAcronym: LOCAL\n    termIri: ").append(code)
+            .append("\n    termLabel: Code ").append(random.nextInt(3)).append("\n");
       var draft = request("POST", ROOT, authHeader, YAML, yaml.toString(), JSON, null, 201);
       String id = mapper.readTree(draft.body()).required("@id").asText();
       String path = ROOT + "/" + URLEncoder.encode(id, StandardCharsets.UTF_8);
@@ -571,15 +571,13 @@ class ConnectedResourceTest {
         description: Two independent codes sharing one label.
         datatype: iri
         values:
-          - type: class
+          - type: term
             sourceAcronym: LOCAL
             termIri: https://example.org/domain/41/code/01
-            termType: value
             termLabel: Unknown
-          - type: class
+          - type: term
             sourceAcronym: LOCAL
             termIri: https://example.org/domain/41/code/02
-            termType: value
             termLabel: Unknown
         """;
     var draft = request("POST", ROOT, authHeader, YAML, domain, JSON, null, 201);

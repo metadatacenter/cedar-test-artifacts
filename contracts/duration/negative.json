@@ -487,10 +487,10 @@
       "path": "/inputTimeZone",
       "value": true
     },
-    "stage": "normalize",
-    "valid": true,
-    "canSave": true,
-    "serverWrite": "accept"
+    "stage": "compare",
+    "valid": false,
+    "canSave": false,
+    "serverWrite": "reject"
   },
   {
     "id": "temporalGranularity-equal",

@@ -83,6 +83,11 @@ class CheckValidation {
       values.add(value);
       ((ArrayNode) rules.required(group)).add(entry);
     }
+    if (exclusions != null) {
+      var report = validator.validateValueConstraint(source);
+      check(name + " per-source exclusion in standalone rule", !report.canSave(), report);
+      return;
+    }
     accept(name + " definition", validator.validateValueConstraint(source));
     binding(name, field, source);
     // Neither side can be used as the oracle for the other. Also exercise one-sided drift.

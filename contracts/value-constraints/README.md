@@ -1,19 +1,19 @@
 # CEDAR value constraint fixtures
 
-**Contract v1 for the first implementation round.** These synthetic fixtures live outside `artifacts/` until the model, validation and client gates can consume them together. Treat them as shared inputs. Case IDs and paths in [manifest.json](manifest.json) are the interface between packages. The golden documents are target representations. No claim of reader or server support is implied.
+The synthetic fixtures exercise standalone value constraints, bindings and inline field rules in Java and TypeScript.
 
 ## Wire contract
 
 | Concern | Expected behavior |
 |---|---|
 | Type | Resource and YAML type `value-constraint`, collection and URI path `value-constraints`, JSON-LD type `https://schema.metadatacenter.org/core/ValueConstraint`. A versioned schema artifact with its own typed ID, lifecycle and ACL. No widget, instance properties or DOI |
-| Definition | `_valueConstraints` contains `datatype` together with its own rules. JSON uses the YAML rule keys within this block. No default, cardinality, requiredness, multipleChoice, recommendedValue or UI on the standalone artifact. Reuse the field metadata and context vocabulary. No field schema boilerplate required on a definition |
-| Temporal | A definition supplies only `datatype` (`xsd:date`, `xsd:time` or `xsd:dateTime`). A field keeps its own granularity, time format, time-zone setting and default. The stored field uses `temporalType` in its ordinary rule snapshot. A bound YAML field names the exact reference and omits the inline datatype. |
-| Field | Author with `constraint: {id: …, version: 1.2.2}` or today's flat inline grammar. Do not mix. Store the exact pair as `_valueConstraintRef` and the effective ordinary field rules in `_valueConstraints`. Preserve local flags, default, name and description. No metadata inheritance. Snapshot content must agree with the source when binding |
+| Definition | `_valueConstraints` contains `datatype` together with its own rules. YAML uses `type: term`, `sourceVersion` and `sourceServiceUri` for the corresponding JSON `type: class` with `termType`, `version` and `sourceUri`. No default, cardinality, requiredness, multipleChoice, recommendedValue or UI on the standalone artifact. Reuse the field metadata and context vocabulary. No field schema boilerplate required on a definition |
+| Temporal | The temporal definitions here supply only `datatype` (`xsd:date`, `xsd:time` or `xsd:dateTime`). A field keeps its own granularity, time format, time-zone setting and default. The stored field uses `temporalType` in its ordinary rule snapshot. A bound YAML field names the exact reference and omits the inline datatype. |
+| Field | Author with `constraint: {id: …, version: 1.2.2}` or the flat inline grammar. Do not mix. Store the exact pair as `_valueConstraintRef` and the effective ordinary field rules in `_valueConstraints`. Preserve local flags, default, name and description. No metadata inheritance. Snapshot content must agree with the source when binding |
 | Identity | Resolve by exact published revision IRI and scalar version. Do not substitute latest. No implicit network I/O in readers. Keep an unresolved reference explicit. Refuse a conversion requiring materialization until the exact dependency is provided |
 | Versions | New draft 0.0.1. New versioned artifact or feature requires model 1.7.0, including affected ancestors. Ordinary inline fields and unaffected siblings remain 1.6.0. A source release uses its independent structured pin. Preserve quoted dates |
 | Service | Private definitions may supply public templates, without granting source access. Freeze all unresolved terminology releases on standalone publication or refuse atomically. Reject deletion of a referenced revision. Return authorized constraints by default in general listings. No creation UI |
-| Composition | Later gated increment. Use `values` and `exclude` directly inside `_valueConstraints` for inline and standalone expressions. Verify support on the existing terminology endpoints. Never silently omit a negative operand or degrade to a union |
+| Composition | Use `values` and `exclude` directly inside `_valueConstraints` for inline and standalone expressions. Verify support on the existing terminology endpoints. Never silently omit a negative operand or degrade to a union |
 
 ## Reading the fixtures
 

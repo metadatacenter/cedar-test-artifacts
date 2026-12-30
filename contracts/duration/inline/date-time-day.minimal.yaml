@@ -3,4 +3,3 @@ name: Collection day
 description: Record the collection day.
 datatype: xsd:dateTime
 granularity: day
-temporalRules: true

@@ -4,7 +4,7 @@ description: Record the time of specimen collection.
 datatype: xsd:time
 granularity: minute
 inputTimeFormat: 24h
-inputTimeZone: true
+timezoneEnabled: true
 id: https://repo.metadatacenter.org/template-fields/20000000-0000-4000-8000-000000000006
 status: draft
 version: 0.0.1

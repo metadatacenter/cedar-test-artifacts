@@ -13,7 +13,7 @@ children:
     name: "Datetime Field 2 (time)"
     description: "Help Text"
     datatype: xsd:time
-    granularity: decimalSecond
+    granularity: fractional-second
     inputTimeFormat: 12h
     timezoneEnabled: true
   - key: "Datetime Field 3 (datetime no timezone)"
@@ -21,7 +21,7 @@ children:
     name: "Datetime Field 3 (datetime no timezone)"
     description: "Help Text"
     datatype: xsd:dateTime
-    granularity: decimalSecond
+    granularity: fractional-second
     inputTimeFormat: 12h
     timezoneEnabled: false
   - key: "Datetime Field 4 (datetime multiple)"

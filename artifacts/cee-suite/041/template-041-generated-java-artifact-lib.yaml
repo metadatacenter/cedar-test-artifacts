@@ -33,7 +33,7 @@ children:
           - type: ontology
             sourceAcronym: "LOINC"
             sourceName: "Logical Observation Identifier Names and Codes"
-            sourceUri: "https://data.bioontology.org/ontologies/LOINC"
+            sourceServiceUri: "https://data.bioontology.org/ontologies/LOINC"
             termCount: 275992
           - type: branch
             sourceAcronym: "MESH"
@@ -75,10 +75,9 @@ children:
           id: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C131506"
           label: "Childhood Melanoma"
         values:
-          - type: class
+          - type: term
             sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3224"
-            termType: class
             termLabel: "Melanoma"
           - type: branch
             sourceAcronym: "NCIT"
@@ -130,10 +129,9 @@ children:
       id: "http://purl.bioontology.org/ontology/CSP/0603-8552"
       label: "cell type"
     values:
-      - type: class
+      - type: term
         sourceAcronym: "CRISP"
         termIri: "http://purl.bioontology.org/ontology/CSP/0603-8552"
-        termType: class
         termLabel: "cell type"
       - type: branch
         sourceAcronym: "CLO"

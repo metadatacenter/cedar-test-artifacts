@@ -79,11 +79,6 @@ children:
             termBaseIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C15320"
             termBaseLabel: "Study Design"
             termMaxDepth: 0
-          - type: valueSet
-            sourceAcronym: "CEDARVS"
-            termBaseIri: "http://data.bioontology.org/provisional_classes/71d8deb0-3457-0136-2939-005056010074"
-            termBaseLabel: "Negative Values"
-            termCount: 3
         createdOn: "2018-07-28T15:58:53-07:00"
         createdBy: "https://metadatacenter.org/users/1adf5ee5-cee0-47d1-9769-efbe00cdebee"
         modifiedOn: "2018-07-28T15:58:53-07:00"
@@ -231,7 +226,7 @@ children:
           - type: ontology
             sourceAcronym: "NCBITAXON-GNA"
             sourceName: "NCBITAXON Gnathostomata Module"
-            sourceUri: "http://data.bioontology.org/ontologies/NCBITAXON-GNA"
+            sourceServiceUri: "http://data.bioontology.org/ontologies/NCBITAXON-GNA"
             termCount: 68674
         createdOn: "2018-08-02T15:31:26-07:00"
         createdBy: "https://metadatacenter.org/users/cd36dea6-9222-412b-99ab-bec50f6ecd00"

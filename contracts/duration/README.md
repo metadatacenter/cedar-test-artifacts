@@ -26,7 +26,7 @@ Full instance YAML pairs the root `id` with the synthetic `createdOn` value `202
 
 Inline fields and unbound trees stay at 1.6.0. Standalone definitions, bound fields and containing trees use 1.7.0. Detect ownership by shape. Standalone rules use datatype and temporal granularity uses granularity. Stored fields project these as durationType or temporalType and temporalGranularity. A new binding carries its exact published ID and version plus a verified JSON snapshot. Only the pin and local settings travel in bound YAML.
 
-Inline temporal YAML uses `granularity` in both profiles. Preserve legacy UI rules and `inputTimeZone`. For precision stored in `_valueConstraints`, write `timezoneEnabled` on clocks and `temporalRules: true` on dates and day-precision timestamps. A bare `granularity` keeps the legacy UI location. Never infer timezone permission from a clock display.
+Inline temporal YAML uses `granularity` and `timezoneEnabled` for both storage profiles. Fields bound to a shared rule omit the precision and timezone supplied by the rule. Use `fractional-second` in YAML and `decimalSecond` in JSON.
 
 The [legacy controls](../value-constraints/README.md) remain the baseline for datatype-only definitions. The sole baseline correction changes temporal-precision to hour because [date with day](definitions/date.json) is now valid. The original case ID and schema stage remain unchanged.
 

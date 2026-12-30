@@ -16,10 +16,9 @@ children:
           id: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C114901"
           label: "Bodily Pain"
         values:
-          - type: class
+          - type: term
             sourceAcronym: "SNOMEDCT"
             termIri: "http://purl.bioontology.org/ontology/SNOMEDCT/9354008"
-            termType: class
             termLabel: "Zebra"
           - type: branch
             sourceAcronym: "NCIT"

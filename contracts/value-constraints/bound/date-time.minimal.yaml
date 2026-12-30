@@ -6,4 +6,4 @@ constraint:
   version: 1.0.0
 granularity: second
 inputTimeFormat: 24h
-inputTimeZone: true
+timezoneEnabled: true

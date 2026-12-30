@@ -4,4 +4,4 @@ description: Record the time of specimen collection.
 datatype: xsd:time
 granularity: minute
 inputTimeFormat: 24h
-inputTimeZone: true
+timezoneEnabled: true

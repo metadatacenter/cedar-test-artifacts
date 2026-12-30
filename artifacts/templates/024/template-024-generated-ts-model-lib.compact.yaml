@@ -8,10 +8,9 @@ children:
     description: "Help Text"
     datatype: iri
     values:
-      - type: class
+      - type: term
         sourceAcronym: "MESH"
         termIri: "http://purl.bioontology.org/ontology/MESH/D009146"
-        termType: class
         termLabel: "Music"
     configuration:
       required: true

@@ -63,10 +63,20 @@ class CheckJavaModels {
 
   private void field(String stem, MapValueConstraintResolver resolver) throws IOException {
     var expected = (ObjectNode) read(stem + ".json");
+    if (stem.endsWith("/branch"))
+      ((ObjectNode) expected.required("properties")).setAll((ObjectNode) read("coverage/operands.json").required("provenanceProperties"));
     var source = yaml(stem + ".yaml");
     var parsed = new YamlArtifactReader().readFieldSchemaArtifact(source);
     var resolved = ValueConstraintProjection.resolve(parsed, resolver);
-    same(stem + " YAML to JSON", expected, jsonWriter.renderFieldSchemaArtifact(resolved));
+    // Inline YAML puts temporal precision on the rules even when the JSON input uses the UI.
+    ObjectNode fromYaml = expected.deepCopy();
+    if (stem.startsWith("inline/") && fromYaml.at("/_ui/inputType").asText().equals("temporal")) {
+      ObjectNode ui = (ObjectNode) fromYaml.required("_ui");
+      ObjectNode rules = (ObjectNode) fromYaml.required("_valueConstraints");
+      for (String key : List.of("temporalGranularity", "timezoneEnabled"))
+        if (ui.has(key)) rules.set(key, ui.remove(key));
+    }
+    same(stem + " YAML to JSON", fromYaml, jsonWriter.renderFieldSchemaArtifact(resolved));
     var persisted = new JsonArtifactReader().readFieldSchemaArtifact(expected.deepCopy());
     same(stem + " JSON to YAML", source, full.renderFieldSchemaArtifact(persisted));
     same(stem + " verified snapshot", expected, jsonWriter.renderFieldSchemaArtifact(
@@ -89,8 +99,9 @@ class CheckJavaModels {
         ObjectNode body = json ? (ObjectNode) read("definitions/branch.json")
             : mapper.valueToTree(yaml("definitions/branch.yaml"));
         var entry = (ObjectNode) body.at(json ? "/_valueConstraints/values/0" : "/values/0");
-        if (test.has("version")) entry.set("version", test.get("version"));
-        else entry.remove("version");
+        String versionKey = json ? "version" : "sourceVersion";
+        if (test.has("version")) entry.set(versionKey, test.get("version"));
+        else entry.remove(versionKey);
         String label = name + (json ? " JSON" : " YAML");
         ValueConstraintArtifact artifact;
         try {

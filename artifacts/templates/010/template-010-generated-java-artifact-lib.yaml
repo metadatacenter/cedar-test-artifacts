@@ -54,7 +54,7 @@ children:
       - "Alt label 1"
       - "Alt label 2"
     datatype: xsd:dateTime
-    granularity: decimalSecond
+    granularity: fractional-second
     default: "2026-08-20T14:30:45.125-07:00"
     inputTimeFormat: 12h
     timezoneEnabled: true

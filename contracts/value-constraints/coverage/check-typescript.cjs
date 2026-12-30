@@ -52,9 +52,20 @@ const resolve = field => lib.ValueConstraintResolver.resolveField(field, resolve
 const fieldJson = field => JSON.parse(jw.getFieldWriterForField(field).getAsJsonString(field));
 for (const stem of new Set(manifest.fields.flatMap(f => [f.stem, f.control]))) {
   const body = json(stem + '.json');
+  if (stem.endsWith('/branch')) Object.assign(body.properties, json('coverage/operands.json').provenanceProperties);
   valid(stem, body, 'field');
   const field = resolve(yr.getTemplateFieldReader().readFromString(read(stem + '.yaml')).field);
-  same(stem + ' JSON', fieldJson(field), body);
+  // Inline YAML places precision on the rules. JSON with the same settings on the UI still reads verbatim.
+  const fromYaml = structuredClone(body);
+  if (stem.startsWith('inline/') && body._ui.inputType === 'temporal') {
+    for (const key of ['temporalGranularity', 'timezoneEnabled']) {
+      if (key in fromYaml._ui) {
+        fromYaml._valueConstraints[key] = fromYaml._ui[key];
+        delete fromYaml._ui[key];
+      }
+    }
+  }
+  same(stem + ' JSON', fieldJson(field), fromYaml);
   const stored = jr.getTemplateFieldReader().readFromObject(body).field;
   same(stem + ' stored', fieldJson(resolve(stored)), body);
   const writer = yw.getFieldWriterForField(stored);
@@ -62,7 +73,7 @@ for (const stem of new Set(manifest.fields.flatMap(f => [f.stem, f.control]))) {
   same(stem + ' compact', lib.YamlSourcePolicy.parse(writer.getAsYamlString(stored, true)), yaml(stem + '.compact.yaml'));
   for (const form of ['compact','minimal']) {
     const short = resolve(cr.getTemplateFieldReader().readFromString(read(stem + '.' + form + '.yaml')).field);
-    same(stem + ' ' + form + ' rules', fieldJson(short)._valueConstraints, body._valueConstraints);
+    same(stem + ' ' + form + ' rules', fieldJson(short)._valueConstraints, fromYaml._valueConstraints);
   }
 }
 // Probe the direct projection of each independently authored pair. No candidate writer supplies the expected snapshot.
@@ -79,6 +90,12 @@ function projection(name, keys, exclusions) {
     field._valueConstraints[group].push(entry);
     return value;
   });
+  if (exclusions) {
+    // Source-scoped exclusions are forbidden on standalone rules.
+    assert.throws(() => jr.getValueConstraintReader().readFromObject(structuredClone(body)));
+    assert.equal(SchemaArtifactValidator.structure(body, 'value-constraint').canSave, false);
+    return;
+  }
   valid(name, body, 'value-constraint');
   valid(name, field, 'field');
   const def = jr.getValueConstraintReader().readFromObject(structuredClone(body)).valueConstraint;
@@ -98,8 +115,9 @@ for (const test of json('coverage/source-versions.json')) {
   for (const format of ['json', 'yaml']) {
     const body = format === 'json' ? json('definitions/branch.json') : yaml('definitions/branch.yaml');
     const entry = (body._valueConstraints ?? body).values[0];
-    if (Object.hasOwn(test, 'version')) entry.version = test.version;
-    else delete entry.version;
+    const versionKey = format === 'json' ? 'version' : 'sourceVersion';
+    if (Object.hasOwn(test, 'version')) entry[versionKey] = test.version;
+    else delete entry[versionKey];
     const label = test.name + ' ' + format;
     if (format === 'json') {
       same(label + ' structure', SchemaArtifactValidator.structure(body, 'value-constraint').canSave, test.valid);

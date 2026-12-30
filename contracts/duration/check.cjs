@@ -76,10 +76,7 @@ function field(j) {
   else Object.assign(y, r);
   if (legacy) {
     y.granularity = r.granularity;
-    delete y.timezoneEnabled;
-    if ('timezoneEnabled' in r) y.inputTimeZone = r.timezoneEnabled;
-  } else if (!ref && inputType === 'temporal' && !('timezoneEnabled' in r)) {
-    y.temporalRules = true;
+    if ('timezoneEnabled' in r) y.timezoneEnabled = r.timezoneEnabled;
   }
   if (inputTimeFormat !== undefined) {
     assert((absent || 'timezoneEnabled' in r) && ['12h', '24h'].includes(inputTimeFormat));
@@ -219,7 +216,7 @@ function checkMutation(c) {
   if (c.stage === 'resolve') same(yaml.parse(yaml.stringify(doc)), doc);
   if (c.stage === 'preserve') {
     const expected = load(c.input.replace('.json', '.yaml'));
-    delete expected.inputTimeZone;
+    delete expected.timezoneEnabled;
     same(field(doc).y, expected);
     verdict(c, true, true);
     return;
@@ -229,11 +226,7 @@ function checkMutation(c) {
       if (doc.constraint) {
         const rules = resolve(doc.constraint);
         for (const k of ['datatype', ...Object.keys(rules), 'inputTimeZone']) assert(!(k in doc));
-      } else if ('inputTimeZone' in doc) {
-        same(doc.inputTimeZone, doc.timezoneEnabled);
-        delete doc.inputTimeZone;
-        same(doc, load(c.input));
-      }
+      } else assert(!('inputTimeZone' in doc));
     } else if (c.input.startsWith('definitions/')) definition(doc._valueConstraints);
     else if (c.input.startsWith('trees/')) tree(doc, entries.get(c.input.slice(0, -5)).source);
     else {

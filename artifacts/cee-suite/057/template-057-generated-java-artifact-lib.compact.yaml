@@ -7,15 +7,13 @@ children:
     name: "Data acquisition technique"
     datatype: iri
     values:
-      - type: class
+      - type: term
         sourceAcronym: "NCIT"
         termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C16811"
-        termType: class
         termLabel: "Magnetoencephalography"
-      - type: class
+      - type: term
         sourceAcronym: "NCIT"
         termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C116664"
-        termType: class
         termLabel: "Electrocorticography"
       - type: branch
         sourceAcronym: "NCIT"

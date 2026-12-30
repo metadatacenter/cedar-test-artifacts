@@ -1592,7 +1592,7 @@ children:
           - type: ontology
             sourceAcronym: "MESH"
             sourceName: "MESH"
-            sourceUri: "https://bioportal.bioontology.org/ontologies/MESH"
+            sourceServiceUri: "https://bioportal.bioontology.org/ontologies/MESH"
       - key: "Subject Identifier Scheme"
         type: text-field
         name: "Subject Identifier Scheme"
@@ -2134,10 +2134,9 @@ children:
           id: "http://vocab.fairdatacollective.org/gdmt/Dataset"
           label: "Dataset"
         values:
-          - type: class
+          - type: term
             sourceAcronym: "ENUM"
             termIri: "http://vocab.fairdatacollective.org/gdmt/Dataset"
-            termType: class
             termLabel: "Dataset"
         configuration:
           hidden: true

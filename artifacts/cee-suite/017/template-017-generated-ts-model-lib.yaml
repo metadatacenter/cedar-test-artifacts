@@ -31,7 +31,7 @@ children:
     id: "https://repo.metadatacenter.org/template-fields/3db1ac22-a0af-4357-b81c-2307070a84e2"
     modelVersion: 1.6.0
     datatype: xsd:time
-    granularity: decimalSecond
+    granularity: fractional-second
     inputTimeFormat: 12h
     timezoneEnabled: true
     createdOn: "2021-12-09T10:57:29-08:00"
@@ -47,7 +47,7 @@ children:
     id: "tmp-1639259284568-69791929"
     modelVersion: 1.6.0
     datatype: xsd:dateTime
-    granularity: decimalSecond
+    granularity: fractional-second
     inputTimeFormat: 12h
     timezoneEnabled: false
     configuration:

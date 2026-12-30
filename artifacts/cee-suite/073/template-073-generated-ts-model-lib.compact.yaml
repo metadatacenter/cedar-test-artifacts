@@ -32,25 +32,21 @@ children:
         prefLabel: "Data Modality"
         datatype: iri
         values:
-          - type: class
+          - type: term
             sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C17938"
-            termType: class
             termLabel: "Genetic"
-          - type: class
+          - type: term
             sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C17650"
-            termType: class
             termLabel: "Physiologic"
-          - type: class
+          - type: term
             sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C16326"
-            termType: class
             termLabel: "Behavior"
-          - type: class
+          - type: term
             sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C25363"
-            termType: class
             termLabel: "Neural"
         configuration:
           required: true
@@ -70,45 +66,37 @@ children:
         prefLabel: "Data acqusition technique (neural data)"
         datatype: iri
         values:
-          - type: class
+          - type: term
             sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C16811"
-            termType: class
             termLabel: "Magnetoencephalography"
-          - type: class
+          - type: term
             sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C116664"
-            termType: class
             termLabel: "Electrocorticography"
-          - type: class
+          - type: term
             sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C17958"
-            termType: class
             termLabel: "Functional Magnetic Resonance Imaging"
-          - type: class
+          - type: term
             sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C38054"
-            termType: class
             termLabel: "Electroencephalography"
-          - type: class
+          - type: term
             sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C17007"
-            termType: class
             termLabel: "Positron Emission Tomography"
-          - type: class
+          - type: term
             sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C175235"
-            termType: class
             termLabel: "Functional Near-Infrared Spectroscopy"
-          - type: class
+          - type: term
             sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C175525"
-            termType: class
             termLabel: "Conventional Magnetic Resonance Imaging"
-          - type: class
+          - type: term
             sourceAcronym: "SNOMEDCT"
             termIri: "http://purl.bioontology.org/ontology/SNOMEDCT/870257001"
-            termType: class
             termLabel: "Stereoelectroencephalography"
         configuration:
           multiple: true
@@ -332,7 +320,7 @@ children:
               - type: ontology
                 sourceAcronym: "COGAT"
                 sourceName: "Cognitive Atlas Ontology"
-                sourceUri: "https://data.bioontology.org/ontologies/COGAT"
+                sourceServiceUri: "https://data.bioontology.org/ontologies/COGAT"
                 termCount: 4053
               - type: branch
                 sourceAcronym: "COGPO"
@@ -502,7 +490,7 @@ children:
               - type: ontology
                 sourceAcronym: "RCD"
                 sourceName: "Read Codes, Clinical Terms Version 3 (CTV3) "
-                sourceUri: "https://data.bioontology.org/ontologies/RCD"
+                sourceServiceUri: "https://data.bioontology.org/ontologies/RCD"
                 termCount: 140065
             configuration:
               multiple: true
@@ -567,7 +555,7 @@ children:
               - type: ontology
                 sourceAcronym: "APAONTO"
                 sourceName: "Psychology Ontology"
-                sourceUri: "https://data.bioontology.org/ontologies/APAONTO"
+                sourceServiceUri: "https://data.bioontology.org/ontologies/APAONTO"
                 termCount: 6037
               - type: branch
                 sourceAcronym: "ONL-TASKS"
@@ -687,7 +675,7 @@ children:
           - type: ontology
             sourceAcronym: "STATO"
             sourceName: "Statistics Ontology"
-            sourceUri: "https://data.bioontology.org/ontologies/STATO"
+            sourceServiceUri: "https://data.bioontology.org/ontologies/STATO"
             termCount: 889
           - type: branch
             sourceAcronym: "NIDM-RESULTS"

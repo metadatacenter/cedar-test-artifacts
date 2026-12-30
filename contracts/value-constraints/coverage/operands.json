@@ -1,13 +1,30 @@
 {
   "operands": {
     "cell": {
+      "yaml": {
+        "type": "term",
+        "sourceAcronym": "SYN",
+        "sourceIri": "https://example.org/ontology/cell",
+        "sourceSystem": "bioportal",
+        "termIri": "https://example.org/ontology/cell#Cell1",
+        "termLabel": "cell",
+        "termDisplayLabel": "Cell of interest",
+        "links": {
+          "landingPage": "https://example.org/catalog/cell",
+          "icon": "https://example.org/icons/cell.svg"
+        },
+        "sourceVersion": {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "effectiveDate": "2026-07-01",
+          "declaredVersion": "2026-07-01"
+        }
+      },
       "value": {
         "type": "class",
         "sourceAcronym": "SYN",
         "sourceIri": "https://example.org/ontology/cell",
         "sourceSystem": "bioportal",
         "termIri": "https://example.org/ontology/cell#Cell1",
-        "termType": "class",
         "termLabel": "cell",
         "termDisplayLabel": "Cell of interest",
         "links": {
@@ -18,7 +35,8 @@
           "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
           "effectiveDate": "2026-07-01",
           "declaredVersion": "2026-07-01"
-        }
+        },
+        "termType": "class"
       },
       "group": "classes",
       "entry": {
@@ -41,19 +59,32 @@
       }
     },
     "other": {
+      "yaml": {
+        "type": "term",
+        "sourceAcronym": "SYN",
+        "sourceIri": "https://example.org/ontology/other",
+        "sourceSystem": "ols",
+        "termIri": "https://example.org/ontology/cell#Cell1",
+        "termLabel": "cell",
+        "sourceVersion": {
+          "id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "effectiveDate": "2026-09-29",
+          "declaredVersion": "2026-09-29"
+        }
+      },
       "value": {
         "type": "class",
         "sourceAcronym": "SYN",
         "sourceIri": "https://example.org/ontology/other",
         "sourceSystem": "ols",
         "termIri": "https://example.org/ontology/cell#Cell1",
-        "termType": "class",
         "termLabel": "cell",
         "version": {
           "id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
           "effectiveDate": "2026-09-29",
           "declaredVersion": "2026-09-29"
-        }
+        },
+        "termType": "class"
       },
       "group": "classes",
       "entry": {
@@ -72,6 +103,20 @@
       }
     },
     "ontology": {
+      "yaml": {
+        "type": "ontology",
+        "sourceAcronym": "SYN",
+        "sourceName": "Synthetic Cell Ontology",
+        "sourceServiceUri": "https://example.org/ontologies/SYN",
+        "sourceIri": "https://example.org/ontology/cell",
+        "sourceSystem": "bioportal",
+        "termCount": 8,
+        "sourceVersion": {
+          "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "effectiveDate": "2025-04-01",
+          "declaredVersion": "2025-04-01"
+        }
+      },
       "value": {
         "type": "ontology",
         "sourceAcronym": "SYN",
@@ -101,35 +146,22 @@
         }
       }
     },
-    "external": {
-      "value": {
-        "type": "valueSet",
-        "sourceAcronym": "VS",
-        "termBaseIri": "https://example.org/sets/colours",
-        "termBaseLabel": "Colours",
-        "termCount": 3,
+    "depth1": {
+      "yaml": {
+        "type": "branch",
+        "sourceAcronym": "SYN",
+        "sourceName": "Synthetic Cell Ontology",
+        "sourceIri": "https://example.org/ontology/cell",
         "sourceSystem": "bioportal",
-        "version": {
-          "id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-          "effectiveDate": "2026-09-29",
-          "declaredVersion": "2026-09-29"
+        "termBaseIri": "https://example.org/ontology/cell#Cell1",
+        "termBaseLabel": "cell",
+        "termMaxDepth": 1,
+        "sourceVersion": {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "effectiveDate": "2026-07-01",
+          "declaredVersion": "2026-07-01"
         }
       },
-      "group": "valueSets",
-      "entry": {
-        "uri": "https://example.org/sets/colours",
-        "vsCollection": "VS",
-        "name": "Colours",
-        "numTerms": 3,
-        "sourceSystem": "bioportal",
-        "version": {
-          "id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-          "effectiveDate": "2026-09-29",
-          "declaredVersion": "2026-09-29"
-        }
-      }
-    },
-    "depth1": {
       "value": {
         "type": "branch",
         "sourceAcronym": "SYN",
@@ -162,6 +194,21 @@
       }
     },
     "depth2": {
+      "yaml": {
+        "type": "branch",
+        "sourceAcronym": "SYN",
+        "sourceName": "Synthetic Cell Ontology",
+        "sourceIri": "https://example.org/ontology/cell",
+        "sourceSystem": "bioportal",
+        "termBaseIri": "https://example.org/ontology/cell#Cell1",
+        "termBaseLabel": "cell",
+        "termMaxDepth": 2,
+        "sourceVersion": {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "effectiveDate": "2026-07-01",
+          "declaredVersion": "2026-07-01"
+        }
+      },
       "value": {
         "type": "branch",
         "sourceAcronym": "SYN",
@@ -201,9 +248,6 @@
     "VC04-ontology": [
       "ontology"
     ],
-    "VC04-external": [
-      "external"
-    ],
     "VC04-same-acronym": [
       "other",
       "cell"
@@ -211,7 +255,6 @@
     "VC04-mixed": [
       "cell",
       "depth1",
-      "external",
       "ontology",
       "other"
     ],
@@ -221,5 +264,35 @@
     "VC05-depth2": [
       "depth2"
     ]
+  },
+  "provenanceProperties": {
+    "sourceSystem": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceIri": {
+      "type": "string",
+      "format": "uri",
+      "minLength": 1
+    },
+    "version": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "effectiveDate": {
+          "type": "string"
+        },
+        "declaredVersion": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    }
   }
 }

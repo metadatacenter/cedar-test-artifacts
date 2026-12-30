@@ -1,1 +1,1 @@
-Template with controlled field with values from valuesets reordered
+Controlled term field with reordered choices

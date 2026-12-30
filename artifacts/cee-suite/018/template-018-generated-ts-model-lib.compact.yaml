@@ -43,7 +43,7 @@ children:
     name: "Date and Time"
     description: "Help Text"
     datatype: xsd:dateTime
-    granularity: decimalSecond
+    granularity: fractional-second
     inputTimeFormat: 12h
     timezoneEnabled: true
     configuration:

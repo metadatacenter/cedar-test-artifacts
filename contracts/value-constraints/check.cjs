@@ -22,9 +22,17 @@ const expected = {
 };
 const fieldSettings = {
   date: {granularity:'day'},
-  time: {granularity:'minute',inputTimeFormat:'24h',inputTimeZone:true},
-  'date-time': {granularity:'second',inputTimeFormat:'24h',inputTimeZone:true}
+  time: {granularity:'minute',inputTimeFormat:'24h',timezoneEnabled:true},
+  'date-time': {granularity:'second',inputTimeFormat:'24h',timezoneEnabled:true}
 };
+function yamlRules(rules) {
+  if (!rules.values) return rules;
+  const values = rules.values.map(({type, termType, version, ...keys}) => {
+    if (type === 'reference') return {type, version, ...keys};
+    return {type: type === 'class' ? 'term' : type, ...keys, ...(version ? {sourceVersion: version} : {})};
+  });
+  return {...rules, values};
+}
 function profiles(stem, schema) {
   const json=load(stem+'.json'), full=load(stem+'.yaml');
   const {id,status,modelVersion,version,...minimal}=full;
@@ -45,7 +53,7 @@ for (const d of manifest.definitions) {
   const {json,rules,type}=profiles(d.stem,'1.7.0');
   same(type,'value-constraint');same(json['@type'],manifest.atType);
   same(json['@id'],d.id);same(json['pav:version'],d.version);same(json['bibo:status'],'bibo:published');
-  same(rules,expected[d.key]);same(json._valueConstraints,rules);
+  same(rules,yamlRules(expected[d.key]));same(json._valueConstraints,expected[d.key]);
   for (const key of ['_ui','properties','_definition','_valueConstraintRef']) assert(!Object.hasOwn(json,key));
   assert(!sources.has(d.key));sources.set(d.key,{id:d.id,version:d.version});
 }
@@ -53,7 +61,7 @@ for (const f of manifest.fields) {
   const bound=profiles(f.stem,'1.7.0'), inline=profiles(f.control,'1.6.0');
   const {datatype,...rest}=expected[f.source];
   const settings=fieldSettings[f.source] ?? {};
-  same(inline.rules, f.source==='text'?rest:{...expected[f.source],...settings});
+  same(inline.rules, f.source==='text'?rest:{...yamlRules(expected[f.source]),...settings});
   if (fieldSettings[f.source]) {
     same(bound.type,'temporal-field');
     same(inline.json._valueConstraints.temporalType,datatype);
@@ -71,7 +79,7 @@ for (const f of manifest.fields) {
   same(bound.json.required,inline.json.required);
 }
 const {type,name,description,...expression}=load('composition/draft.minimal.yaml');
-same(expression,load('composition/draft.fragment.json')._valueConstraints);
+same(expression,yamlRules(load('composition/draft.fragment.json')._valueConstraints));
 const {approved,control,cases}=load(manifest.composition);
 for(const c of cases){
   if(c.withdrawn===null) {same(c.expected,'unresolved');continue;}

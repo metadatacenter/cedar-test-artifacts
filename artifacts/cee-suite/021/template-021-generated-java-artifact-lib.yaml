@@ -20,12 +20,11 @@ children:
       - type: ontology
         sourceAcronym: "OBI"
         sourceName: "Ontology for Biomedical Investigations"
-        sourceUri: "http://data.bioontology.org/ontologies/OBI"
+        sourceServiceUri: "http://data.bioontology.org/ontologies/OBI"
         termCount: 3584
-      - type: class
+      - type: term
         sourceAcronym: "MEDDRA"
         termIri: "http://purl.bioontology.org/ontology/MEDDRA/10007050"
-        termType: class
         termLabel: "Cancer"
       - type: branch
         sourceAcronym: "DTO"

@@ -15,10 +15,9 @@ children:
           id: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C131506"
           label: "Childhood Melanoma"
         values:
-          - type: class
+          - type: term
             sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3224"
-            termType: class
             termLabel: "Melanoma"
           - type: branch
             sourceAcronym: "NCIT"

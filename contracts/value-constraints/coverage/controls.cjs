@@ -8,17 +8,28 @@ const YAML = require(require.resolve('yaml', {
   paths: roots.map(root => path.join(root, 'cedar-model-typescript-library'))
 }));
 const read = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
-const {operands, controls} = JSON.parse(read('coverage/operands.json'));
+const {operands, controls, provenanceProperties} = JSON.parse(read('coverage/operands.json'));
 const cases = ['text', 'numeric', 'branch', 'date', 'time', 'date-time'].map(name => ({
   name, yaml: read('inline/' + name + '.yaml'), expected: JSON.parse(read('inline/' + name + '.json'))
 }));
+for (const {expected} of cases) {
+  if (expected._ui.inputType !== 'temporal') continue;
+  for (const key of ['temporalGranularity','timezoneEnabled']) {
+    if (key in expected._ui) {
+      expected._valueConstraints[key] = expected._ui[key];
+      delete expected._ui[key];
+    }
+  }
+}
+Object.assign(cases.find(c => c.name === 'branch').expected.properties, provenanceProperties);
 for (const [name, keys] of Object.entries(controls)) {
   const header = YAML.parse(read('inline/branch.yaml'));
   header.name = name;
   header.description = 'Synthetic coded source projection.';
-  header.values = keys.map(key => operands[key].value);
+  header.values = keys.map(key => operands[key].yaml);
   header.id = header.id.slice(0, -2) + String(10 + cases.length);
   const expected = JSON.parse(read('inline/branch.json'));
+  Object.assign(expected.properties, provenanceProperties);
   expected['@id'] = header.id;
   expected['schema:name'] = name;
   expected.title = name + ' field schema';
@@ -35,7 +46,7 @@ for (const [name, keys] of Object.entries(controls)) {
   assert.deepEqual(YAML.parse(yaml), header);
   cases.push({name, yaml, expected});
 }
-assert.equal(cases.length, 13);
+assert.equal(cases.length, 12);
 
 const exclusions = JSON.parse(read('coverage/exclusions.json')).map(({id, base, group, excluded}) => {
   const seed = cases.find(c => c.name === base);
@@ -102,7 +113,7 @@ if (mode === 'inline') {
     assert.equal(row.status, 'valid', all[i].name + ' ' + JSON.stringify(row.errors));
     assert.deepEqual(row.warnings, []);
   });
-  console.log('Java validated ' + all.length + ' legacy inputs including both scoped exclusions.');
+  console.log('Java validated ' + all.length + ' inputs including the scoped exclusion.');
 }
 if (mode === 'old-reader') {
   // A test of the pre-feature readers only. Future readers can hold an unresolved binding.
@@ -142,5 +153,5 @@ if (mode === 'exclusions') {
   if (failures.length) {
     console.error(failures.join('\n'));
     process.exitCode = 1;
-  } else console.log('Both per-source exclusions survived every Java and TypeScript round trip.');
+  } else console.log('The per-source exclusions survived every Java and TypeScript round trip.');
 }

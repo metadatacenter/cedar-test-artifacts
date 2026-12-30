@@ -886,14 +886,7 @@
           },
           "_valueConstraints": {
             "ontologies": [],
-            "valueSets": [
-              {
-                "uri": "http://data.bioontology.org/provisional_classes/71d8deb0-3457-0136-2939-005056010074",
-                "vsCollection": "CEDARVS",
-                "name": "Negative Values",
-                "numTerms": 3
-              }
-            ],
+            "valueSets": [],
             "classes": [],
             "branches": [
               {

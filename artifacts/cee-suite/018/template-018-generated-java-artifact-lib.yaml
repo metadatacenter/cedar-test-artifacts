@@ -74,7 +74,7 @@ children:
     id: "tmp-1641085676125-27361276"
     modelVersion: 1.6.0
     datatype: xsd:dateTime
-    granularity: decimalSecond
+    granularity: fractional-second
     inputTimeFormat: 12h
     timezoneEnabled: true
     configuration:

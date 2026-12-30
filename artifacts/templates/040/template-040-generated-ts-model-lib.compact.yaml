@@ -14,9 +14,9 @@ children:
         sourceAcronym: "DOID"
         sourceName: "Human Disease Ontology"
         sourceIri: "http://purl.obolibrary.org/obo/doid"
-        sourceUri: "https://data.bioontology.org/ontologies/DOID"
+        sourceServiceUri: "https://data.bioontology.org/ontologies/DOID"
         termCount: 19578
-        version:
+        sourceVersion:
           id: "63ef56dff672b6a1d3f9f23201aae788bacac7f073b858e705b9a6624525dd8b"
           effectiveDate: "2026-07-01"
           declaredVersion: "2026-06-30"
@@ -29,7 +29,7 @@ children:
         termBaseIri: "http://purl.obolibrary.org/obo/NCBITaxon_9605"
         termBaseLabel: "Homo"
         termMaxDepth: 2
-        version:
+        sourceVersion:
           id: "2025-12-01"
           effectiveDate: "2025-12-01"
         links:
@@ -62,7 +62,7 @@ children:
             termBaseIri: "http://purl.obolibrary.org/obo/NCBITaxon_9605"
             termBaseLabel: "Homo"
             termMaxDepth: 2
-            version:
+            sourceVersion:
               id: "2025-12-01"
               effectiveDate: "2025-12-01"
             links:

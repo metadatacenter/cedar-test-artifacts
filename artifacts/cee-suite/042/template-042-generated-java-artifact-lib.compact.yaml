@@ -11,15 +11,13 @@ children:
       - type: ontology
         sourceAcronym: "CRISP"
         sourceName: "Computer Retrieval of Information on Scientific Projects Thesaurus"
-        sourceUri: "http://data.bioontology.org/ontologies/CRISP"
+        sourceServiceUri: "http://data.bioontology.org/ontologies/CRISP"
         termCount: 9039
-      - type: class
+      - type: term
         sourceAcronym: "LOINC"
         termIri: "http://purl.bioontology.org/ontology/LNC/MTHU010328"
-        termType: class
         termLabel: "Cancer"
-      - type: class
+      - type: term
         sourceAcronym: "IOBC"
         termIri: "http://purl.jp/bio/4/id/201006090702491769"
-        termType: class
         termLabel: "pan"
