@@ -3,20 +3,22 @@
     "cell": {
       "yaml": {
         "type": "term",
-        "sourceAcronym": "SYN",
-        "sourceIri": "https://example.org/ontology/cell",
-        "sourceSystem": "bioportal",
+        "vocabulary": {
+          "acronym": "SYN",
+          "iri": "https://example.org/ontology/cell",
+          "system": "bioportal",
+          "version": {
+            "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "effectiveDate": "2026-07-01",
+            "declaredVersion": "2026-07-01"
+          }
+        },
         "termIri": "https://example.org/ontology/cell#Cell1",
         "termLabel": "cell",
         "termDisplayLabel": "Cell of interest",
         "links": {
           "landingPage": "https://example.org/catalog/cell",
           "icon": "https://example.org/icons/cell.svg"
-        },
-        "sourceVersion": {
-          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-          "effectiveDate": "2026-07-01",
-          "declaredVersion": "2026-07-01"
         }
       },
       "value": {
@@ -61,16 +63,18 @@
     "other": {
       "yaml": {
         "type": "term",
-        "sourceAcronym": "SYN",
-        "sourceIri": "https://example.org/ontology/other",
-        "sourceSystem": "ols",
+        "vocabulary": {
+          "acronym": "SYN",
+          "iri": "https://example.org/ontology/other",
+          "system": "ols",
+          "version": {
+            "id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "effectiveDate": "2026-09-29",
+            "declaredVersion": "2026-09-29"
+          }
+        },
         "termIri": "https://example.org/ontology/cell#Cell1",
-        "termLabel": "cell",
-        "sourceVersion": {
-          "id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-          "effectiveDate": "2026-09-29",
-          "declaredVersion": "2026-09-29"
-        }
+        "termLabel": "cell"
       },
       "value": {
         "type": "class",
@@ -105,17 +109,19 @@
     "ontology": {
       "yaml": {
         "type": "ontology",
-        "sourceAcronym": "SYN",
-        "sourceName": "Synthetic Cell Ontology",
-        "sourceServiceUri": "https://example.org/ontologies/SYN",
-        "sourceIri": "https://example.org/ontology/cell",
-        "sourceSystem": "bioportal",
-        "termCount": 8,
-        "sourceVersion": {
-          "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-          "effectiveDate": "2025-04-01",
-          "declaredVersion": "2025-04-01"
-        }
+        "vocabulary": {
+          "acronym": "SYN",
+          "name": "Synthetic Cell Ontology",
+          "serviceUri": "https://example.org/ontologies/SYN",
+          "iri": "https://example.org/ontology/cell",
+          "system": "bioportal",
+          "version": {
+            "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "effectiveDate": "2025-04-01",
+            "declaredVersion": "2025-04-01"
+          }
+        },
+        "termCount": 8
       },
       "value": {
         "type": "ontology",
@@ -149,18 +155,20 @@
     "depth1": {
       "yaml": {
         "type": "branch",
-        "sourceAcronym": "SYN",
-        "sourceName": "Synthetic Cell Ontology",
-        "sourceIri": "https://example.org/ontology/cell",
-        "sourceSystem": "bioportal",
+        "vocabulary": {
+          "acronym": "SYN",
+          "name": "Synthetic Cell Ontology",
+          "iri": "https://example.org/ontology/cell",
+          "system": "bioportal",
+          "version": {
+            "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "effectiveDate": "2026-07-01",
+            "declaredVersion": "2026-07-01"
+          }
+        },
         "termBaseIri": "https://example.org/ontology/cell#Cell1",
         "termBaseLabel": "cell",
-        "termMaxDepth": 1,
-        "sourceVersion": {
-          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-          "effectiveDate": "2026-07-01",
-          "declaredVersion": "2026-07-01"
-        }
+        "termMaxDepth": 1
       },
       "value": {
         "type": "branch",
@@ -196,18 +204,20 @@
     "depth2": {
       "yaml": {
         "type": "branch",
-        "sourceAcronym": "SYN",
-        "sourceName": "Synthetic Cell Ontology",
-        "sourceIri": "https://example.org/ontology/cell",
-        "sourceSystem": "bioportal",
+        "vocabulary": {
+          "acronym": "SYN",
+          "name": "Synthetic Cell Ontology",
+          "iri": "https://example.org/ontology/cell",
+          "system": "bioportal",
+          "version": {
+            "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "effectiveDate": "2026-07-01",
+            "declaredVersion": "2026-07-01"
+          }
+        },
         "termBaseIri": "https://example.org/ontology/cell#Cell1",
         "termBaseLabel": "cell",
-        "termMaxDepth": 2,
-        "sourceVersion": {
-          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-          "effectiveDate": "2026-07-01",
-          "declaredVersion": "2026-07-01"
-        }
+        "termMaxDepth": 2
       },
       "value": {
         "type": "branch",

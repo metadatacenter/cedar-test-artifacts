@@ -9,15 +9,21 @@ children:
     datatype: iri
     values:
       - type: ontology
-        sourceAcronym: "CRISP"
-        sourceName: "Computer Retrieval of Information on Scientific Projects Thesaurus"
-        sourceServiceUri: "http://data.bioontology.org/ontologies/CRISP"
+        vocabulary:
+          acronym: "CRISP"
+          system: "bioportal"
+          name: "Computer Retrieval of Information on Scientific Projects Thesaurus"
+          serviceUri: "http://data.bioontology.org/ontologies/CRISP"
         termCount: 9039
       - type: term
-        sourceAcronym: "LOINC"
         termIri: "http://purl.bioontology.org/ontology/LNC/MTHU010328"
         termLabel: "Cancer"
+        vocabulary:
+          acronym: "LOINC"
+          system: "bioportal"
       - type: term
-        sourceAcronym: "IOBC"
         termIri: "http://purl.jp/bio/4/id/201006090702491769"
         termLabel: "pan"
+        vocabulary:
+          acronym: "IOBC"
+          system: "bioportal"

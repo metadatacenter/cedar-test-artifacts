@@ -206,8 +206,10 @@ children:
       label: "melanoma"
     values:
       - type: ontology
-        sourceAcronym: "DOID"
-        sourceName: "Human Disease Ontology"
-        sourceServiceUri: "https://data.bioontology.org/ontologies/DOID"
+        vocabulary:
+          acronym: "DOID"
+          system: "bioportal"
+          name: "Human Disease Ontology"
+          serviceUri: "https://data.bioontology.org/ontologies/DOID"
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/3f1c0a10-0001-4000-8000-000000000013"

@@ -35,7 +35,7 @@ This check uses synthetic fixtures. It does not test a running deployment, Keycl
 
 ### Optional direct caDSR import
 
-Pass `--cadsr /path/to/cedar-cadsr-tools` alongside the normal sources directory. The
+Pass `--cadsr /path/to/cedar-adapters/cadsr` alongside the normal sources directory. The
 check stages the importer classes in the temporary test build. It uses the resource and artifact
 loopback services and synthetic credentials. It never reads a real export.
 
@@ -43,11 +43,19 @@ Two coded fields share one definition with distinct codes for the same meaning. 
 numeric and a text field each have their own definition. Two dates share a year-only
 field presentation and a single published date constraint. A time and a date-time
 exercise minute and second precision. Each stored temporal field must retain its
-exact reference, datatype and presentation. Two more enumerations use a code with several source meanings. One has a retired meaning,
-the other has one display and matching concept evidence. The check compares every projected
-code IRI and label in both fields with the stored definitions. Eight published definitions
-support ten fields. The CDEs with contradictory current meanings and an unknown datatype
-must stay out of the repository. The check repeats the import with the original
+exact reference, datatype and presentation. Three more enumerations use a code with
+several source meanings. They exercise a retired meaning, matching labels and concept
+evidence, and distinct current meanings. The check compares every projected code IRI
+and label with the stored definitions. A floating-point volume and a fractional elapsed
+time verify numeric types and units on the definitions and the bound fields.
+Five additional fields exercise two NCIT definitions with fallback choices,
+the root-inclusive NCBITAXON branch and the HGNC branch excluding its grouping node.
+An empty release lookup must leave just a draft and no dependent field. The test
+then serves the three exact pins and verifies publication of that same draft.
+The fixture accepts only the reviewed release lookups during this import.
+Fifteen published definitions support eighteen fields. An unknown datatype, a draft CDE,
+a retired domain and an unreviewed reference domain stay out of the repository.
+The check repeats the import with the original
 ledger and then with a fresh one. Both repeats must issue zero writes, preserve
 every identifier and make no terminology requests. The last pass publishes a
 new source version with a third code. Both original fields must keep their

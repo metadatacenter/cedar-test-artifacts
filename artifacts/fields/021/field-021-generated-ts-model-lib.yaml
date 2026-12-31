@@ -8,7 +8,9 @@ modelVersion: 1.6.0
 datatype: iri
 values:
   - type: term
-    sourceAcronym: "MESH"
     termIri: "http://purl.bioontology.org/ontology/MESH/D009146"
     termLabel: "Music"
+    vocabulary:
+      acronym: "MESH"
+      system: "bioportal"
     termDisplayLabel: "Music (as the form words it)"

@@ -19,18 +19,24 @@ children:
     datatype: iri
     values:
       - type: term
-        sourceAcronym: "NCIT"
         termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C16811"
         termLabel: "Magnetoencephalography"
+        vocabulary:
+          acronym: "NCIT"
+          system: "bioportal"
       - type: term
-        sourceAcronym: "NCIT"
         termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C116664"
         termLabel: "Electrocorticography"
+        vocabulary:
+          acronym: "NCIT"
+          system: "bioportal"
       - type: branch
-        sourceAcronym: "NCIT"
-        sourceName: "undefined (NCIT)"
         termBaseIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C17958"
         termBaseLabel: "Functional Magnetic Resonance Imaging"
+        vocabulary:
+          acronym: "NCIT"
+          system: "bioportal"
+          name: "undefined (NCIT)"
         termMaxDepth: 0
     createdOn: "2023-08-30T14:52:38-07:00"
     createdBy: "https://metadatacenter.org/users/68d898fd-2b81-492c-b68c-a80c8283fd8a"

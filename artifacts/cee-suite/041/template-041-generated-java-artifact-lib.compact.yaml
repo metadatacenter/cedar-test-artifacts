@@ -13,15 +13,19 @@ children:
         datatype: iri
         values:
           - type: ontology
-            sourceAcronym: "LOINC"
-            sourceName: "Logical Observation Identifier Names and Codes"
-            sourceServiceUri: "https://data.bioontology.org/ontologies/LOINC"
+            vocabulary:
+              acronym: "LOINC"
+              system: "bioportal"
+              name: "Logical Observation Identifier Names and Codes"
+              serviceUri: "https://data.bioontology.org/ontologies/LOINC"
             termCount: 275992
           - type: branch
-            sourceAcronym: "MESH"
-            sourceName: "undefined (MESH)"
             termBaseIri: "http://purl.bioontology.org/ontology/MESH/D009666"
             termBaseLabel: "Nose"
+            vocabulary:
+              acronym: "MESH"
+              system: "bioportal"
+              name: "undefined (MESH)"
             termMaxDepth: 0
     configuration:
       overrideLabel: "Controlled Element 1"
@@ -41,14 +45,18 @@ children:
           label: "Childhood Melanoma"
         values:
           - type: term
-            sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3224"
             termLabel: "Melanoma"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
           - type: branch
-            sourceAcronym: "NCIT"
-            sourceName: "National Cancer Institute Thesaurus (NCIT)"
             termBaseIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3224"
             termBaseLabel: "Melanoma"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
+              name: "National Cancer Institute Thesaurus (NCIT)"
             termMaxDepth: 0
         configuration:
           multiple: true
@@ -60,10 +68,12 @@ children:
         datatype: iri
         values:
           - type: branch
-            sourceAcronym: "FMA"
-            sourceName: "undefined (FMA)"
             termBaseIri: "http://purl.org/sig/ont/fma/fma7195"
             termBaseLabel: "Lung"
+            vocabulary:
+              acronym: "FMA"
+              system: "bioportal"
+              name: "undefined (FMA)"
             termMaxDepth: 0
     configuration:
       overrideLabel: "Controlled Element 2"
@@ -79,14 +89,18 @@ children:
       label: "cell type"
     values:
       - type: term
-        sourceAcronym: "CRISP"
         termIri: "http://purl.bioontology.org/ontology/CSP/0603-8552"
         termLabel: "cell type"
+        vocabulary:
+          acronym: "CRISP"
+          system: "bioportal"
       - type: branch
-        sourceAcronym: "CLO"
-        sourceName: "undefined (CLO)"
         termBaseIri: "http://purl.obolibrary.org/obo/CL_0000000"
         termBaseLabel: "cell type"
+        vocabulary:
+          acronym: "CLO"
+          system: "bioportal"
+          name: "undefined (CLO)"
         termMaxDepth: 0
     configuration:
       multiple: true

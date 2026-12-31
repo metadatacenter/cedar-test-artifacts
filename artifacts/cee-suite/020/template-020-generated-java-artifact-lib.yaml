@@ -55,10 +55,12 @@ children:
         datatype: iri
         values:
           - type: branch
-            sourceAcronym: "NCIT"
-            sourceName: "undefined (NCIT)"
             termBaseIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3224"
             termBaseLabel: "Melanoma"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
+              name: "undefined (NCIT)"
             termMaxDepth: 0
         createdOn: "2022-01-12T12:06:51-08:00"
         createdBy: "https://metadatacenter.org/users/5db4afaf-aef3-476c-ae29-01676e1ceb15"

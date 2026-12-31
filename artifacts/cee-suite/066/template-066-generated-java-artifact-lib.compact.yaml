@@ -36,13 +36,17 @@ children:
         datatype: iri
         values:
           - type: term
-            sourceAcronym: "PATEL"
             termIri: "http://www.semanticweb.org/ambrish/ontologies/2020/10/untitled-ontology-24#Personal"
             termLabel: "Personal"
+            vocabulary:
+              acronym: "PATEL"
+              system: "bioportal"
           - type: term
-            sourceAcronym: "VIVO"
             termIri: "http://www.w3.org/2006/vcard/ns#Organizational"
             termLabel: "Organizational"
+            vocabulary:
+              acronym: "VIVO"
+              system: "bioportal"
       - key: "givenName"
         type: text-field
         name: "givenName"
@@ -127,10 +131,12 @@ children:
         datatype: iri
         values:
           - type: branch
-            sourceAcronym: "DATACITE-VOCAB"
-            sourceName: "DATACITE V4.4 (DATACITE-VOCAB)"
             termBaseIri: "http://purl.org/datacite/v4.4/TitleType"
             termBaseLabel: "Title Type"
+            vocabulary:
+              acronym: "DATACITE-VOCAB"
+              system: "bioportal"
+              name: "DATACITE V4.4 (DATACITE-VOCAB)"
             termMaxDepth: 0
     configuration:
       multiple: true
@@ -212,13 +218,17 @@ children:
         datatype: iri
         values:
           - type: term
-            sourceAcronym: "PATEL"
             termIri: "http://www.semanticweb.org/ambrish/ontologies/2020/10/untitled-ontology-24#Personal"
             termLabel: "Personal"
+            vocabulary:
+              acronym: "PATEL"
+              system: "bioportal"
           - type: term
-            sourceAcronym: "VIVO"
             termIri: "http://www.w3.org/2006/vcard/ns#Organizational"
             termLabel: "Organizational"
+            vocabulary:
+              acronym: "VIVO"
+              system: "bioportal"
       - key: "givenName"
         type: text-field
         name: "givenName"
@@ -234,10 +244,12 @@ children:
         datatype: iri
         values:
           - type: branch
-            sourceAcronym: "DATACITE-VOCAB"
-            sourceName: "undefined (DATACITE-VOCAB)"
             termBaseIri: "http://purl.org/datacite/v4.4/ContributorType"
             termBaseLabel: "Contributor Type"
+            vocabulary:
+              acronym: "DATACITE-VOCAB"
+              system: "bioportal"
+              name: "undefined (DATACITE-VOCAB)"
             termMaxDepth: 0
       - key: "affiliation"
         type: element
@@ -313,10 +325,12 @@ children:
         datatype: iri
         values:
           - type: branch
-            sourceAcronym: "DATACITE-VOCAB"
-            sourceName: "undefined (DATACITE-VOCAB)"
             termBaseIri: "http://purl.org/datacite/v4.4/DateType"
             termBaseLabel: "Date Type"
+            vocabulary:
+              acronym: "DATACITE-VOCAB"
+              system: "bioportal"
+              name: "undefined (DATACITE-VOCAB)"
             termMaxDepth: 0
       - key: "dateInformation"
         type: text-field
@@ -860,10 +874,12 @@ children:
         datatype: iri
         values:
           - type: branch
-            sourceAcronym: "DATACITE-VOCAB"
-            sourceName: "DATACITE V4.4 (DATACITE-VOCAB)"
             termBaseIri: "http://purl.org/datacite/v4.4/RelatedIdentifierType"
             termBaseLabel: "Related Identifier Type"
+            vocabulary:
+              acronym: "DATACITE-VOCAB"
+              system: "bioportal"
+              name: "DATACITE V4.4 (DATACITE-VOCAB)"
             termMaxDepth: 0
       - key: "relationType"
         type: controlled-term-field
@@ -873,10 +889,12 @@ children:
         datatype: iri
         values:
           - type: branch
-            sourceAcronym: "DATACITE-VOCAB"
-            sourceName: "undefined (DATACITE-VOCAB)"
             termBaseIri: "http://purl.org/datacite/v4.4/RelationType"
             termBaseLabel: "Relation Type"
+            vocabulary:
+              acronym: "DATACITE-VOCAB"
+              system: "bioportal"
+              name: "undefined (DATACITE-VOCAB)"
             termMaxDepth: 0
       - key: "relatedMetadataScheme"
         type: text-field
@@ -901,10 +919,12 @@ children:
         datatype: iri
         values:
           - type: branch
-            sourceAcronym: "DATACITE-VOCAB"
-            sourceName: "undefined (DATACITE-VOCAB)"
             termBaseIri: "http://purl.org/datacite/v4.4/ResourceTypeGeneral"
             termBaseLabel: "Resource Type General"
+            vocabulary:
+              acronym: "DATACITE-VOCAB"
+              system: "bioportal"
+              name: "undefined (DATACITE-VOCAB)"
             termMaxDepth: 0
     configuration:
       multiple: true
@@ -981,10 +1001,12 @@ children:
         datatype: iri
         values:
           - type: branch
-            sourceAcronym: "DATACITE-VOCAB"
-            sourceName: "undefined (DATACITE-VOCAB)"
             termBaseIri: "http://purl.org/datacite/v4.4/DescriptionType"
             termBaseLabel: "Description Type"
+            vocabulary:
+              acronym: "DATACITE-VOCAB"
+              system: "bioportal"
+              name: "undefined (DATACITE-VOCAB)"
             termMaxDepth: 0
     configuration:
       multiple: true
@@ -1082,21 +1104,29 @@ children:
         datatype: iri
         values:
           - type: term
-            sourceAcronym: "FDC-GDMT"
             termIri: "https://www.grid.ac/"
             termLabel: "GRID"
+            vocabulary:
+              acronym: "FDC-GDMT"
+              system: "bioportal"
           - type: term
-            sourceAcronym: "BIBFRAME"
             termIri: "http://id.loc.gov/ontologies/bibframe/Isni"
             termLabel: "ISNI"
+            vocabulary:
+              acronym: "BIBFRAME"
+              system: "bioportal"
           - type: term
-            sourceAcronym: "BE"
             termIri: "http://purl.obolibrary.org/obo/BE_ROR"
             termLabel: "ROR"
+            vocabulary:
+              acronym: "BE"
+              system: "bioportal"
           - type: term
-            sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C17649"
             termLabel: "Other"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
       - key: "schemeURI"
         type: link-field
         name: "schemeURI"
@@ -1133,10 +1163,12 @@ children:
         datatype: iri
         values:
           - type: branch
-            sourceAcronym: "DATACITE-VOCAB"
-            sourceName: "DATACITE V4.4 (DATACITE-VOCAB)"
             termBaseIri: "http://purl.org/datacite/v4.4/ResourceTypeGeneral"
             termBaseLabel: "Resource Type General"
+            vocabulary:
+              acronym: "DATACITE-VOCAB"
+              system: "bioportal"
+              name: "DATACITE V4.4 (DATACITE-VOCAB)"
             termMaxDepth: 0
       - key: "relationType1"
         type: controlled-term-field
@@ -1146,10 +1178,12 @@ children:
         datatype: iri
         values:
           - type: branch
-            sourceAcronym: "DATACITE-VOCAB"
-            sourceName: "undefined (DATACITE-VOCAB)"
             termBaseIri: "http://purl.org/datacite/v4.4/RelationType"
             termBaseLabel: "Relation Type"
+            vocabulary:
+              acronym: "DATACITE-VOCAB"
+              system: "bioportal"
+              name: "undefined (DATACITE-VOCAB)"
             termMaxDepth: 0
       - key: "relatedIdentifier"
         type: text-field
@@ -1164,10 +1198,12 @@ children:
         datatype: iri
         values:
           - type: branch
-            sourceAcronym: "DATACITE-VOCAB"
-            sourceName: "DATACITE V4.4 (DATACITE-VOCAB)"
             termBaseIri: "http://purl.org/datacite/v4.4/RelatedIdentifierType"
             termBaseLabel: "Related Identifier Type"
+            vocabulary:
+              acronym: "DATACITE-VOCAB"
+              system: "bioportal"
+              name: "DATACITE V4.4 (DATACITE-VOCAB)"
             termMaxDepth: 0
       - key: "relatedMetadataScheme"
         type: text-field
@@ -1204,10 +1240,12 @@ children:
             datatype: iri
             values:
               - type: branch
-                sourceAcronym: "DATACITE-VOCAB"
-                sourceName: "DATACITE V4.4 (DATACITE-VOCAB)"
                 termBaseIri: "http://purl.org/datacite/v4.4/TitleType"
                 termBaseLabel: "Title Type"
+                vocabulary:
+                  acronym: "DATACITE-VOCAB"
+                  system: "bioportal"
+                  name: "DATACITE V4.4 (DATACITE-VOCAB)"
                 termMaxDepth: 0
         configuration:
           multiple: true
@@ -1230,13 +1268,17 @@ children:
             datatype: iri
             values:
               - type: term
-                sourceAcronym: "PATEL"
                 termIri: "http://www.semanticweb.org/ambrish/ontologies/2020/10/untitled-ontology-24#Personal"
                 termLabel: "Personal"
+                vocabulary:
+                  acronym: "PATEL"
+                  system: "bioportal"
               - type: term
-                sourceAcronym: "VIVO"
                 termIri: "http://www.w3.org/2006/vcard/ns#Organizational"
                 termLabel: "Organizational"
+                vocabulary:
+                  acronym: "VIVO"
+                  system: "bioportal"
           - key: "givenName"
             type: text-field
             name: "givenName"
@@ -1263,21 +1305,29 @@ children:
         datatype: iri
         values:
           - type: term
-            sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C47902"
             termLabel: "Article"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
           - type: term
-            sourceAcronym: "G-PROV"
             termIri: "http://purl.org/ontology/bibo/Chapter"
             termLabel: "Chapter"
+            vocabulary:
+              acronym: "G-PROV"
+              system: "bioportal"
           - type: term
-            sourceAcronym: "SNOMEDCT"
             termIri: "http://purl.bioontology.org/ontology/SNOMEDCT/229059009"
             termLabel: "Report"
+            vocabulary:
+              acronym: "SNOMEDCT"
+              system: "bioportal"
           - type: term
-            sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C17649"
             termLabel: "Other"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
       - key: "volume"
         type: text-field
         name: "volume"
@@ -1326,10 +1376,12 @@ children:
             datatype: iri
             values:
               - type: branch
-                sourceAcronym: "DATACITE-VOCAB"
-                sourceName: "undefined (DATACITE-VOCAB)"
                 termBaseIri: "http://purl.org/datacite/v4.4/ContributorType"
                 termBaseLabel: "Contributor Type"
+                vocabulary:
+                  acronym: "DATACITE-VOCAB"
+                  system: "bioportal"
+                  name: "undefined (DATACITE-VOCAB)"
                 termMaxDepth: 0
           - key: "contributorName"
             type: text-field
@@ -1344,13 +1396,17 @@ children:
             datatype: iri
             values:
               - type: term
-                sourceAcronym: "PATEL"
                 termIri: "http://www.semanticweb.org/ambrish/ontologies/2020/10/untitled-ontology-24#Personal"
                 termLabel: "Personal"
+                vocabulary:
+                  acronym: "PATEL"
+                  system: "bioportal"
               - type: term
-                sourceAcronym: "VIVO"
                 termIri: "http://www.w3.org/2006/vcard/ns#Organizational"
                 termLabel: "Organizational"
+                vocabulary:
+                  acronym: "VIVO"
+                  system: "bioportal"
           - key: "givenName"
             type: text-field
             name: "givenName"

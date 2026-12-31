@@ -45,21 +45,29 @@ children:
         datatype: iri
         values:
           - type: term
-            sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C17938"
             termLabel: "Genetic"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
           - type: term
-            sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C17650"
             termLabel: "Physiologic"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
           - type: term
-            sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C16326"
             termLabel: "Behavior"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
           - type: term
-            sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C173635"
             termLabel: "Neuroimaging"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
         configuration:
           valueRecommendation: true
       - key: "data acqusition technique instruction"
@@ -76,33 +84,47 @@ children:
         datatype: iri
         values:
           - type: term
-            sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C16811"
             termLabel: "Magnetoencephalography"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
           - type: term
-            sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C116664"
             termLabel: "Electrocorticography"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
           - type: term
-            sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C17958"
             termLabel: "Functional Magnetic Resonance Imaging"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
           - type: term
-            sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C38054"
             termLabel: "Electroencephalography"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
           - type: term
-            sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C17007"
             termLabel: "Positron Emission Tomography"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
           - type: term
-            sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C175235"
             termLabel: "Functional Near-Infrared Spectroscopy"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
           - type: term
-            sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C175525"
             termLabel: "Conventional Magnetic Resonance Imaging"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
         configuration:
           multiple: true
           minItems: 1

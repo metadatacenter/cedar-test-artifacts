@@ -33,10 +33,12 @@ children:
         datatype: iri
         values:
           - type: branch
-            sourceAcronym: "NCIT"
-            sourceName: "National Cancer Institute Thesaurus (NCIT)"
             termBaseIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C15320"
             termBaseLabel: "Study Design"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
+              name: "National Cancer Institute Thesaurus (NCIT)"
             termMaxDepth: 0
         configuration:
           required: true
@@ -91,14 +93,20 @@ children:
         description: "Binomial designation of experimental subject's species (Example: 'Homo sapiens')"
         datatype: iri
         default:
-          id: "http://purl.bioontology.org/ontology/NCBITAXON/9606"
+          id: "http://purl.obolibrary.org/obo/NCBITaxon_9606"
           label: "Homo sapiens"
         values:
-          - type: ontology
-            sourceAcronym: "NCBITAXON-GNA"
-            sourceName: "NCBITAXON Gnathostomata Module"
-            sourceServiceUri: "http://data.bioontology.org/ontologies/NCBITAXON-GNA"
-            termCount: 68674
+          - type: branch
+            termBaseIri: "http://purl.obolibrary.org/obo/NCBITaxon_7776"
+            termBaseLabel: "Gnathostomata <vertebrates>"
+            vocabulary:
+              acronym: "NCBITAXON"
+              system: "bioportal"
+              name: "NCBI organismal classification"
+              version:
+                id: "0075bf9505ffab5467144b98f37694fcf17873a30ce0cc48b02b7546ea709fc7"
+            termMaxDepth: 0
+            operator: is-a
         configuration:
           required: true
       - key: "Isolate"
@@ -143,10 +151,12 @@ children:
         datatype: iri
         values:
           - type: branch
-            sourceAcronym: "BTO"
-            sourceName: "BRENDA Tissue and Enzyme Source Ontology (BTO)"
             termBaseIri: "http://purl.obolibrary.org/obo/BTO_0000000"
             termBaseLabel: "tissues, cell types and enzyme sources"
+            vocabulary:
+              acronym: "BTO"
+              system: "bioportal"
+              name: "BRENDA Tissue and Enzyme Source Ontology (BTO)"
             termMaxDepth: 0
         configuration:
           required: true
@@ -157,9 +167,11 @@ children:
         datatype: iri
         values:
           - type: ontology
-            sourceAcronym: "CLO"
-            sourceName: "Cell Line Ontology"
-            sourceServiceUri: "http://data.bioontology.org/ontologies/CLO"
+            vocabulary:
+              acronym: "CLO"
+              system: "bioportal"
+              name: "Cell Line Ontology"
+              serviceUri: "http://data.bioontology.org/ontologies/CLO"
             termCount: 44874
       - key: "Cell Type"
         type: controlled-term-field
@@ -168,9 +180,11 @@ children:
         datatype: iri
         values:
           - type: ontology
-            sourceAcronym: "CL"
-            sourceName: "Cell Ontology"
-            sourceServiceUri: "http://data.bioontology.org/ontologies/CL"
+            vocabulary:
+              acronym: "CL"
+              system: "bioportal"
+              name: "Cell Ontology"
+              serviceUri: "http://data.bioontology.org/ontologies/CL"
             termCount: 10586
       - key: "Cell Subtype"
         type: controlled-term-field
@@ -179,9 +193,11 @@ children:
         datatype: iri
         values:
           - type: ontology
-            sourceAcronym: "CL"
-            sourceName: "Cell Ontology"
-            sourceServiceUri: "http://data.bioontology.org/ontologies/CL"
+            vocabulary:
+              acronym: "CL"
+              system: "bioportal"
+              name: "Cell Ontology"
+              serviceUri: "http://data.bioontology.org/ontologies/CL"
             termCount: 10586
       - key: "Culture Collection"
         type: text-field
@@ -198,9 +214,11 @@ children:
         datatype: iri
         values:
           - type: ontology
-            sourceAcronym: "DOID"
-            sourceName: "Human Disease Ontology"
-            sourceServiceUri: "http://data.bioontology.org/ontologies/DOID"
+            vocabulary:
+              acronym: "DOID"
+              system: "bioportal"
+              name: "Human Disease Ontology"
+              serviceUri: "http://data.bioontology.org/ontologies/DOID"
             termCount: 12694
       - key: "Disease Stage"
         type: text-field
@@ -233,10 +251,12 @@ children:
         datatype: iri
         values:
           - type: branch
-            sourceAcronym: "NCIT"
-            sourceName: "National Cancer Institute Thesaurus (NCIT)"
             termBaseIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C17049"
             termBaseLabel: "Race"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
+              name: "National Cancer Institute Thesaurus (NCIT)"
             termMaxDepth: 0
       - key: "Sample Type"
         type: text-field

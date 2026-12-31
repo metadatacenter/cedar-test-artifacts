@@ -34,14 +34,18 @@ children:
           label: "Childhood Melanoma"
         values:
           - type: term
-            sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3224"
             termLabel: "Melanoma"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
           - type: branch
-            sourceAcronym: "NCIT"
-            sourceName: "National Cancer Institute Thesaurus (NCIT)"
             termBaseIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3224"
             termBaseLabel: "Melanoma"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
+              name: "National Cancer Institute Thesaurus (NCIT)"
             termMaxDepth: 0
         createdOn: "2022-01-05T19:56:45-08:00"
         createdBy: "https://metadatacenter.org/users/5db4afaf-aef3-476c-ae29-01676e1ceb15"

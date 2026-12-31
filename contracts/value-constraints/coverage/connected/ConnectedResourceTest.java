@@ -45,6 +45,9 @@ class ConnectedResourceTest {
   private static volatile boolean unavailable = true;
   static final java.util.concurrent.atomic.AtomicInteger terminologyCalls =
       new java.util.concurrent.atomic.AtomicInteger();
+  // Tests can install specific (acronym, release) pairs. Unknown and floating lookups still fail.
+  static final Map<String, String> extraReleaseRoutes = new java.util.concurrent.ConcurrentHashMap<>();
+  static final java.util.Queue<String> extraReleaseChecks = new java.util.concurrent.ConcurrentLinkedQueue<>();
   static {
     String port;
     try {
@@ -71,9 +74,12 @@ class ConnectedResourceTest {
           return;
         }
         boolean floating = route.equals("/versions/current?source_acronym=CL");
-        boolean known = floating || route.equals("/bioportal/ontologies/CL/versions");
-        String result = floating ? "{\"id\":\"" + HASH + "\"}" :
-            "[{\"versionId\":\"" + HASH + "\",\"latest\":false}]";
+        String release = extraReleaseRoutes.get(route);
+        if (release != null) extraReleaseChecks.add(route);
+        boolean known = floating || route.equals("/bioportal/ontologies/CL/versions?version_id=" + HASH)
+            || release != null;
+        String result = "".equals(release) ? "[]" : floating ? "{\"id\":\"" + HASH + "\"}" :
+            "[{\"versionId\":\"" + (release == null ? HASH : release) + "\",\"latest\":false}]";
         byte[] bytes = result.getBytes(StandardCharsets.UTF_8);
         exchange.sendResponseHeaders(unavailable || !known ? 503 : 200, bytes.length);
         try (var out = exchange.getResponseBody()) { out.write(bytes); }
@@ -505,7 +511,7 @@ class ConnectedResourceTest {
       while (codes.size() < size) codes.add(prefix + random.nextInt(10));
       var yaml = new StringBuilder("type: value-constraint\nname: " + label + "\ndatatype: iri\nvalues:\n");
       for (String code : codes)
-        yaml.append("  - type: term\n    sourceAcronym: LOCAL\n    termIri: ").append(code)
+        yaml.append("  - type: term\n    source: caDSR\n    termIri: ").append(code)
             .append("\n    termLabel: Code ").append(random.nextInt(3)).append("\n");
       var draft = request("POST", ROOT, authHeader, YAML, yaml.toString(), JSON, null, 201);
       String id = mapper.readTree(draft.body()).required("@id").asText();
@@ -572,11 +578,11 @@ class ConnectedResourceTest {
         datatype: iri
         values:
           - type: term
-            sourceAcronym: LOCAL
+            source: caDSR
             termIri: https://example.org/domain/41/code/01
             termLabel: Unknown
           - type: term
-            sourceAcronym: LOCAL
+            source: Study protocol
             termIri: https://example.org/domain/41/code/02
             termLabel: Unknown
         """;
@@ -651,7 +657,10 @@ class ConnectedResourceTest {
 
   private static String testReleasePins(String publish) throws Exception {
     String branch = Files.readString(Path.of(System.getProperty("vc.smoke"), "branch.minimal.yaml"));
-    String floating = branch.substring(0, branch.indexOf("    version:"));
+    // Only remove the nested release. The branch root and label follow the binding.
+    String floating = branch.replaceFirst("(?m)^      version:\n(?:        [^\n]*\n)+", "");
+    Assertions.assertNotEquals(branch, floating);
+    Assertions.assertTrue(floating.contains("termBaseLabel:"));
     String published = null;
     for (String definition : List.of(floating, branch.replace("Epithelial cell types", "Explicit branch release"))) {
       var draft = request("POST", ROOT, authHeader, YAML, definition, JSON, null, 201);

@@ -71,21 +71,29 @@ children:
         datatype: iri
         values:
           - type: term
-            sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C17938"
             termLabel: "Genetic"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
           - type: term
-            sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C17650"
             termLabel: "Physiologic"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
           - type: term
-            sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C16326"
             termLabel: "Behavior"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
           - type: term
-            sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C25363"
             termLabel: "Neural"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
         createdOn: "2024-01-22T04:17:56-08:00"
         createdBy: "https://metadatacenter.org/users/25812a28-7019-4f23-8a16-23bf249e4f66"
         modifiedOn: "2024-01-22T04:17:56-08:00"
@@ -120,37 +128,53 @@ children:
         datatype: iri
         values:
           - type: term
-            sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C16811"
             termLabel: "Magnetoencephalography"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
           - type: term
-            sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C116664"
             termLabel: "Electrocorticography"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
           - type: term
-            sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C17958"
             termLabel: "Functional Magnetic Resonance Imaging"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
           - type: term
-            sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C38054"
             termLabel: "Electroencephalography"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
           - type: term
-            sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C17007"
             termLabel: "Positron Emission Tomography"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
           - type: term
-            sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C175235"
             termLabel: "Functional Near-Infrared Spectroscopy"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
           - type: term
-            sourceAcronym: "NCIT"
             termIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C175525"
             termLabel: "Conventional Magnetic Resonance Imaging"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
           - type: term
-            sourceAcronym: "SNOMEDCT"
             termIri: "http://purl.bioontology.org/ontology/SNOMEDCT/870257001"
             termLabel: "Stereoelectroencephalography"
+            vocabulary:
+              acronym: "SNOMEDCT"
+              system: "bioportal"
         createdOn: "2024-01-22T04:17:56-08:00"
         createdBy: "https://metadatacenter.org/users/25812a28-7019-4f23-8a16-23bf249e4f66"
         modifiedOn: "2024-01-22T04:17:56-08:00"
@@ -466,10 +490,12 @@ children:
         datatype: iri
         values:
           - type: branch
-            sourceAcronym: "NIFSTD"
-            sourceName: "undefined (NIFSTD)"
             termBaseIri: "http://www.cognitiveatlas.org/ontology/cogat.owl#CAO_00001"
             termBaseLabel: "Cognitive Atlas Concept"
+            vocabulary:
+              acronym: "NIFSTD"
+              system: "bioportal"
+              name: "undefined (NIFSTD)"
             termMaxDepth: 0
         createdOn: "2024-01-22T04:16:42-08:00"
         createdBy: "https://metadatacenter.org/users/25812a28-7019-4f23-8a16-23bf249e4f66"
@@ -598,15 +624,19 @@ children:
             datatype: iri
             values:
               - type: ontology
-                sourceAcronym: "COGAT"
-                sourceName: "Cognitive Atlas Ontology"
-                sourceServiceUri: "https://data.bioontology.org/ontologies/COGAT"
+                vocabulary:
+                  acronym: "COGAT"
+                  system: "bioportal"
+                  name: "Cognitive Atlas Ontology"
+                  serviceUri: "https://data.bioontology.org/ontologies/COGAT"
                 termCount: 4053
               - type: branch
-                sourceAcronym: "COGPO"
-                sourceName: "Cognitive Paradigm Ontology (COGPO)"
                 termBaseIri: "http://purl.obolibrary.org/obo/OBI_0000011"
                 termBaseLabel: "planned process"
+                vocabulary:
+                  acronym: "COGPO"
+                  system: "bioportal"
+                  name: "Cognitive Paradigm Ontology (COGPO)"
                 termMaxDepth: 0
             createdOn: "2024-01-22T04:11:21-08:00"
             createdBy: "https://metadatacenter.org/users/25812a28-7019-4f23-8a16-23bf249e4f66"
@@ -638,10 +668,12 @@ children:
             datatype: iri
             values:
               - type: branch
-                sourceAcronym: "COGPO"
-                sourceName: "Cognitive Paradigm Ontology (COGPO)"
                 termBaseIri: "http://www.cogpo.org/ontologies/CogPOver1.owl#COGPO_00028"
                 termBaseLabel: "Instructions"
+                vocabulary:
+                  acronym: "COGPO"
+                  system: "bioportal"
+                  name: "Cognitive Paradigm Ontology (COGPO)"
                 termMaxDepth: 0
             createdOn: "2024-01-22T04:11:21-08:00"
             createdBy: "https://metadatacenter.org/users/25812a28-7019-4f23-8a16-23bf249e4f66"
@@ -675,10 +707,12 @@ children:
             datatype: iri
             values:
               - type: branch
-                sourceAcronym: "COGPO"
-                sourceName: "undefined (COGPO)"
                 termBaseIri: "http://www.cogpo.org/ontologies/CogPOver1.owl#COGPO_00124"
                 termBaseLabel: "Stimulus Modality"
+                vocabulary:
+                  acronym: "COGPO"
+                  system: "bioportal"
+                  name: "undefined (COGPO)"
                 termMaxDepth: 0
             createdOn: "2024-01-22T04:11:21-08:00"
             createdBy: "https://metadatacenter.org/users/25812a28-7019-4f23-8a16-23bf249e4f66"
@@ -710,10 +744,12 @@ children:
             datatype: iri
             values:
               - type: branch
-                sourceAcronym: "COGPO"
-                sourceName: "Cognitive Paradigm Ontology (COGPO)"
                 termBaseIri: "http://www.cogpo.org/ontologies/CogPOver1.owl#COGPO_00122"
                 termBaseLabel: "Stimulus"
+                vocabulary:
+                  acronym: "COGPO"
+                  system: "bioportal"
+                  name: "Cognitive Paradigm Ontology (COGPO)"
                 termMaxDepth: 0
             createdOn: "2024-01-22T04:11:21-08:00"
             createdBy: "https://metadatacenter.org/users/25812a28-7019-4f23-8a16-23bf249e4f66"
@@ -745,10 +781,12 @@ children:
             datatype: iri
             values:
               - type: branch
-                sourceAcronym: "COGPO"
-                sourceName: "Cognitive Paradigm Ontology (COGPO)"
                 termBaseIri: "http://www.cogpo.org/ontologies/CogPOver2010.owl#COGPO_00175"
                 termBaseLabel: "Response"
+                vocabulary:
+                  acronym: "COGPO"
+                  system: "bioportal"
+                  name: "Cognitive Paradigm Ontology (COGPO)"
                 termMaxDepth: 0
             createdOn: "2024-01-22T04:11:21-08:00"
             createdBy: "https://metadatacenter.org/users/25812a28-7019-4f23-8a16-23bf249e4f66"
@@ -780,10 +818,12 @@ children:
             datatype: iri
             values:
               - type: branch
-                sourceAcronym: "BRCT"
-                sourceName: "Brain Region & Cell Type terminology (BRCT)"
                 termBaseIri: "http://www.semanticweb.org/ontologies/2009/9/Ontology1255357986125.owl#central_nervous_system"
                 termBaseLabel: "Central nervous system"
+                vocabulary:
+                  acronym: "BRCT"
+                  system: "bioportal"
+                  name: "Brain Region & Cell Type terminology (BRCT)"
                 termMaxDepth: 0
             createdOn: "2024-01-22T04:11:21-08:00"
             createdBy: "https://metadatacenter.org/users/25812a28-7019-4f23-8a16-23bf249e4f66"
@@ -888,9 +928,11 @@ children:
             datatype: iri
             values:
               - type: ontology
-                sourceAcronym: "RCD"
-                sourceName: "Read Codes, Clinical Terms Version 3 (CTV3) "
-                sourceServiceUri: "https://data.bioontology.org/ontologies/RCD"
+                vocabulary:
+                  acronym: "RCD"
+                  system: "bioportal"
+                  name: "Read Codes, Clinical Terms Version 3 (CTV3) "
+                  serviceUri: "https://data.bioontology.org/ontologies/RCD"
                 termCount: 140065
             createdOn: "2024-01-22T04:12:16-08:00"
             createdBy: "https://metadatacenter.org/users/25812a28-7019-4f23-8a16-23bf249e4f66"
@@ -924,10 +966,12 @@ children:
             datatype: iri
             values:
               - type: branch
-                sourceAcronym: "NIFSTD"
-                sourceName: "undefined (NIFSTD)"
                 termBaseIri: "http://purl.obolibrary.org/obo/BFO_0000016"
                 termBaseLabel: "disposition"
+                vocabulary:
+                  acronym: "NIFSTD"
+                  system: "bioportal"
+                  name: "undefined (NIFSTD)"
                 termMaxDepth: 0
             createdOn: "2024-01-22T04:12:16-08:00"
             createdBy: "https://metadatacenter.org/users/25812a28-7019-4f23-8a16-23bf249e4f66"
@@ -959,10 +1003,12 @@ children:
             datatype: iri
             values:
               - type: branch
-                sourceAcronym: "APAOCUEMPLOY"
-                sourceName: "APA Occupational and Employment cluster (APAOCUEMPLOY)"
                 termBaseIri: "http://www.semanticweb.org/ontologies/2015/0/ocupationalemploymentcluster.owl#OccupationalGroups"
                 termBaseLabel: "OccupationalGroups"
+                vocabulary:
+                  acronym: "APAOCUEMPLOY"
+                  system: "bioportal"
+                  name: "APA Occupational and Employment cluster (APAOCUEMPLOY)"
                 termMaxDepth: 0
             createdOn: "2024-01-22T04:12:16-08:00"
             createdBy: "https://metadatacenter.org/users/25812a28-7019-4f23-8a16-23bf249e4f66"
@@ -994,15 +1040,19 @@ children:
             datatype: iri
             values:
               - type: ontology
-                sourceAcronym: "APAONTO"
-                sourceName: "Psychology Ontology"
-                sourceServiceUri: "https://data.bioontology.org/ontologies/APAONTO"
+                vocabulary:
+                  acronym: "APAONTO"
+                  system: "bioportal"
+                  name: "Psychology Ontology"
+                  serviceUri: "https://data.bioontology.org/ontologies/APAONTO"
                 termCount: 6037
               - type: branch
-                sourceAcronym: "ONL-TASKS"
-                sourceName: "Cognitive Reserves Assessment Tasks (ONL-TASKS)"
                 termBaseIri: "http://www.semanticweb.org/bakaev/ontologies/2020/3/untitled-ontology-25#subject_data_acquisition_instrument"
                 termBaseLabel: "subject_data_acquisition_instrument"
+                vocabulary:
+                  acronym: "ONL-TASKS"
+                  system: "bioportal"
+                  name: "Cognitive Reserves Assessment Tasks (ONL-TASKS)"
                 termMaxDepth: 0
             createdOn: "2024-01-22T04:12:16-08:00"
             createdBy: "https://metadatacenter.org/users/25812a28-7019-4f23-8a16-23bf249e4f66"
@@ -1244,15 +1294,19 @@ children:
         datatype: iri
         values:
           - type: ontology
-            sourceAcronym: "STATO"
-            sourceName: "Statistics Ontology"
-            sourceServiceUri: "https://data.bioontology.org/ontologies/STATO"
+            vocabulary:
+              acronym: "STATO"
+              system: "bioportal"
+              name: "Statistics Ontology"
+              serviceUri: "https://data.bioontology.org/ontologies/STATO"
             termCount: 889
           - type: branch
-            sourceAcronym: "NIDM-RESULTS"
-            sourceName: "undefined (NIDM-RESULTS)"
             termBaseIri: "http://purl.obolibrary.org/obo/STATO_0000039"
             termBaseLabel: "statistic"
+            vocabulary:
+              acronym: "NIDM-RESULTS"
+              system: "bioportal"
+              name: "undefined (NIDM-RESULTS)"
             termMaxDepth: 0
         createdOn: "2024-01-22T04:05:00-08:00"
         createdBy: "https://metadatacenter.org/users/25812a28-7019-4f23-8a16-23bf249e4f66"
@@ -1286,10 +1340,12 @@ children:
         datatype: iri
         values:
           - type: branch
-            sourceAcronym: "SWO"
-            sourceName: "undefined (SWO)"
             termBaseIri: "http://purl.obolibrary.org/obo/IAO_0000025"
             termBaseLabel: "programming language"
+            vocabulary:
+              acronym: "SWO"
+              system: "bioportal"
+              name: "undefined (SWO)"
             termMaxDepth: 0
         createdOn: "2024-01-22T04:05:00-08:00"
         createdBy: "https://metadatacenter.org/users/25812a28-7019-4f23-8a16-23bf249e4f66"

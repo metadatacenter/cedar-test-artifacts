@@ -74,10 +74,12 @@ children:
         datatype: iri
         values:
           - type: branch
-            sourceAcronym: "NCIT"
-            sourceName: "National Cancer Institute Thesaurus (NCIT)"
             termBaseIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C15320"
             termBaseLabel: "Study Design"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
+              name: "National Cancer Institute Thesaurus (NCIT)"
             termMaxDepth: 0
         createdOn: "2018-07-28T15:58:53-07:00"
         createdBy: "https://metadatacenter.org/users/1adf5ee5-cee0-47d1-9769-efbe00cdebee"
@@ -223,11 +225,17 @@ children:
         modelVersion: 1.6.0
         datatype: iri
         values:
-          - type: ontology
-            sourceAcronym: "NCBITAXON-GNA"
-            sourceName: "NCBITAXON Gnathostomata Module"
-            sourceServiceUri: "http://data.bioontology.org/ontologies/NCBITAXON-GNA"
-            termCount: 68674
+          - type: branch
+            termBaseIri: "http://purl.obolibrary.org/obo/NCBITaxon_7776"
+            termBaseLabel: "Gnathostomata <vertebrates>"
+            vocabulary:
+              acronym: "NCBITAXON"
+              system: "bioportal"
+              name: "NCBI organismal classification"
+              version:
+                id: "0075bf9505ffab5467144b98f37694fcf17873a30ce0cc48b02b7546ea709fc7"
+            termMaxDepth: 0
+            operator: is-a
         createdOn: "2018-08-02T15:31:26-07:00"
         createdBy: "https://metadatacenter.org/users/cd36dea6-9222-412b-99ab-bec50f6ecd00"
         modifiedOn: "2018-08-02T15:31:26-07:00"
@@ -398,10 +406,12 @@ children:
         datatype: iri
         values:
           - type: branch
-            sourceAcronym: "DOID"
-            sourceName: "Human Disease Ontology (DOID)"
             termBaseIri: "http://purl.obolibrary.org/obo/DOID_4"
             termBaseLabel: "disease"
+            vocabulary:
+              acronym: "DOID"
+              system: "bioportal"
+              name: "Human Disease Ontology (DOID)"
             termMaxDepth: 0
         createdOn: "2018-08-02T15:31:26-07:00"
         createdBy: "https://metadatacenter.org/users/cd36dea6-9222-412b-99ab-bec50f6ecd00"
@@ -533,10 +543,12 @@ children:
         datatype: iri
         values:
           - type: branch
-            sourceAcronym: "BTO"
-            sourceName: "BRENDA Tissue and Enzyme Source Ontology (BTO)"
             termBaseIri: "http://purl.obolibrary.org/obo/BTO_0000000"
             termBaseLabel: "tissues, cell types and enzyme sources"
+            vocabulary:
+              acronym: "BTO"
+              system: "bioportal"
+              name: "BRENDA Tissue and Enzyme Source Ontology (BTO)"
             termMaxDepth: 0
         createdOn: "2018-08-02T15:31:26-07:00"
         createdBy: "https://metadatacenter.org/users/cd36dea6-9222-412b-99ab-bec50f6ecd00"
@@ -642,10 +654,12 @@ children:
         datatype: iri
         values:
           - type: branch
-            sourceAcronym: "CL"
-            sourceName: "Cell Ontology (CL)"
             termBaseIri: "http://purl.obolibrary.org/obo/CL_0000542"
             termBaseLabel: "lymphocyte"
+            vocabulary:
+              acronym: "CL"
+              system: "bioportal"
+              name: "Cell Ontology (CL)"
             termMaxDepth: 0
         createdOn: "2018-08-02T15:31:26-07:00"
         createdBy: "https://metadatacenter.org/users/cd36dea6-9222-412b-99ab-bec50f6ecd00"

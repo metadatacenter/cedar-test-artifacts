@@ -42,6 +42,8 @@ def stage(work, sources, component, cadsr, seed):
         target = java.parents[2] / 'cadsr/ingestor'
         for part in ('apply', 'cedar', 'mapping', 'model', 'plan', 'source', 'state'):
             shutil.copytree(ingestor / 'direct' / part, target / 'direct' / part)
+        (target / 'util').mkdir()
+        shutil.copyfile(ingestor / 'util' / 'Constants.java', target / 'util' / 'Constants.java')
         (target / 'cde').mkdir()
         for source in ('CadsrStatus.java', 'CadsrConstants.java'):
             shutil.copyfile(ingestor / 'cde' / source, target / 'cde' / source)
@@ -77,7 +79,7 @@ def verify(work, component, result, suite=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('sources', type=Path, help='Directory containing the candidate CEDAR repositories')
-    parser.add_argument('--cadsr', type=Path, help='Also check the direct importer from this cedar-cadsr-tools checkout')
+    parser.add_argument('--cadsr', type=Path, help='Also check the direct importer from a caDSR module path (cedar-adapters/cadsr)')
     parser.add_argument('--seed', type=int, default=20261220, help='Replay the bounded generated sequences')
     args = parser.parse_args()
     if not -(1 << 63) <= args.seed < (1 << 63):
@@ -88,10 +90,9 @@ def main():
         shutil.copyfile(HERE.parent.parent / 'bound/text.json', work / 'bound-text.json')
         shutil.copyfile(HERE.parent.parent / 'definitions/branch.minimal.yaml', work / 'branch.minimal.yaml')
         shutil.copyfile(HERE.parent.parent / 'definitions/numeric.minimal.yaml', work / 'numeric.minimal.yaml')
-        services = {'artifact': 'port'}
-        if not args.cadsr:
-            services['terminology'] = 'terminology-port'
-            print(f'Generated domain seed {args.seed}', flush=True)
+        # The importer suite runs the shared expansion checks before testing direct codes.
+        services = {'artifact': 'port', 'terminology': 'terminology-port'}
+        print(f'Generated domain seed {args.seed}', flush=True)
         commands = {name: stage(work, args.sources.resolve(), name, args.cadsr, args.seed)
                     for name in [*services, 'resource']}
         running = {}

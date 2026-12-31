@@ -20,28 +20,31 @@ children:
     datatype: iri
     values:
       - type: ontology
-        sourceSystem: "bioportal"
-        sourceAcronym: "DOID"
-        sourceName: "Human Disease Ontology"
-        sourceIri: "http://purl.obolibrary.org/obo/doid"
-        sourceServiceUri: "https://data.bioontology.org/ontologies/DOID"
+        vocabulary:
+          acronym: "DOID"
+          system: "bioportal"
+          name: "Human Disease Ontology"
+          iri: "http://purl.obolibrary.org/obo/doid"
+          serviceUri: "https://data.bioontology.org/ontologies/DOID"
+          version:
+            id: "63ef56dff672b6a1d3f9f23201aae788bacac7f073b858e705b9a6624525dd8b"
+            effectiveDate: "2026-07-01"
+            declaredVersion: "2026-06-30"
         termCount: 19578
-        sourceVersion:
-          id: "63ef56dff672b6a1d3f9f23201aae788bacac7f073b858e705b9a6624525dd8b"
-          effectiveDate: "2026-07-01"
-          declaredVersion: "2026-06-30"
         links:
           landingPage: "https://bioportal.bioontology.org/ontologies/DOID"
           icon: "https://example.org/icons/doid.svg"
       - type: branch
-        sourceAcronym: "NCBITAXON"
-        sourceName: "NCBITAXON"
         termBaseIri: "http://purl.obolibrary.org/obo/NCBITaxon_9605"
         termBaseLabel: "Homo"
+        vocabulary:
+          acronym: "NCBITAXON"
+          system: "bioportal"
+          name: "NCBITAXON"
+          version:
+            id: "2025-12-01"
+            effectiveDate: "2025-12-01"
         termMaxDepth: 2
-        sourceVersion:
-          id: "2025-12-01"
-          effectiveDate: "2025-12-01"
         links:
           landingPage: "https://www.ncbi.nlm.nih.gov/taxonomy"
     configuration:
@@ -100,14 +103,16 @@ children:
         datatype: iri
         values:
           - type: branch
-            sourceAcronym: "NCBITAXON"
-            sourceName: "NCBITAXON"
             termBaseIri: "http://purl.obolibrary.org/obo/NCBITaxon_9605"
             termBaseLabel: "Homo"
+            vocabulary:
+              acronym: "NCBITAXON"
+              system: "bioportal"
+              name: "NCBITAXON"
+              version:
+                id: "2025-12-01"
+                effectiveDate: "2025-12-01"
             termMaxDepth: 2
-            sourceVersion:
-              id: "2025-12-01"
-              effectiveDate: "2025-12-01"
             links:
               landingPage: "https://www.ncbi.nlm.nih.gov/taxonomy"
         configuration:

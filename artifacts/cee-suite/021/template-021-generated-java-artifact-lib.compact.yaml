@@ -9,23 +9,31 @@ children:
     datatype: iri
     values:
       - type: ontology
-        sourceAcronym: "OBI"
-        sourceName: "Ontology for Biomedical Investigations"
-        sourceServiceUri: "http://data.bioontology.org/ontologies/OBI"
+        vocabulary:
+          acronym: "OBI"
+          system: "bioportal"
+          name: "Ontology for Biomedical Investigations"
+          serviceUri: "http://data.bioontology.org/ontologies/OBI"
         termCount: 3584
       - type: term
-        sourceAcronym: "MEDDRA"
         termIri: "http://purl.bioontology.org/ontology/MEDDRA/10007050"
         termLabel: "Cancer"
+        vocabulary:
+          acronym: "MEDDRA"
+          system: "bioportal"
       - type: branch
-        sourceAcronym: "DTO"
-        sourceName: "undefined (DTO)"
         termBaseIri: "http://purl.obolibrary.org/obo/DOID_162"
         termBaseLabel: "cancer"
+        vocabulary:
+          acronym: "DTO"
+          system: "bioportal"
+          name: "undefined (DTO)"
         termMaxDepth: 0
       - type: branch
-        sourceAcronym: "LOINC"
-        sourceName: "Logical Observation Identifier Names and Codes (LOINC)"
         termBaseIri: "http://purl.bioontology.org/ontology/LNC/LP248771-0"
         termBaseLabel: "CLINICAL.NOTYETCATEG"
+        vocabulary:
+          acronym: "LOINC"
+          system: "bioportal"
+          name: "Logical Observation Identifier Names and Codes (LOINC)"
         termMaxDepth: 0

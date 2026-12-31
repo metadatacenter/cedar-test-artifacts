@@ -98,8 +98,8 @@ class CheckJavaModels {
       for (boolean json : List.of(true, false)) {
         ObjectNode body = json ? (ObjectNode) read("definitions/branch.json")
             : mapper.valueToTree(yaml("definitions/branch.yaml"));
-        var entry = (ObjectNode) body.at(json ? "/_valueConstraints/values/0" : "/values/0");
-        String versionKey = json ? "version" : "sourceVersion";
+        var entry = (ObjectNode) body.at(json ? "/_valueConstraints/values/0" : "/values/0/vocabulary");
+        String versionKey = "version";
         if (test.has("version")) entry.set(versionKey, test.get("version"));
         else entry.remove(versionKey);
         String label = name + (json ? " JSON" : " YAML");

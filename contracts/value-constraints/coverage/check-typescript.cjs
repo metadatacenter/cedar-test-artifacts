@@ -114,8 +114,8 @@ for (const test of json('coverage/exclusions.json')) projection(test.id, matrix.
 for (const test of json('coverage/source-versions.json')) {
   for (const format of ['json', 'yaml']) {
     const body = format === 'json' ? json('definitions/branch.json') : yaml('definitions/branch.yaml');
-    const entry = (body._valueConstraints ?? body).values[0];
-    const versionKey = format === 'json' ? 'version' : 'sourceVersion';
+    const entry = format === 'json' ? body._valueConstraints.values[0] : body.values[0].vocabulary;
+    const versionKey = 'version';
     if (Object.hasOwn(test, 'version')) entry[versionKey] = test.version;
     else delete entry[versionKey];
     const label = test.name + ' ' + format;

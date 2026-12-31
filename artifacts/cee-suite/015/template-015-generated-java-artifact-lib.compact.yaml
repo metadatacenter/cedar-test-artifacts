@@ -17,14 +17,18 @@ children:
           label: "Bodily Pain"
         values:
           - type: term
-            sourceAcronym: "SNOMEDCT"
             termIri: "http://purl.bioontology.org/ontology/SNOMEDCT/9354008"
             termLabel: "Zebra"
+            vocabulary:
+              acronym: "SNOMEDCT"
+              system: "bioportal"
           - type: branch
-            sourceAcronym: "NCIT"
-            sourceName: "undefined (NCIT)"
             termBaseIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3303"
             termBaseLabel: "Pain"
+            vocabulary:
+              acronym: "NCIT"
+              system: "bioportal"
+              name: "undefined (NCIT)"
             termMaxDepth: 0
       - key: "Rich Text in Element"
         type: static-rich-text

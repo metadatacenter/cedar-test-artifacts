@@ -8,6 +8,7 @@
         "of": [
           {
             "type": "branch",
+            "sourceSystem": "bioportal",
             "sourceAcronym": "CL",
             "sourceName": "Cell Ontology",
             "termBaseIri": "http://purl.obolibrary.org/obo/CL_0000066",
@@ -23,6 +24,7 @@
       },
       {
         "type": "class",
+        "sourceSystem": "bioportal",
         "sourceAcronym": "CL",
         "termIri": "http://purl.obolibrary.org/obo/CL_0000540",
         "termType": "class",

@@ -27,11 +27,15 @@ const fieldSettings = {
 };
 function yamlRules(rules) {
   if (!rules.values) return rules;
-  const values = rules.values.map(({type, termType, version, ...keys}) => {
+  function operand({type, termType, version, sourceAcronym, sourceName, sourceIri, sourceUri, sourceSystem, ...keys}) {
+    if (type === 'intersection') return {type, of: keys.of.map(operand)};
     if (type === 'reference') return {type, version, ...keys};
-    return {type: type === 'class' ? 'term' : type, ...keys, ...(version ? {sourceVersion: version} : {})};
-  });
-  return {...rules, values};
+    if (termType === 'value') return {type: 'term', ...keys, ...(sourceAcronym === 'CEDAR' ? {} : {source: sourceAcronym})};
+    const vocabulary = {acronym: sourceAcronym, ...(sourceName && {name: sourceName}), ...(sourceIri && {iri: sourceIri}),
+      ...(sourceUri && {serviceUri: sourceUri}), system: sourceSystem ?? 'bioportal', ...(version && {version})};
+    return {type: type === 'class' ? 'term' : type, vocabulary, ...keys};
+  }
+  return {...rules, values: rules.values.map(operand), ...(rules.exclude && {exclude: rules.exclude.map(operand)})};
 }
 function profiles(stem, schema) {
   const json=load(stem+'.json'), full=load(stem+'.yaml');

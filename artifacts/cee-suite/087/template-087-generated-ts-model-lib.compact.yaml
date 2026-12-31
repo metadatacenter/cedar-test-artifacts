@@ -42,10 +42,12 @@ children:
     datatype: iri
     values:
       - type: branch
-        sourceAcronym: "NCIT"
-        sourceName: "National Cancer Institute Thesaurus (NCIT)"
         termBaseIri: "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C3671"
         termBaseLabel: "Injury"
+        vocabulary:
+          acronym: "NCIT"
+          system: "bioportal"
+          name: "National Cancer Institute Thesaurus (NCIT)"
         termMaxDepth: 0
     configuration:
       required: true
@@ -75,10 +77,12 @@ children:
     datatype: iri
     values:
       - type: branch
-        sourceAcronym: "EFO"
-        sourceName: "Experimental Factor Ontology (EFO)"
         termBaseIri: "http://www.ebi.ac.uk/efo/EFO_0000324"
         termBaseLabel: "cell type"
+        vocabulary:
+          acronym: "EFO"
+          system: "bioportal"
+          name: "Experimental Factor Ontology (EFO)"
         termMaxDepth: 0
     configuration:
       required: true

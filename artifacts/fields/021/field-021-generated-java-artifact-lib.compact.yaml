@@ -5,7 +5,9 @@ id: "https://repo.metadatacenter.org/template-fields/9f1c2b7a-0d5e-4b2f-8f3a-2c6
 datatype: iri
 values:
   - type: term
-    sourceAcronym: "MESH"
     termIri: "http://purl.bioontology.org/ontology/MESH/D009146"
     termLabel: "Music"
+    vocabulary:
+      acronym: "MESH"
+      system: "bioportal"
     termDisplayLabel: "Music (as the form words it)"
