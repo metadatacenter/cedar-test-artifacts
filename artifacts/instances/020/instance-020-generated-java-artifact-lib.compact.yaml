@@ -21,7 +21,6 @@ children:
           value: "2023-08-03T16:33:26"
       Sample Checkbox:
         - value: "Option 1"
-    attributeGroups:
       Sample Attribute Value:
         Attribute name 1:
           value: "value 1"

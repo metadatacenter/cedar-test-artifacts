@@ -19,7 +19,6 @@ children:
       Text Box Multiple:
         - value: "text box multiple 1"
         - value: "text box multiple 2"
-    attributeGroups:
       Attribute Value Field From Single:
         Attribute Value Field Single 1:
           value: "value 1"
@@ -27,7 +26,6 @@ children:
         Attribute Value Field Single 2:
           value: "value 2"
           propertyIri: "https://schema.metadatacenter.org/properties/bb26c067-dbda-43f1-ab40-ee1fe3b2ed13"
-attributeGroups:
   Attribute Value Field Root:
     Attribute Value Field Root 1:
       value: "value 1"

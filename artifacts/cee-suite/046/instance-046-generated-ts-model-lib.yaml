@@ -17,7 +17,6 @@ children:
                     - value: "Option 1"
                     - value: "Option 2"
                     - value: "Option 3"
-                attributeGroups:
                   Sample Attribute Value:
                     Attribute Value Field1:
                       value: "45"

@@ -35,7 +35,6 @@ children:
       children:
         Name:
           value: "Grace Hopper"
-attributeGroups:
   Specimen Attributes:
     Colour:
       value: "blue"

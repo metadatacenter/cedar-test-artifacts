@@ -2,7 +2,7 @@ type: instance
 name: "13 - attribute value metadata"
 id: "https://repo.metadatacenter.org/template-instances/e46bb9d4-aa53-46ec-9de5-bc4c968f7eed"
 isBasedOn: "https://repo.metadatacenter.org/templates/8a25df11-7cf0-487e-a725-0f9f0e5ae858"
-attributeGroups:
+children:
   Attribute Value:
     attribute 1:
       value: "value 1"
