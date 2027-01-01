@@ -17,13 +17,14 @@ children:
                     - value: "Option 1"
                     - value: "Option 2"
                     - value: "Option 3"
-                Sample Attribute Value:
-                  Attribute Value Field1:
-                    value: "45"
-                    propertyIri: "https://schema.metadatacenter.org/properties/218f5fa7-599c-46cc-88ff-6affac234273"
-                  Attribute Value Field2:
-                    value: "67"
-                    propertyIri: "https://schema.metadatacenter.org/properties/1b9a486a-3f5e-4d09-9344-e4e81dde8b92"
+                attributeGroups:
+                  Sample Attribute Value:
+                    Attribute Value Field1:
+                      value: "45"
+                      propertyIri: "https://schema.metadatacenter.org/properties/218f5fa7-599c-46cc-88ff-6affac234273"
+                    Attribute Value Field2:
+                      value: "67"
+                      propertyIri: "https://schema.metadatacenter.org/properties/1b9a486a-3f5e-4d09-9344-e4e81dde8b92"
               - children:
                   Sample Datetime:
                     - datatype: xsd:dateTime
