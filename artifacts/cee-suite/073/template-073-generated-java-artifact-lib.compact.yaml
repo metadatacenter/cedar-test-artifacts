@@ -58,7 +58,6 @@ children:
               system: "bioportal"
         configuration:
           required: true
-          valueRecommendation: true
           multiple: true
           minItems: 1
       - key: "data acqusition technique instruction"
@@ -280,7 +279,6 @@ children:
               acronym: "NIFSTD"
               system: "bioportal"
               name: "undefined (NIFSTD)"
-            termMaxDepth: 0
         configuration:
           multiple: true
           minItems: 1
@@ -357,7 +355,6 @@ children:
                   acronym: "COGPO"
                   system: "bioportal"
                   name: "Cognitive Paradigm Ontology (COGPO)"
-                termMaxDepth: 0
             configuration:
               multiple: true
               minItems: 1
@@ -381,7 +378,6 @@ children:
                   acronym: "COGPO"
                   system: "bioportal"
                   name: "Cognitive Paradigm Ontology (COGPO)"
-                termMaxDepth: 0
             configuration:
               multiple: true
               minItems: 1
@@ -405,7 +401,6 @@ children:
                   acronym: "COGPO"
                   system: "bioportal"
                   name: "undefined (COGPO)"
-                termMaxDepth: 0
             configuration:
               multiple: true
               minItems: 1
@@ -429,7 +424,6 @@ children:
                   acronym: "COGPO"
                   system: "bioportal"
                   name: "Cognitive Paradigm Ontology (COGPO)"
-                termMaxDepth: 0
             configuration:
               multiple: true
               minItems: 1
@@ -453,7 +447,6 @@ children:
                   acronym: "COGPO"
                   system: "bioportal"
                   name: "Cognitive Paradigm Ontology (COGPO)"
-                termMaxDepth: 0
             configuration:
               multiple: true
               minItems: 1
@@ -477,7 +470,6 @@ children:
                   acronym: "BRCT"
                   system: "bioportal"
                   name: "Brain Region & Cell Type terminology (BRCT)"
-                termMaxDepth: 0
             configuration:
               multiple: true
               minItems: 1
@@ -557,7 +549,6 @@ children:
                   acronym: "NIFSTD"
                   system: "bioportal"
                   name: "undefined (NIFSTD)"
-                termMaxDepth: 0
             configuration:
               multiple: true
               minItems: 1
@@ -581,7 +572,6 @@ children:
                   acronym: "APAOCUEMPLOY"
                   system: "bioportal"
                   name: "APA Occupational and Employment cluster (APAOCUEMPLOY)"
-                termMaxDepth: 0
             configuration:
               multiple: true
               minItems: 1
@@ -612,7 +602,6 @@ children:
                   acronym: "ONL-TASKS"
                   system: "bioportal"
                   name: "Cognitive Reserves Assessment Tasks (ONL-TASKS)"
-                termMaxDepth: 0
             configuration:
               multiple: true
               minItems: 1
@@ -736,7 +725,6 @@ children:
               acronym: "NIDM-RESULTS"
               system: "bioportal"
               name: "undefined (NIDM-RESULTS)"
-            termMaxDepth: 0
         configuration:
           multiple: true
           minItems: 1
@@ -760,7 +748,6 @@ children:
               acronym: "SWO"
               system: "bioportal"
               name: "undefined (SWO)"
-            termMaxDepth: 0
         configuration:
           multiple: true
           minItems: 1

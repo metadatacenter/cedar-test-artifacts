@@ -37,7 +37,6 @@ children:
           acronym: "NCIT"
           system: "bioportal"
           name: "undefined (NCIT)"
-        termMaxDepth: 0
     createdOn: "2023-08-30T14:52:38-07:00"
     createdBy: "https://metadatacenter.org/users/68d898fd-2b81-492c-b68c-a80c8283fd8a"
     modifiedOn: "2023-08-30T14:52:38-07:00"

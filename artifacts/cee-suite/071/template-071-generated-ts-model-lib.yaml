@@ -20,11 +20,11 @@ children:
     status: draft
     version: 1.0.0
     modelVersion: 1.6.0
+    prefLabel: "Data File Titles"
     createdOn: "2023-10-02T11:15:39-07:00"
     createdBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
     modifiedOn: "2023-10-02T11:15:39-07:00"
     modifiedBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
-    prefLabel: "Data File Titles"
     children:
       - key: "Title"
         type: text-field
@@ -547,7 +547,6 @@ children:
     configuration:
       propertyIri: "http://purl.org/radx-terms/metadata-terms/titleDescriptor"
       multiple: true
-      minItems: 0
   - key: "Data File Identity"
     type: element
     name: "Data File Identity"
@@ -557,11 +556,11 @@ children:
     status: draft
     version: 1.0.0
     modelVersion: 1.6.0
+    prefLabel: "Data File Identity"
     createdOn: "2023-10-02T11:15:39-07:00"
     createdBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
     modifiedOn: "2023-10-02T11:15:39-07:00"
     modifiedBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
-    prefLabel: "Data File Identity"
     children:
       - key: "Identifier"
         type: text-field
@@ -644,11 +643,11 @@ children:
     status: draft
     version: 1.0.0
     modelVersion: 1.6.0
+    prefLabel: "Data File Language"
     createdOn: "2023-10-02T11:15:39-07:00"
     createdBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
     modifiedOn: "2023-10-02T11:15:39-07:00"
     modifiedBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
-    prefLabel: "Data File Language"
     children:
       - key: "Primary Language"
         type: single-select-list-field
@@ -1661,7 +1660,6 @@ children:
         configuration:
           propertyIri: "http://purl.org/radx-terms/metadata-terms/otherLanguage"
           multiple: true
-          minItems: 0
     configuration:
       propertyIri: "http://purl.org/radx-terms/metadata-terms/languageDescriptor"
   - key: "Data File Subjects"
@@ -1673,11 +1671,11 @@ children:
     status: draft
     version: 1.0.0
     modelVersion: 1.6.0
+    prefLabel: "Data File Subjects"
     createdOn: "2023-10-02T11:15:39-07:00"
     createdBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
     modifiedOn: "2023-10-02T11:15:39-07:00"
     modifiedBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
-    prefLabel: "Data File Subjects"
     children:
       - key: "Subject Identifier"
         type: controlled-term-field
@@ -1728,7 +1726,6 @@ children:
     configuration:
       propertyIri: "http://purl.org/radx-terms/metadata-terms/subjectsAndKeywordsDescriptor"
       multiple: true
-      minItems: 0
   - key: "Data File Descriptions"
     type: element
     name: "Data File Descriptions"
@@ -1738,11 +1735,11 @@ children:
     status: draft
     version: 1.0.0
     modelVersion: 1.6.0
+    prefLabel: "Data File Descriptions"
     createdOn: "2023-10-02T11:15:39-07:00"
     createdBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
     modifiedOn: "2023-10-02T11:15:39-07:00"
     modifiedBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
-    prefLabel: "Data File Descriptions"
     children:
       - key: "Description"
         type: text-area-field
@@ -2288,7 +2285,6 @@ children:
     configuration:
       propertyIri: "http://purl.org/radx-terms/metadata-terms/descriptionDescriptor"
       multiple: true
-      minItems: 0
   - key: "Data File Data Dictionary"
     type: element
     name: "Data File Data Dictionary"
@@ -2298,11 +2294,11 @@ children:
     status: draft
     version: 1.0.0
     modelVersion: 1.6.0
+    prefLabel: "Data File Data Dictionary"
     createdOn: "2023-10-02T11:15:39-07:00"
     createdBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
     modifiedOn: "2023-10-02T11:15:39-07:00"
     modifiedBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
-    prefLabel: "Data File Data Dictionary"
     children:
       - key: "Data Dictionary File Name"
         type: text-field
@@ -2327,11 +2323,11 @@ children:
     status: draft
     version: 1.0.0
     modelVersion: 1.6.0
+    prefLabel: "Data File Creators"
     createdOn: "2023-10-02T11:15:39-07:00"
     createdBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
     modifiedOn: "2023-10-02T11:15:39-07:00"
     modifiedBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
-    prefLabel: "Data File Creators"
     children:
       - key: "Creator Type"
         type: controlled-term-field
@@ -2510,7 +2506,6 @@ children:
     configuration:
       propertyIri: "http://purl.org/radx-terms/metadata-terms/creatorDescriptor"
       multiple: true
-      minItems: 0
   - key: "Data File Related Resources"
     type: element
     name: "Data File Related Resources"
@@ -2520,11 +2515,11 @@ children:
     status: draft
     version: 1.0.0
     modelVersion: 1.6.0
+    prefLabel: "Data File Related Resources"
     createdOn: "2023-10-02T11:15:39-07:00"
     createdBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
     modifiedOn: "2023-10-02T11:15:39-07:00"
     modifiedBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
-    prefLabel: "Data File Related Resources"
     children:
       - key: "Related Resource Identifier"
         type: text-field
@@ -2609,7 +2604,6 @@ children:
     configuration:
       propertyIri: "http://purl.org/radx-terms/metadata-terms/relatedResourceDescriptor"
       multiple: true
-      minItems: 0
   - key: "Data File Contributors"
     type: element
     name: "Data File Contributors"
@@ -2619,11 +2613,11 @@ children:
     status: draft
     version: 1.0.0
     modelVersion: 1.6.0
+    prefLabel: "Data File Contributors"
     createdOn: "2023-10-02T11:15:39-07:00"
     createdBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
     modifiedOn: "2023-10-02T11:15:39-07:00"
     modifiedBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
-    prefLabel: "Data File Contributors"
     children:
       - key: "Contributor Type"
         type: controlled-term-field
@@ -2803,7 +2797,6 @@ children:
     configuration:
       propertyIri: "http://purl.org/radx-terms/metadata-terms/contributorDescriptor"
       multiple: true
-      minItems: 0
   - key: "Data File Rights"
     type: element
     name: "Data File Rights"
@@ -2813,11 +2806,11 @@ children:
     status: draft
     version: 1.0.0
     modelVersion: 1.6.0
+    prefLabel: "Data File Rights"
     createdOn: "2023-10-02T11:15:39-07:00"
     createdBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
     modifiedOn: "2023-10-02T11:15:39-07:00"
     modifiedBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
-    prefLabel: "Data File Rights"
     children:
       - key: "License Name"
         type: controlled-term-field
@@ -2856,7 +2849,6 @@ children:
     configuration:
       propertyIri: "http://purl.org/radx-terms/metadata-terms/rightsDescriptor"
       multiple: true
-      minItems: 0
   - key: "Data File Dates"
     type: element
     name: "Data File Dates"
@@ -2866,11 +2858,11 @@ children:
     status: draft
     version: 1.0.0
     modelVersion: 1.6.0
+    prefLabel: "Data File Dates"
     createdOn: "2023-10-02T11:15:39-07:00"
     createdBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
     modifiedOn: "2023-10-02T11:15:39-07:00"
     modifiedBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
-    prefLabel: "Data File Dates"
     children:
       - key: "Event Type"
         type: controlled-term-field
@@ -2911,7 +2903,6 @@ children:
     configuration:
       propertyIri: "http://purl.org/radx-terms/metadata-terms/eventsDescriptor"
       multiple: true
-      minItems: 0
   - key: "Data File Parent Studies"
     type: element
     name: "Data File Parent Studies"
@@ -2921,11 +2912,11 @@ children:
     status: draft
     version: 1.0.0
     modelVersion: 1.6.0
+    prefLabel: "Data File Parent Studies"
     createdOn: "2023-10-02T11:15:39-07:00"
     createdBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
     modifiedOn: "2023-10-02T11:15:39-07:00"
     modifiedBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
-    prefLabel: "Data File Parent Studies"
     children:
       - key: "PHS Identifier"
         type: text-field
@@ -3017,7 +3008,6 @@ children:
     configuration:
       propertyIri: "http://purl.org/radx-terms/metadata-terms/parentStudyDescriptor"
       multiple: true
-      minItems: 0
   - key: "Data File Funding Sources"
     type: element
     name: "Data File Funding Sources"
@@ -3027,11 +3017,11 @@ children:
     status: draft
     version: 1.0.0
     modelVersion: 1.6.0
+    prefLabel: "Data File Funding Sources"
     createdOn: "2023-10-02T11:15:39-07:00"
     createdBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
     modifiedOn: "2023-10-02T11:15:39-07:00"
     modifiedBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
-    prefLabel: "Data File Funding Sources"
     children:
       - key: "Award Title"
         type: text-field
@@ -3118,7 +3108,6 @@ children:
     configuration:
       propertyIri: "http://purl.org/radx-terms/metadata-terms/fundingSourceDescriptor"
       multiple: true
-      minItems: 0
   - key: "Data File Distributions"
     type: element
     name: "Data File Distributions"
@@ -3128,11 +3117,11 @@ children:
     status: draft
     version: 1.0.0
     modelVersion: 1.6.0
+    prefLabel: "Data File Distributions"
     createdOn: "2023-10-02T11:15:39-07:00"
     createdBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
     modifiedOn: "2023-10-02T11:15:39-07:00"
     modifiedBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
-    prefLabel: "Data File Distributions"
     children:
       - key: "Distribution Publisher"
         type: text-field
@@ -3350,7 +3339,6 @@ children:
     configuration:
       propertyIri: "http://purl.org/radx-terms/metadata-terms/distributionDescriptor"
       multiple: true
-      minItems: 0
   - key: "Data Characteristics Summary"
     type: element
     name: "Data Characteristics Summary"
@@ -3360,11 +3348,11 @@ children:
     status: draft
     version: 1.0.0
     modelVersion: 1.6.0
+    prefLabel: "Data Characteristics Summary"
     createdOn: "2023-10-02T11:15:39-07:00"
     createdBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
     modifiedOn: "2023-10-02T11:15:39-07:00"
     modifiedBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
-    prefLabel: "Data Characteristics Summary"
     children:
       - key: "Data Characteristics Table in HTML"
         type: text-area-field
@@ -3414,7 +3402,6 @@ children:
         prefLabel: "Data Characteristics Table in Key-Value Pairs"
         configuration:
           propertyIri: "http://purl.org/radx-terms/metadata-terms/dataCharacteristicsTableInKeyValuePairs"
-          minItems: 0
     configuration:
       propertyIri: "http://purl.org/radx-terms/metadata-terms/dataCharacteristicsDescriptor"
   - key: "Data Sources"
@@ -3426,11 +3413,11 @@ children:
     status: draft
     version: 1.0.0
     modelVersion: 1.6.0
+    prefLabel: "Data Sources"
     createdOn: "2023-10-02T11:15:39-07:00"
     createdBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
     modifiedOn: "2023-10-02T11:15:39-07:00"
     modifiedBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
-    prefLabel: "Data Sources"
     children:
       - key: "Data Source Name"
         type: text-field
@@ -3481,7 +3468,6 @@ children:
     configuration:
       propertyIri: "http://purl.org/radx-terms/metadata-terms/dataSourceDescriptor"
       multiple: true
-      minItems: 0
   - key: "Data Streams"
     type: element
     name: "Data Streams"
@@ -3491,11 +3477,11 @@ children:
     status: draft
     version: 1.0.0
     modelVersion: 1.6.0
+    prefLabel: "Data Streams"
     createdOn: "2023-10-02T11:15:39-07:00"
     createdBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
     modifiedOn: "2023-10-02T11:15:39-07:00"
     modifiedBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
-    prefLabel: "Data Streams"
     children:
       - key: "Data Stream Name"
         type: text-field
@@ -3556,7 +3542,6 @@ children:
         configuration:
           propertyIri: "http://purl.org/radx-terms/metadata-terms/dataStreamVariableName"
           multiple: true
-          minItems: 0
       - key: "Data Stream Data Source Identifier"
         type: text-field
         name: "Data Stream Data Source Identifier"
@@ -3572,7 +3557,6 @@ children:
     configuration:
       propertyIri: "http://purl.org/radx-terms/metadata-terms/dataStreamDescriptor"
       multiple: true
-      minItems: 0
   - key: "Data File Creation Processes"
     type: element
     name: "Data File Creation Processes"
@@ -3582,11 +3566,11 @@ children:
     status: draft
     version: 1.0.0
     modelVersion: 1.6.0
+    prefLabel: "Data File Creation Processes"
     createdOn: "2023-10-02T11:15:39-07:00"
     createdBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
     modifiedOn: "2023-10-02T11:15:39-07:00"
     modifiedBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
-    prefLabel: "Data File Creation Processes"
     children:
       - key: "Process Name"
         type: text-field
@@ -3639,7 +3623,6 @@ children:
     configuration:
       propertyIri: "http://purl.org/radx-terms/metadata-terms/dataFileCreationProcessDescriptor"
       multiple: true
-      minItems: 0
   - key: "Data File Temporal Coverage"
     type: element
     name: "Data File Temporal Coverage"
@@ -3649,11 +3632,11 @@ children:
     status: draft
     version: 1.0.0
     modelVersion: 1.6.0
+    prefLabel: "Data File Temporal Coverage"
     createdOn: "2023-10-02T11:15:39-07:00"
     createdBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
     modifiedOn: "2023-10-02T11:15:39-07:00"
     modifiedBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
-    prefLabel: "Data File Temporal Coverage"
     children:
       - key: "Temporal Extent Minimum Value"
         type: temporal-field
@@ -3710,7 +3693,6 @@ children:
     configuration:
       propertyIri: "http://purl.org/radx-terms/metadata-terms/temporalCoverageDescriptor"
       multiple: true
-      minItems: 0
   - key: "Data File Spatial Coverage"
     type: element
     name: "Data File Spatial Coverage"
@@ -3720,11 +3702,11 @@ children:
     status: draft
     version: 1.0.0
     modelVersion: 1.6.0
+    prefLabel: "Data File Spatial Coverage"
     createdOn: "2023-10-02T11:15:39-07:00"
     createdBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
     modifiedOn: "2023-10-02T11:15:39-07:00"
     modifiedBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
-    prefLabel: "Data File Spatial Coverage"
     children:
       - key: "Bounding Boxes"
         type: element
@@ -3788,7 +3770,6 @@ children:
         configuration:
           propertyIri: "http://purl.org/radx-terms/metadata-terms/boundingBoxDescriptor"
           multiple: true
-          minItems: 0
       - key: "Bounding Shapes"
         type: element
         name: "Bounding Shapes"
@@ -3811,7 +3792,6 @@ children:
             modelVersion: 1.6.0
             prefLabel: "Point Number"
             datatype: xsd:int
-            unit: ""
             configuration:
               propertyIri: "http://purl.org/radx-terms/metadata-terms/pointNumber"
           - key: "Latitude"
@@ -3825,7 +3805,6 @@ children:
             modelVersion: 1.6.0
             prefLabel: "Latitude"
             datatype: xsd:float
-            unit: ""
             configuration:
               propertyIri: "http://purl.org/radx-terms/metadata-terms/latitude"
           - key: "Longitude"
@@ -3839,13 +3818,11 @@ children:
             modelVersion: 1.6.0
             prefLabel: "Longitude"
             datatype: xsd:float
-            unit: ""
             configuration:
               propertyIri: "http://purl.org/radx-terms/metadata-terms/longitude"
         configuration:
           propertyIri: "http://purl.org/radx-terms/metadata-terms/boundingShapeDescriptor"
           multiple: true
-          minItems: 0
       - key: "Data File Geopolitical Coverage"
         type: element
         name: "Data File Geopolitical Coverage"
@@ -3870,15 +3847,12 @@ children:
             configuration:
               propertyIri: "http://purl.org/radx-terms/metadata-terms/geographicalPlaceName"
               multiple: true
-              minItems: 0
         configuration:
           propertyIri: "http://purl.org/radx-terms/metadata-terms/geopoliticalCoverageDescriptor"
           multiple: true
-          minItems: 0
     configuration:
       propertyIri: "http://purl.org/radx-terms/metadata-terms/spatialCoverageDescriptor"
       multiple: true
-      minItems: 0
   - key: "Data File Elevation Coverage"
     type: element
     name: "Data File Elevation Coverage"
@@ -3888,11 +3862,11 @@ children:
     status: draft
     version: 1.0.0
     modelVersion: 1.6.0
+    prefLabel: "Data File Elevation Coverage"
     createdOn: "2023-10-02T11:15:39-07:00"
     createdBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
     modifiedOn: "2023-10-02T11:15:39-07:00"
     modifiedBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
-    prefLabel: "Data File Elevation Coverage"
     children:
       - key: "Vertical Extent Minimum Value"
         type: numeric-field
@@ -3905,7 +3879,6 @@ children:
         modelVersion: 1.6.0
         prefLabel: "Vertical Extent Minimum Value"
         datatype: xsd:float
-        unit: ""
         configuration:
           propertyIri: "http://purl.org/radx-terms/metadata-terms/minElevation"
       - key: "Vertical Extent Maximum Value"
@@ -3919,7 +3892,6 @@ children:
         modelVersion: 1.6.0
         prefLabel: "Vertical Extent Maximum Value"
         datatype: xsd:float
-        unit: ""
         configuration:
           propertyIri: "http://purl.org/radx-terms/metadata-terms/maxElevation"
       - key: "Vertical Extent Datum"
@@ -3949,7 +3921,6 @@ children:
     configuration:
       propertyIri: "http://purl.org/radx-terms/metadata-terms/elevationCoverageDescriptor"
       multiple: true
-      minItems: 0
   - key: "Auxiliary Metadata"
     type: element
     name: "Auxiliary Metadata"
@@ -3959,11 +3930,11 @@ children:
     status: draft
     version: 1.0.0
     modelVersion: 1.6.0
+    prefLabel: "Auxiliary Metadata"
     createdOn: "2023-10-02T11:15:39-07:00"
     createdBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
     modifiedOn: "2023-10-02T11:15:39-07:00"
     modifiedBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
-    prefLabel: "Auxiliary Metadata"
     children:
       - key: "Data File Descriptive Key-Value Pairs"
         type: attribute-value-field
@@ -3977,7 +3948,6 @@ children:
         prefLabel: "Data File Descriptive Key-Value Pairs"
         configuration:
           propertyIri: "http://purl.org/radx-terms/metadata-terms/auxiliaryMetadataKeyValuePair"
-          minItems: 0
       - key: "Additional Commentary"
         type: text-area-field
         name: "Additional Commentary"
@@ -3991,6 +3961,5 @@ children:
         configuration:
           propertyIri: "http://purl.org/radx-terms/metadata-terms/auxiliaryMetadataCommentary"
           multiple: true
-          minItems: 0
     configuration:
       propertyIri: "http://purl.org/radx-terms/metadata-terms/auxiliaryMetadataDescriptor"

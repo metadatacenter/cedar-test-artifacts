@@ -45,7 +45,7 @@ children:
     type: temporal-field
     name: "Date Year Month"
     description: "Help Text"
-    id: "tmp-1641085600507-27285657"
+    id: "https://repo.metadatacenter.org/template-fields/tmp-1641085600507-27285657"
     modelVersion: 1.6.0
     datatype: xsd:date
     granularity: month
@@ -57,7 +57,7 @@ children:
     type: temporal-field
     name: "Time Only"
     description: "Help Text"
-    id: "tmp-1641085635333-27320484"
+    id: "https://repo.metadatacenter.org/template-fields/tmp-1641085635333-27320484"
     modelVersion: 1.6.0
     datatype: xsd:time
     granularity: minute
@@ -71,7 +71,7 @@ children:
     type: temporal-field
     name: "Date and Time"
     description: "Help Text"
-    id: "tmp-1641085676125-27361276"
+    id: "https://repo.metadatacenter.org/template-fields/tmp-1641085676125-27361276"
     modelVersion: 1.6.0
     datatype: xsd:dateTime
     granularity: fractional-second

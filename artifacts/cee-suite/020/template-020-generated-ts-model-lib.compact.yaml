@@ -31,7 +31,6 @@ children:
               acronym: "NCIT"
               system: "bioportal"
               name: "undefined (NCIT)"
-            termMaxDepth: 0
         configuration:
           multiple: true
           minItems: 1
@@ -62,8 +61,6 @@ children:
         type: attribute-value-field
         name: "Sample Attribute Value"
         description: "Help Text"
-        configuration:
-          minItems: 0
   - key: "Page Break 4 of 5"
     type: static-page-break
     name: "Page Break 4 of 5"

@@ -7,6 +7,6 @@ children:
     name: "Numeric"
     description: "Help Text"
     datatype: xsd:int
+    unit: "millimeter"
     minValue: -100
     maxValue: 100
-    unit: "millimeter"

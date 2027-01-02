@@ -39,6 +39,9 @@ children:
     type: controlled-term-field
     name: "Injury Type"
     description: "Type of injury associated with the field"
+    instanceType:
+      - "http://data.bioontology.org/ontologies/LOINC/classes/http%3A%2F%2Fpurl.bioontology.org%2Fontology%2FLNC%2FLA17713-1"
+      - "http://data.bioontology.org/ontologies/NCIT/classes/http%3A%2F%2Fncicb.nci.nih.gov%2Fxml%2Fowl%2FEVS%2FThesaurus.owl%23C3671"
     datatype: iri
     values:
       - type: branch
@@ -48,7 +51,6 @@ children:
           acronym: "NCIT"
           system: "bioportal"
           name: "National Cancer Institute Thesaurus (NCIT)"
-        termMaxDepth: 0
     configuration:
       required: true
   - key: "dataset"
@@ -83,6 +85,5 @@ children:
           acronym: "EFO"
           system: "bioportal"
           name: "Experimental Factor Ontology (EFO)"
-        termMaxDepth: 0
     configuration:
       required: true

@@ -403,11 +403,11 @@ children:
             status: draft
             version: 0.0.1
             modelVersion: 1.6.0
+            prefLabel: "Contributor Name"
             createdOn: "2022-04-14T13:31:24-07:00"
             createdBy: "https://metadatacenter.org/users/e5cef076-e98c-4d60-b271-22f0fa509597"
             modifiedOn: "2022-04-14T13:31:24-07:00"
             modifiedBy: "https://metadatacenter.org/users/e5cef076-e98c-4d60-b271-22f0fa509597"
-            prefLabel: "Contributor Name"
             children:
               - key: "Name Guidance"
                 type: static-rich-text
@@ -785,11 +785,11 @@ children:
                 status: draft
                 version: 0.0.1
                 modelVersion: 1.6.0
+                prefLabel: "Resource Identifier"
                 createdOn: "2022-04-25T10:40:44-07:00"
                 createdBy: "https://metadatacenter.org/users/e5cef076-e98c-4d60-b271-22f0fa509597"
                 modifiedOn: "2022-04-25T10:40:44-07:00"
                 modifiedBy: "https://metadatacenter.org/users/e5cef076-e98c-4d60-b271-22f0fa509597"
-                prefLabel: "Resource Identifier"
                 children:
                   - key: "Identifier Guidance"
                     type: static-rich-text
@@ -1039,11 +1039,11 @@ children:
             status: draft
             version: 0.0.1
             modelVersion: 1.6.0
+            prefLabel: "Processing Identifier"
             createdOn: "2022-04-25T12:55:23-07:00"
             createdBy: "https://metadatacenter.org/users/e5cef076-e98c-4d60-b271-22f0fa509597"
             modifiedOn: "2022-04-25T12:55:23-07:00"
             modifiedBy: "https://metadatacenter.org/users/e5cef076-e98c-4d60-b271-22f0fa509597"
-            prefLabel: "Processing Identifier"
             children:
               - key: "Identifier Guidance"
                 type: static-rich-text
@@ -1277,11 +1277,11 @@ children:
             status: draft
             version: 0.0.1
             modelVersion: 1.6.0
+            prefLabel: "Software Reference / Documentation"
             createdOn: "2022-04-25T12:55:23-07:00"
             createdBy: "https://metadatacenter.org/users/e5cef076-e98c-4d60-b271-22f0fa509597"
             modifiedOn: "2022-04-25T12:55:23-07:00"
             modifiedBy: "https://metadatacenter.org/users/e5cef076-e98c-4d60-b271-22f0fa509597"
-            prefLabel: "Software Reference / Documentation"
             children:
               - key: "DataCite Identifier"
                 type: element
@@ -1578,8 +1578,6 @@ children:
             createdBy: "https://metadatacenter.org/users/e5cef076-e98c-4d60-b271-22f0fa509597"
             modifiedOn: "2022-04-25T12:55:23-07:00"
             modifiedBy: "https://metadatacenter.org/users/e5cef076-e98c-4d60-b271-22f0fa509597"
-            configuration:
-              minItems: 0
         configuration:
           propertyIri: "https://schema.metadatacenter.org/properties/51c41f17-365d-4f82-9156-8141167f169e"
       - key: "What were the processing outputs?"
@@ -1668,11 +1666,11 @@ children:
                 status: draft
                 version: 0.0.1
                 modelVersion: 1.6.0
+                prefLabel: "Resource Identifier"
                 createdOn: "2022-04-25T10:40:44-07:00"
                 createdBy: "https://metadatacenter.org/users/e5cef076-e98c-4d60-b271-22f0fa509597"
                 modifiedOn: "2022-04-25T10:40:44-07:00"
                 modifiedBy: "https://metadatacenter.org/users/e5cef076-e98c-4d60-b271-22f0fa509597"
-                prefLabel: "Resource Identifier"
                 children:
                   - key: "Identifier Guidance"
                     type: static-rich-text

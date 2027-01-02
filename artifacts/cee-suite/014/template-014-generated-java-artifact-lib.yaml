@@ -16,11 +16,11 @@ children:
     status: draft
     version: 0.0.1
     modelVersion: 1.6.0
+    prefLabel: "Embedded 2 Preferred Label"
     createdOn: "2020-07-20T10:44:45-07:00"
     createdBy: "https://metadatacenter.org/users/2fa8910d-96e7-4e2f-ae60-4dfa8ec9877d"
     modifiedOn: "2020-07-20T10:44:45-07:00"
     modifiedBy: "https://metadatacenter.org/users/2fa8910d-96e7-4e2f-ae60-4dfa8ec9877d"
-    prefLabel: "Embedded 2 Preferred Label"
     children:
       - key: "Text Field 1"
         type: text-field
@@ -42,11 +42,11 @@ children:
         status: draft
         version: 0.0.1
         modelVersion: 1.6.0
+        prefLabel: "Embedded Element preferred name"
         createdOn: "2020-07-20T10:43:54-07:00"
         createdBy: "https://metadatacenter.org/users/2fa8910d-96e7-4e2f-ae60-4dfa8ec9877d"
         modifiedOn: "2020-07-20T10:43:54-07:00"
         modifiedBy: "https://metadatacenter.org/users/2fa8910d-96e7-4e2f-ae60-4dfa8ec9877d"
-        prefLabel: "Embedded Element preferred name"
         children:
           - key: "Text Field in Element"
             type: text-field

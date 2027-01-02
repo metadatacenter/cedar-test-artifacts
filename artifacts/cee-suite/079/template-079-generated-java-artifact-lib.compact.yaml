@@ -58,5 +58,4 @@ children:
         configuration:
           required: true
           multiple: true
-          minItems: 0
           maxItems: 3

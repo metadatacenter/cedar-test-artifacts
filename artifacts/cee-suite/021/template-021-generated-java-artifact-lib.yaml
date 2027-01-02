@@ -37,7 +37,6 @@ children:
           acronym: "DTO"
           system: "bioportal"
           name: "undefined (DTO)"
-        termMaxDepth: 0
       - type: branch
         termBaseIri: "http://purl.bioontology.org/ontology/LNC/LP248771-0"
         termBaseLabel: "CLINICAL.NOTYETCATEG"
@@ -45,7 +44,6 @@ children:
           acronym: "LOINC"
           system: "bioportal"
           name: "Logical Observation Identifier Names and Codes (LOINC)"
-        termMaxDepth: 0
     createdOn: "2020-07-20T13:38:27-07:00"
     createdBy: "https://metadatacenter.org/users/2fa8910d-96e7-4e2f-ae60-4dfa8ec9877d"
     modifiedOn: "2020-07-20T13:38:27-07:00"

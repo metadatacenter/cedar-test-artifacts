@@ -26,7 +26,6 @@ children:
           acronym: "NCIT"
           system: "bioportal"
           name: "undefined (NCIT)"
-        termMaxDepth: 0
     configuration:
       multiple: true
       minItems: 1

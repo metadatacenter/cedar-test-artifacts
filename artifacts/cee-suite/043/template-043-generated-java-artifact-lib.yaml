@@ -80,7 +80,6 @@ children:
               acronym: "NCIT"
               system: "bioportal"
               name: "National Cancer Institute Thesaurus (NCIT)"
-            termMaxDepth: 0
         createdOn: "2018-07-28T15:58:53-07:00"
         createdBy: "https://metadatacenter.org/users/1adf5ee5-cee0-47d1-9769-efbe00cdebee"
         modifiedOn: "2018-07-28T15:58:53-07:00"
@@ -223,6 +222,7 @@ children:
         description: "Binomial designation of experimental subject's species (Example: 'Homo sapiens')"
         id: "https://repo.staging.metadatacenter.net/template-fields/f80b9bf1-4a31-49fb-8a2b-cc1753178479"
         modelVersion: 1.6.0
+        instanceType: "http://data.bioontology.org/ontologies/NCIT/classes/http%3A%2F%2Fncicb.nci.nih.gov%2Fxml%2Fowl%2FEVS%2FThesaurus.owl%23C70713"
         datatype: iri
         values:
           - type: branch
@@ -234,7 +234,6 @@ children:
               name: "NCBI organismal classification"
               version:
                 id: "0075bf9505ffab5467144b98f37694fcf17873a30ce0cc48b02b7546ea709fc7"
-            termMaxDepth: 0
             operator: is-a
         createdOn: "2018-08-02T15:31:26-07:00"
         createdBy: "https://metadatacenter.org/users/cd36dea6-9222-412b-99ab-bec50f6ecd00"
@@ -412,7 +411,6 @@ children:
               acronym: "DOID"
               system: "bioportal"
               name: "Human Disease Ontology (DOID)"
-            termMaxDepth: 0
         createdOn: "2018-08-02T15:31:26-07:00"
         createdBy: "https://metadatacenter.org/users/cd36dea6-9222-412b-99ab-bec50f6ecd00"
         modifiedOn: "2018-08-02T15:31:26-07:00"
@@ -549,7 +547,6 @@ children:
               acronym: "BTO"
               system: "bioportal"
               name: "BRENDA Tissue and Enzyme Source Ontology (BTO)"
-            termMaxDepth: 0
         createdOn: "2018-08-02T15:31:26-07:00"
         createdBy: "https://metadatacenter.org/users/cd36dea6-9222-412b-99ab-bec50f6ecd00"
         modifiedOn: "2018-08-02T15:31:26-07:00"
@@ -660,7 +657,6 @@ children:
               acronym: "CL"
               system: "bioportal"
               name: "Cell Ontology (CL)"
-            termMaxDepth: 0
         createdOn: "2018-08-02T15:31:26-07:00"
         createdBy: "https://metadatacenter.org/users/cd36dea6-9222-412b-99ab-bec50f6ecd00"
         modifiedOn: "2018-08-02T15:31:26-07:00"
@@ -788,8 +784,6 @@ children:
         createdBy: "https://metadatacenter.org/users/cd36dea6-9222-412b-99ab-bec50f6ecd00"
         modifiedOn: "2018-08-02T15:31:26-07:00"
         modifiedBy: "https://metadatacenter.org/users/cd36dea6-9222-412b-99ab-bec50f6ecd00"
-        configuration:
-          minItems: 0
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/7f3eee3f-d0fb-419b-aae2-13b218266efd"
       multiple: true
@@ -1248,8 +1242,6 @@ children:
         createdBy: "https://metadatacenter.org/users/cd36dea6-9222-412b-99ab-bec50f6ecd00"
         modifiedOn: "2019-08-16T11:56:27-07:00"
         modifiedBy: "https://metadatacenter.org/users/cd36dea6-9222-412b-99ab-bec50f6ecd00"
-        configuration:
-          minItems: 0
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/e954f96e-def2-4ac2-a218-1b8e9cfe791d"
       multiple: true

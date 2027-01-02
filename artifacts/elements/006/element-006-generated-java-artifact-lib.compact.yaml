@@ -15,7 +15,6 @@ children:
           acronym: "PMO"
           system: "bioportal"
           name: "undefined (PMO)"
-        termMaxDepth: 0
   - key: "Doubling Medium of performance"
     type: text-field
     name: "Doubling Medium of performance"

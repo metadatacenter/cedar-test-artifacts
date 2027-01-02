@@ -13,7 +13,7 @@ children:
     type: numeric-field
     name: "Decimal"
     description: "Help Text"
-    id: "tmp-1709772870674-279341"
+    id: "https://repo.metadatacenter.org/template-fields/tmp-1709772870674-279341"
     modelVersion: 1.6.0
     datatype: xsd:decimal
     default: 0.125
@@ -23,7 +23,7 @@ children:
     type: numeric-field
     name: "Long"
     description: "Help Text"
-    id: "tmp-1709772896270-304937"
+    id: "https://repo.metadatacenter.org/template-fields/tmp-1709772896270-304937"
     modelVersion: 1.6.0
     datatype: xsd:long
     default: 9007199254740991
@@ -33,7 +33,7 @@ children:
     type: numeric-field
     name: "Integer"
     description: "Help Text"
-    id: "tmp-1709772919935-328601"
+    id: "https://repo.metadatacenter.org/template-fields/tmp-1709772919935-328601"
     modelVersion: 1.6.0
     datatype: xsd:int
     default: -2147483648
@@ -43,7 +43,7 @@ children:
     type: numeric-field
     name: "Double"
     description: "Help Text"
-    id: "tmp-1709772946038-354705"
+    id: "https://repo.metadatacenter.org/template-fields/tmp-1709772946038-354705"
     modelVersion: 1.6.0
     datatype: xsd:double
     default: 42.5
@@ -53,7 +53,7 @@ children:
     type: numeric-field
     name: "Float"
     description: "Help Text"
-    id: "tmp-1709772964268-372935"
+    id: "https://repo.metadatacenter.org/template-fields/tmp-1709772964268-372935"
     modelVersion: 1.6.0
     datatype: xsd:float
     default: 3.25

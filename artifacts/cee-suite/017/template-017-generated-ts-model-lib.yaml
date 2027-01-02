@@ -44,7 +44,7 @@ children:
     type: temporal-field
     name: "Datetime Field 3 (datetime no timezone)"
     description: "Help Text"
-    id: "tmp-1639259284568-69791929"
+    id: "https://repo.metadatacenter.org/template-fields/tmp-1639259284568-69791929"
     modelVersion: 1.6.0
     datatype: xsd:dateTime
     granularity: fractional-second

@@ -79,7 +79,6 @@ children:
               acronym: "NCIT"
               system: "bioportal"
               name: "National Cancer Institute Thesaurus (NCIT)"
-            termMaxDepth: 0
         createdOn: "2019-06-10T15:27:13-07:00"
         createdBy: "https://metadatacenter.org/users/cd36dea6-9222-412b-99ab-bec50f6ecd00"
         modifiedOn: "2019-06-10T15:27:13-07:00"
@@ -208,6 +207,7 @@ children:
         description: "Binomial designation of experimental subject's species (Example: 'Homo sapiens')"
         id: "https://repo.staging.metadatacenter.net/template-fields/f80b9bf1-4a31-49fb-8a2b-cc1753178479"
         modelVersion: 1.6.0
+        instanceType: "http://data.bioontology.org/ontologies/NCIT/classes/http%3A%2F%2Fncicb.nci.nih.gov%2Fxml%2Fowl%2FEVS%2FThesaurus.owl%23C70713"
         datatype: iri
         default:
           id: "http://purl.obolibrary.org/obo/NCBITaxon_9606"
@@ -222,7 +222,6 @@ children:
               name: "NCBI organismal classification"
               version:
                 id: "0075bf9505ffab5467144b98f37694fcf17873a30ce0cc48b02b7546ea709fc7"
-            termMaxDepth: 0
             operator: is-a
         createdOn: "2019-06-10T21:33:31-07:00"
         createdBy: "https://metadatacenter.org/users/cd36dea6-9222-412b-99ab-bec50f6ecd00"
@@ -309,7 +308,6 @@ children:
               acronym: "BTO"
               system: "bioportal"
               name: "BRENDA Tissue and Enzyme Source Ontology (BTO)"
-            termMaxDepth: 0
         createdOn: "2019-06-10T21:33:31-07:00"
         createdBy: "https://metadatacenter.org/users/cd36dea6-9222-412b-99ab-bec50f6ecd00"
         modifiedOn: "2019-06-10T21:33:31-07:00"
@@ -512,7 +510,6 @@ children:
               acronym: "NCIT"
               system: "bioportal"
               name: "National Cancer Institute Thesaurus (NCIT)"
-            termMaxDepth: 0
         createdOn: "2019-06-10T21:33:31-07:00"
         createdBy: "https://metadatacenter.org/users/cd36dea6-9222-412b-99ab-bec50f6ecd00"
         modifiedOn: "2019-06-10T21:33:31-07:00"
@@ -805,8 +802,6 @@ children:
         createdBy: "https://metadatacenter.org/users/cd36dea6-9222-412b-99ab-bec50f6ecd00"
         modifiedOn: "2019-06-06T16:44:09-07:00"
         modifiedBy: "https://metadatacenter.org/users/cd36dea6-9222-412b-99ab-bec50f6ecd00"
-        configuration:
-          minItems: 0
       - key: "File Type"
         type: radio-field
         name: "File Type"
@@ -838,8 +833,6 @@ children:
         createdBy: "https://metadatacenter.org/users/cd36dea6-9222-412b-99ab-bec50f6ecd00"
         modifiedOn: "2019-06-06T16:44:09-07:00"
         modifiedBy: "https://metadatacenter.org/users/cd36dea6-9222-412b-99ab-bec50f6ecd00"
-        configuration:
-          minItems: 0
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/478c8001-c214-47be-a42c-8aa2e0f9267b"
       multiple: true

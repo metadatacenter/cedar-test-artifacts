@@ -16,7 +16,6 @@ children:
           system: "bioportal"
     configuration:
       required: true
-      valueRecommendation: true
       multiple: true
       minItems: 4
       maxItems: 7

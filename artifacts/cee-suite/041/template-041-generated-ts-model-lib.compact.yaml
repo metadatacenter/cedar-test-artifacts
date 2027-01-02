@@ -26,7 +26,6 @@ children:
               acronym: "MESH"
               system: "bioportal"
               name: "undefined (MESH)"
-            termMaxDepth: 0
     configuration:
       overrideLabel: "Controlled Element 1"
       multiple: true
@@ -57,7 +56,6 @@ children:
               acronym: "NCIT"
               system: "bioportal"
               name: "National Cancer Institute Thesaurus (NCIT)"
-            termMaxDepth: 0
         configuration:
           multiple: true
           minItems: 1
@@ -74,7 +72,6 @@ children:
               acronym: "FMA"
               system: "bioportal"
               name: "undefined (FMA)"
-            termMaxDepth: 0
     configuration:
       overrideLabel: "Controlled Element 2"
       multiple: true
@@ -101,7 +98,6 @@ children:
           acronym: "CLO"
           system: "bioportal"
           name: "undefined (CLO)"
-        termMaxDepth: 0
     configuration:
       multiple: true
       minItems: 1

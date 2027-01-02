@@ -402,7 +402,7 @@
       "additionalProperties": false
     },
     "Decimal": {
-      "@id": "tmp-1709772870674-279341",
+      "@id": "https://repo.metadatacenter.org/template-fields/tmp-1709772870674-279341",
       "@type": "https://schema.metadatacenter.org/core/TemplateField",
       "@context": {
         "xsd": "http://www.w3.org/2001/XMLSchema#",
@@ -487,7 +487,7 @@
       "$schema": "http://json-schema.org/draft-04/schema#"
     },
     "Long": {
-      "@id": "tmp-1709772896270-304937",
+      "@id": "https://repo.metadatacenter.org/template-fields/tmp-1709772896270-304937",
       "@type": "https://schema.metadatacenter.org/core/TemplateField",
       "@context": {
         "xsd": "http://www.w3.org/2001/XMLSchema#",
@@ -572,7 +572,7 @@
       "$schema": "http://json-schema.org/draft-04/schema#"
     },
     "Integer": {
-      "@id": "tmp-1709772919935-328601",
+      "@id": "https://repo.metadatacenter.org/template-fields/tmp-1709772919935-328601",
       "@type": "https://schema.metadatacenter.org/core/TemplateField",
       "@context": {
         "xsd": "http://www.w3.org/2001/XMLSchema#",
@@ -657,7 +657,7 @@
       "$schema": "http://json-schema.org/draft-04/schema#"
     },
     "Double": {
-      "@id": "tmp-1709772946038-354705",
+      "@id": "https://repo.metadatacenter.org/template-fields/tmp-1709772946038-354705",
       "@type": "https://schema.metadatacenter.org/core/TemplateField",
       "@context": {
         "xsd": "http://www.w3.org/2001/XMLSchema#",
@@ -742,7 +742,7 @@
       "$schema": "http://json-schema.org/draft-04/schema#"
     },
     "Float": {
-      "@id": "tmp-1709772964268-372935",
+      "@id": "https://repo.metadatacenter.org/template-fields/tmp-1709772964268-372935",
       "@type": "https://schema.metadatacenter.org/core/TemplateField",
       "@context": {
         "xsd": "http://www.w3.org/2001/XMLSchema#",

@@ -68,8 +68,6 @@ children:
             vocabulary:
               acronym: "NCIT"
               system: "bioportal"
-        configuration:
-          valueRecommendation: true
       - key: "data acqusition technique instruction"
         type: static-rich-text
         name: "data acqusition technique instruction"

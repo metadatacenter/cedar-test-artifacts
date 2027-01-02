@@ -20,11 +20,11 @@ children:
     status: draft
     version: 1.0.0
     modelVersion: 1.6.0
+    prefLabel: "Data Characteristics Summary"
     createdOn: "2023-10-02T11:15:39-07:00"
     createdBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
     modifiedOn: "2023-10-02T11:15:39-07:00"
     modifiedBy: "https://metadatacenter.org/users/30449a1f-80a8-4b54-a3fa-92d4d6157116"
-    prefLabel: "Data Characteristics Summary"
     children:
       - key: "Data Characteristics Table in HTML"
         type: text-area-field
@@ -74,6 +74,5 @@ children:
         prefLabel: "Data Characteristics Table in Key-Value Pairs"
         configuration:
           propertyIri: "http://purl.org/radx-terms/metadata-terms/dataCharacteristicsTableInKeyValuePairs"
-          minItems: 0
     configuration:
       propertyIri: "http://purl.org/radx-terms/metadata-terms/dataCharacteristicsDescriptor"

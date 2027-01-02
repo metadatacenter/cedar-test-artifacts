@@ -23,5 +23,4 @@ children:
       required: true
       propertyIri: "https://schema.metadatacenter.org/properties/35605284-5795-4b42-9ae7-412d901ec49d"
       multiple: true
-      minItems: 0
       maxItems: 3

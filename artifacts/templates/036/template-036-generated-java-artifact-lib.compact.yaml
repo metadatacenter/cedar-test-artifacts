@@ -14,11 +14,3 @@ children:
         vocabulary:
           acronym: "CADSR-VS"
           system: "bioportal"
-    actions:
-      - action: move
-        to: 0
-        termIri: "https://cadsr.nci.nih.gov/metadata/CADSR-VS/78d215b4d52d89ab6f485206f41d5bc1aac23770"
-        vocabulary:
-          acronym: "CADSR-VS"
-          system: "bioportal"
-          serviceUri: "template"

@@ -520,4 +520,3 @@ children:
             selected: false
     configuration:
       multiple: true
-      minItems: 0

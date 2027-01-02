@@ -12,4 +12,3 @@ children:
       - "TextField1 Alt2"
     configuration:
       multiple: true
-      minItems: 0

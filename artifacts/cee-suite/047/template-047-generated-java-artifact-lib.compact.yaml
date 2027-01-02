@@ -825,8 +825,6 @@ children:
             type: attribute-value-field
             name: "Other Property"
             description: "Help Text"
-            configuration:
-              minItems: 0
       - key: "What were the processing outputs?"
         type: static-section-break
         name: "What were the processing outputs?"

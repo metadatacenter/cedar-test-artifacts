@@ -22,4 +22,3 @@ children:
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/219434c5-5ebc-4701-b385-8ec50cc74a55"
       multiple: true
-      minItems: 0

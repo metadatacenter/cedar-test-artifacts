@@ -44,7 +44,6 @@ children:
               acronym: "MESH"
               system: "bioportal"
               name: "undefined (MESH)"
-            termMaxDepth: 0
         createdOn: "2022-01-05T13:17:45-08:00"
         createdBy: "https://metadatacenter.org/users/5db4afaf-aef3-476c-ae29-01676e1ceb15"
         modifiedOn: "2022-01-05T13:17:45-08:00"
@@ -92,7 +91,6 @@ children:
               acronym: "NCIT"
               system: "bioportal"
               name: "National Cancer Institute Thesaurus (NCIT)"
-            termMaxDepth: 0
         createdOn: "2022-01-05T19:56:45-08:00"
         createdBy: "https://metadatacenter.org/users/5db4afaf-aef3-476c-ae29-01676e1ceb15"
         modifiedOn: "2022-01-05T19:56:45-08:00"
@@ -116,7 +114,6 @@ children:
               acronym: "FMA"
               system: "bioportal"
               name: "undefined (FMA)"
-            termMaxDepth: 0
         createdOn: "2022-01-05T19:56:45-08:00"
         createdBy: "https://metadatacenter.org/users/5db4afaf-aef3-476c-ae29-01676e1ceb15"
         modifiedOn: "2022-01-05T19:56:45-08:00"
@@ -152,7 +149,6 @@ children:
           acronym: "CLO"
           system: "bioportal"
           name: "undefined (CLO)"
-        termMaxDepth: 0
     createdOn: "2022-01-05T19:58:21-08:00"
     createdBy: "https://metadatacenter.org/users/5db4afaf-aef3-476c-ae29-01676e1ceb15"
     modifiedOn: "2022-01-05T19:58:21-08:00"

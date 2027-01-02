@@ -35,5 +35,3 @@ children:
         description: "Enter the name of the characteristic being described in the first (key) field, and the value for that characteristic in the second (value) field. Note this is a repeating field and so can support multiple key-value pairs."
         identifier: "data_characteristics_table_in_key-value_pairs"
         prefLabel: "Data Characteristics Table in Key-Value Pairs"
-        configuration:
-          minItems: 0

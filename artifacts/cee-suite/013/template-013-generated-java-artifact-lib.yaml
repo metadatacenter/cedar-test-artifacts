@@ -22,7 +22,6 @@ children:
     modifiedBy: "https://metadatacenter.org/users/5db4afaf-aef3-476c-ae29-01676e1ceb15"
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/c83b3a7a-53ba-4db4-9bed-5a92bea9c4fa"
-      minItems: 0
   - key: "Attribute Value Element Multiple"
     type: element
     name: "Attribute Value Element Multiple"
@@ -45,8 +44,6 @@ children:
         createdBy: "https://metadatacenter.org/users/5db4afaf-aef3-476c-ae29-01676e1ceb15"
         modifiedOn: "2021-12-24T14:07:27-08:00"
         modifiedBy: "https://metadatacenter.org/users/5db4afaf-aef3-476c-ae29-01676e1ceb15"
-        configuration:
-          minItems: 0
       - key: "Checkbox Field in Attribute Value"
         type: checkbox-field
         name: "Checkbox Field in Attribute Value"
@@ -109,8 +106,6 @@ children:
         createdBy: "https://metadatacenter.org/users/5db4afaf-aef3-476c-ae29-01676e1ceb15"
         modifiedOn: "2021-12-23T08:03:01-08:00"
         modifiedBy: "https://metadatacenter.org/users/5db4afaf-aef3-476c-ae29-01676e1ceb15"
-        configuration:
-          minItems: 0
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/4d88ab5d-6a6a-4f23-b23b-6423ca45c926"
   - key: "Page Break"

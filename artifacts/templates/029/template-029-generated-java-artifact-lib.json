@@ -19272,7 +19272,6 @@
                   },
                   "_valueConstraints": {
                     "numberType": "xsd:int",
-                    "unitOfMeasure": "",
                     "requiredValue": false
                   },
                   "properties": {
@@ -19361,7 +19360,6 @@
                   },
                   "_valueConstraints": {
                     "numberType": "xsd:float",
-                    "unitOfMeasure": "",
                     "requiredValue": false
                   },
                   "properties": {
@@ -19450,7 +19448,6 @@
                   },
                   "_valueConstraints": {
                     "numberType": "xsd:float",
-                    "unitOfMeasure": "",
                     "requiredValue": false
                   },
                   "properties": {
@@ -19971,7 +19968,6 @@
             },
             "_valueConstraints": {
               "numberType": "xsd:float",
-              "unitOfMeasure": "",
               "requiredValue": false
             },
             "properties": {
@@ -20060,7 +20056,6 @@
             },
             "_valueConstraints": {
               "numberType": "xsd:float",
-              "unitOfMeasure": "",
               "requiredValue": false
             },
             "properties": {

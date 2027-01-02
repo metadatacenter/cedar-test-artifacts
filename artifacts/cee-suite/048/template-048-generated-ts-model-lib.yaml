@@ -181,7 +181,6 @@ children:
             configuration:
               propertyIri: "https://schema.metadatacenter.org/properties/49e75d91-60ca-40c5-837a-959c7e6891d3"
               multiple: true
-              minItems: 0
           - key: "nameIdentifier"
             type: element
             name: "nameIdentifier"
@@ -242,7 +241,6 @@ children:
             configuration:
               propertyIri: "https://schema.metadatacenter.org/properties/bc333322-2f4d-4b63-9acf-7c4a8ceddebb"
               multiple: true
-              minItems: 0
         configuration:
           propertyIri: "https://schema.metadatacenter.org/properties/cf32ea42-9cc4-4ccc-bf0d-1d62d1aae7ac"
           multiple: true
@@ -306,7 +304,6 @@ children:
                   acronym: "DATACITE-VOCAB"
                   system: "bioportal"
                   name: "DATACITE V4.4 (DATACITE-VOCAB)"
-                termMaxDepth: 0
             createdOn: "2023-04-24T13:38:04-07:00"
             createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
             modifiedOn: "2023-04-24T13:38:04-07:00"
@@ -441,7 +438,6 @@ children:
               acronym: "DATACITE-VOCAB"
               system: "bioportal"
               name: "undefined (DATACITE-VOCAB)"
-            termMaxDepth: 0
         createdOn: "2023-05-16T14:39:09-07:00"
         createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
         modifiedOn: "2023-05-16T14:39:09-07:00"
@@ -553,7 +549,6 @@ children:
         configuration:
           propertyIri: "https://schema.metadatacenter.org/properties/58ed2553-c4cc-41fb-9206-19b0185c6416"
           multiple: true
-          minItems: 0
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/06efec71-fd9f-4ece-95cc-80cc26e3cd48"
   - key: "ContributorElement"
@@ -669,7 +664,6 @@ children:
                   acronym: "DATACITE-VOCAB"
                   system: "bioportal"
                   name: "undefined (DATACITE-VOCAB)"
-                termMaxDepth: 0
             createdOn: "2023-06-05T14:07:23-07:00"
             createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
             modifiedOn: "2023-06-05T14:07:23-07:00"
@@ -736,7 +730,6 @@ children:
             configuration:
               propertyIri: "https://schema.metadatacenter.org/properties/b49f8dd3-5598-4917-99bb-ada4809142b4"
               multiple: true
-              minItems: 0
           - key: "nameIdentifier"
             type: element
             name: "nameIdentifier"
@@ -797,11 +790,9 @@ children:
             configuration:
               propertyIri: "https://schema.metadatacenter.org/properties/c57237a3-f60d-4818-9a24-7b4ff70a6fa7"
               multiple: true
-              minItems: 0
         configuration:
           propertyIri: "https://schema.metadatacenter.org/properties/d1652b2f-bf8a-416c-b878-683f82832525"
           multiple: true
-          minItems: 0
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/ee837035-ba8c-4b50-86c1-3dc3a82b3301"
   - key: "DateElement"
@@ -863,7 +854,6 @@ children:
                   acronym: "DATACITE-VOCAB"
                   system: "bioportal"
                   name: "undefined (DATACITE-VOCAB)"
-                termMaxDepth: 0
             createdOn: "2023-06-05T18:44:07-07:00"
             createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
             modifiedOn: "2023-06-05T18:44:07-07:00"
@@ -889,7 +879,6 @@ children:
           propertyIri: "https://schema.metadatacenter.org/properties/4084c760-30fa-43f8-8441-498f73314100"
           overrideLabel: "DateElement"
           multiple: true
-          minItems: 0
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/0e89aa8e-d3b4-448a-ac46-f7c9c1b47a61"
   - key: "Language"
@@ -973,7 +962,6 @@ children:
         configuration:
           propertyIri: "https://schema.metadatacenter.org/properties/a034fbed-8aea-41c3-80b6-250921ea2bca"
           multiple: true
-          minItems: 0
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/98b76457-433d-4967-9e07-2a8ff6802724"
   - key: "RelatedIdentifierElement"
@@ -1033,7 +1021,6 @@ children:
                   acronym: "DATACITE-VOCAB"
                   system: "bioportal"
                   name: "DATACITE V4.4 (DATACITE-VOCAB)"
-                termMaxDepth: 0
             createdOn: "2023-05-05T14:21:19-07:00"
             createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
             modifiedOn: "2023-05-05T14:21:19-07:00"
@@ -1058,7 +1045,6 @@ children:
                   acronym: "DATACITE-VOCAB"
                   system: "bioportal"
                   name: "undefined (DATACITE-VOCAB)"
-                termMaxDepth: 0
             createdOn: "2023-05-05T14:21:19-07:00"
             createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
             modifiedOn: "2023-05-05T14:21:19-07:00"
@@ -1128,7 +1114,6 @@ children:
                   acronym: "DATACITE-VOCAB"
                   system: "bioportal"
                   name: "undefined (DATACITE-VOCAB)"
-                termMaxDepth: 0
             createdOn: "2023-05-05T14:21:19-07:00"
             createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
             modifiedOn: "2023-05-05T14:21:19-07:00"
@@ -1138,7 +1123,6 @@ children:
         configuration:
           propertyIri: "https://schema.metadatacenter.org/properties/c689fe26-eb9c-4240-9b35-32f16fff78ad"
           multiple: true
-          minItems: 0
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/9e8c283e-3e46-49dc-b231-ff5200891b41"
   - key: "SizeElement"
@@ -1169,7 +1153,6 @@ children:
         configuration:
           propertyIri: "https://schema.metadatacenter.org/properties/c69e7211-0d72-471b-a1b8-ce8457d49c0f"
           multiple: true
-          minItems: 0
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/89a94784-6e24-4021-8be2-7756b8842507"
   - key: "FormatElement"
@@ -1200,7 +1183,6 @@ children:
         configuration:
           propertyIri: "https://schema.metadatacenter.org/properties/fd102295-61b4-45f5-9b74-ed3fac02c748"
           multiple: true
-          minItems: 0
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/449d8e25-e7f3-4fd9-81d3-5793142ddc5d"
   - key: "Version"
@@ -1320,7 +1302,6 @@ children:
         configuration:
           propertyIri: "https://schema.metadatacenter.org/properties/a9b61f81-6a7a-4de5-a7fb-301a31eeb79b"
           multiple: true
-          minItems: 0
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/2008889e-e789-4f12-8d40-4c2591dbd653"
   - key: "DescriptionElement"
@@ -1380,7 +1361,6 @@ children:
                   acronym: "DATACITE-VOCAB"
                   system: "bioportal"
                   name: "undefined (DATACITE-VOCAB)"
-                termMaxDepth: 0
             createdOn: "2023-05-16T12:19:26-07:00"
             createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
             modifiedOn: "2023-05-16T12:19:26-07:00"
@@ -1405,7 +1385,6 @@ children:
         configuration:
           propertyIri: "https://schema.metadatacenter.org/properties/8412f2b5-e687-4b70-a332-54713a1ec096"
           multiple: true
-          minItems: 0
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/6b05030e-64b0-430a-9adf-b395ebededa8"
   - key: "FundingReferenceElement"
@@ -1594,7 +1573,6 @@ children:
         configuration:
           propertyIri: "https://schema.metadatacenter.org/properties/033803b0-11f9-41dd-8845-ea8fc40db4df"
           multiple: true
-          minItems: 0
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/37e01b4f-8f5c-41f2-abbd-37bfe438f7ae"
   - key: "GeoLocationElement"
@@ -1790,11 +1768,11 @@ children:
                 status: draft
                 version: 0.0.1
                 modelVersion: 1.6.0
+                prefLabel: "Polygon Point"
                 createdOn: "2023-05-31T12:09:21-07:00"
                 createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
                 modifiedOn: "2023-05-31T12:09:21-07:00"
                 modifiedBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
-                prefLabel: "Polygon Point"
                 children:
                   - key: "pointLongitude"
                     type: numeric-field
@@ -1836,7 +1814,6 @@ children:
                   propertyIri: "https://schema.metadatacenter.org/properties/0c07a52a-839e-4a02-9e50-0f3a0ccfed20"
                   overrideDescription: "There must be at least 4 non-aligned points to make a closed curve, with the last point described the same as the first point"
                   multiple: true
-                  minItems: 0
               - key: "inPolygenPoint"
                 type: element
                 name: "inPolygenPoint"
@@ -1844,11 +1821,11 @@ children:
                 status: draft
                 version: 0.0.1
                 modelVersion: 1.6.0
+                prefLabel: "In Polygon Point"
                 createdOn: "2023-05-31T12:09:21-07:00"
                 createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
                 modifiedOn: "2023-05-31T12:09:21-07:00"
                 modifiedBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
-                prefLabel: "In Polygon Point"
                 children:
                   - key: "pointLongitude"
                     type: numeric-field
@@ -1892,11 +1869,9 @@ children:
             configuration:
               propertyIri: "https://schema.metadatacenter.org/properties/16fce7ec-eeda-4d01-ba06-62f6568ad3b3"
               multiple: true
-              minItems: 0
         configuration:
           propertyIri: "https://schema.metadatacenter.org/properties/136f46fd-c86d-42af-b181-18d4e9aadd53"
           multiple: true
-          minItems: 0
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/6312f436-1538-4495-b81c-f1faee8cb4c3"
   - key: "RelatedItemElement"
@@ -1941,7 +1916,6 @@ children:
                   acronym: "DATACITE-VOCAB"
                   system: "bioportal"
                   name: "DATACITE V4.4 (DATACITE-VOCAB)"
-                termMaxDepth: 0
             createdOn: "2023-06-01T11:55:15-07:00"
             createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
             modifiedOn: "2023-06-01T11:55:15-07:00"
@@ -1966,7 +1940,6 @@ children:
                   acronym: "DATACITE-VOCAB"
                   system: "bioportal"
                   name: "undefined (DATACITE-VOCAB)"
-                termMaxDepth: 0
             createdOn: "2023-06-01T11:55:15-07:00"
             createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
             modifiedOn: "2023-06-01T11:55:15-07:00"
@@ -2018,7 +1991,6 @@ children:
                       acronym: "DATACITE-VOCAB"
                       system: "bioportal"
                       name: "DATACITE V4.4 (DATACITE-VOCAB)"
-                    termMaxDepth: 0
                 createdOn: "2023-05-31T13:42:53-07:00"
                 createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
                 modifiedOn: "2023-05-31T13:42:53-07:00"
@@ -2160,7 +2132,6 @@ children:
             configuration:
               propertyIri: "https://schema.metadatacenter.org/properties/d4b21626-059a-4241-b0eb-c27ca857ba5d"
               multiple: true
-              minItems: 0
           - key: "Title"
             type: element
             name: "Title"
@@ -2206,7 +2177,6 @@ children:
                       acronym: "DATACITE-VOCAB"
                       system: "bioportal"
                       name: "DATACITE V4.4 (DATACITE-VOCAB)"
-                    termMaxDepth: 0
                 createdOn: "2023-05-31T16:03:26-07:00"
                 createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
                 modifiedOn: "2023-05-31T16:03:26-07:00"
@@ -2216,7 +2186,6 @@ children:
             configuration:
               propertyIri: "https://schema.metadatacenter.org/properties/93b034c4-c719-4d5f-9963-c8297c081863"
               multiple: true
-              minItems: 0
           - key: "number"
             type: text-field
             name: "number"
@@ -2407,7 +2376,6 @@ children:
                       acronym: "DATACITE-VOCAB"
                       system: "bioportal"
                       name: "undefined (DATACITE-VOCAB)"
-                    termMaxDepth: 0
                 createdOn: "2023-05-23T15:41:18-07:00"
                 createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
                 modifiedOn: "2023-05-23T15:41:18-07:00"
@@ -2490,10 +2458,8 @@ children:
             configuration:
               propertyIri: "https://schema.metadatacenter.org/properties/b5c80c42-6fb3-40c6-b995-2f40eb3a2e5f"
               multiple: true
-              minItems: 0
         configuration:
           propertyIri: "https://schema.metadatacenter.org/properties/4dc933ba-6150-4616-83b5-7634fbc248f4"
           multiple: true
-          minItems: 0
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/7077ab69-1a2c-4108-99a4-6cbec9c3f881"

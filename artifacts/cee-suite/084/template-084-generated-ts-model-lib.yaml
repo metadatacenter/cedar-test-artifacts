@@ -65,7 +65,6 @@ children:
         configuration:
           propertyIri: "https://schema.metadatacenter.org/properties/1be42ccb-b41e-4d13-9904-6d0d6f618061"
           multiple: true
-          minItems: 0
           maxItems: 4
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/99664030-c1b5-4299-9a6d-43a2a2b46805"

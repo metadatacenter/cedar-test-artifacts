@@ -395,7 +395,7 @@
       "$schema": "http://json-schema.org/draft-04/schema#"
     },
     "Input Field": {
-      "@id": "tmp-1605662470074-412754",
+      "@id": "https://repo.metadatacenter.org/template-fields/tmp-1605662470074-412754",
       "@type": "https://schema.metadatacenter.org/core/TemplateField",
       "@context": {
         "xsd": "http://www.w3.org/2001/XMLSchema#",

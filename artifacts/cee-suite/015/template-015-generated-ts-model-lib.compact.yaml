@@ -29,7 +29,6 @@ children:
               acronym: "NCIT"
               system: "bioportal"
               name: "undefined (NCIT)"
-            termMaxDepth: 0
       - key: "Rich Text in Element"
         type: static-rich-text
         name: "Rich Text in Element"

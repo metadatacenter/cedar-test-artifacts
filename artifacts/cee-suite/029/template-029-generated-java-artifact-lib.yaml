@@ -63,7 +63,6 @@ children:
         configuration:
           propertyIri: "https://schema.metadatacenter.org/properties/a26f0cec-2f19-4580-a09f-399e9bef7318"
           multiple: true
-          minItems: 0
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/bb8546eb-624f-4860-9ef2-3e2ef3189ae9"
       multiple: true

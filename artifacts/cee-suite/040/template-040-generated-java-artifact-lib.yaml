@@ -29,7 +29,7 @@ children:
     type: text-field
     name: "Input Field"
     description: "Help Text"
-    id: "tmp-1605662470074-412754"
+    id: "https://repo.metadatacenter.org/template-fields/tmp-1605662470074-412754"
     modelVersion: 1.6.0
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/5acba3ce-e018-4a48-909d-039ceabef0a0"

@@ -46,7 +46,6 @@ children:
               acronym: "NCIT"
               system: "bioportal"
               name: "undefined (NCIT)"
-            termMaxDepth: 0
         createdOn: "2022-01-10T09:36:55-08:00"
         createdBy: "https://metadatacenter.org/users/5db4afaf-aef3-476c-ae29-01676e1ceb15"
         modifiedOn: "2022-01-10T09:36:55-08:00"
@@ -94,7 +93,7 @@ children:
     type: text-area-field
     name: "Paragraph Field"
     description: "Help Text"
-    id: "tmp-1641838181656-121522393"
+    id: "https://repo.metadatacenter.org/template-fields/tmp-1641838181656-121522393"
     modelVersion: 1.6.0
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/486354e5-6150-4732-bfb2-1e31e288c13e"

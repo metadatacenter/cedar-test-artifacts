@@ -24,5 +24,4 @@ children:
               maxItems: 3
         configuration:
           multiple: true
-          minItems: 0
           maxItems: 4

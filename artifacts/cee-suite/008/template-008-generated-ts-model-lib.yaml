@@ -49,7 +49,7 @@ children:
     type: radio-field
     name: "Multiple Choice Standalone"
     description: "Help Text"
-    id: "tmp-1640541469664-3303614"
+    id: "https://repo.metadatacenter.org/template-fields/tmp-1640541469664-3303614"
     modelVersion: 1.6.0
     values:
       - label: "Option 1"

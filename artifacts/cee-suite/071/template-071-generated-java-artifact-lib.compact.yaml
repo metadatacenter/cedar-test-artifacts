@@ -520,7 +520,6 @@ children:
             selected: false
     configuration:
       multiple: true
-      minItems: 0
   - key: "Data File Identity"
     type: element
     name: "Data File Identity"
@@ -1575,7 +1574,6 @@ children:
             selected: false
         configuration:
           multiple: true
-          minItems: 0
   - key: "Data File Subjects"
     type: element
     name: "Data File Subjects"
@@ -1614,7 +1612,6 @@ children:
         prefLabel: "Keyword"
     configuration:
       multiple: true
-      minItems: 0
   - key: "Data File Descriptions"
     type: element
     name: "Data File Descriptions"
@@ -2148,7 +2145,6 @@ children:
           hidden: true
     configuration:
       multiple: true
-      minItems: 0
   - key: "Data File Data Dictionary"
     type: element
     name: "Data File Data Dictionary"
@@ -2279,7 +2275,6 @@ children:
             termMaxDepth: 2147483647
     configuration:
       multiple: true
-      minItems: 0
   - key: "Data File Related Resources"
     type: element
     name: "Data File Related Resources"
@@ -2339,7 +2334,6 @@ children:
         prefLabel: "Related Resource Relation"
     configuration:
       multiple: true
-      minItems: 0
   - key: "Data File Contributors"
     type: element
     name: "Data File Contributors"
@@ -2458,7 +2452,6 @@ children:
             termMaxDepth: 2147483647
     configuration:
       multiple: true
-      minItems: 0
   - key: "Data File Rights"
     type: element
     name: "Data File Rights"
@@ -2490,7 +2483,6 @@ children:
         prefLabel: "License Text"
     configuration:
       multiple: true
-      minItems: 0
   - key: "Data File Dates"
     type: element
     name: "Data File Dates"
@@ -2524,7 +2516,6 @@ children:
         granularity: day
     configuration:
       multiple: true
-      minItems: 0
   - key: "Data File Parent Studies"
     type: element
     name: "Data File Parent Studies"
@@ -2586,7 +2577,6 @@ children:
         granularity: day
     configuration:
       multiple: true
-      minItems: 0
   - key: "Data File Funding Sources"
     type: element
     name: "Data File Funding Sources"
@@ -2642,7 +2632,6 @@ children:
             termMaxDepth: 2147483647
     configuration:
       multiple: true
-      minItems: 0
   - key: "Data File Distributions"
     type: element
     name: "Data File Distributions"
@@ -2782,7 +2771,6 @@ children:
               hidden: true
     configuration:
       multiple: true
-      minItems: 0
   - key: "Data Characteristics Summary"
     type: element
     name: "Data Characteristics Summary"
@@ -2814,8 +2802,6 @@ children:
         description: "Enter the name of the characteristic being described in the first (key) field, and the value for that characteristic in the second (value) field. Note this is a repeating field and so can support multiple key-value pairs."
         identifier: "data_characteristics_table_in_key-value_pairs"
         prefLabel: "Data Characteristics Table in Key-Value Pairs"
-        configuration:
-          minItems: 0
   - key: "Data Sources"
     type: element
     name: "Data Sources"
@@ -2853,7 +2839,6 @@ children:
             termMaxDepth: 2147483647
     configuration:
       multiple: true
-      minItems: 0
   - key: "Data Streams"
     type: element
     name: "Data Streams"
@@ -2897,7 +2882,6 @@ children:
         prefLabel: "Data Stream Variable Names"
         configuration:
           multiple: true
-          minItems: 0
       - key: "Data Stream Data Source Identifier"
         type: text-field
         name: "Data Stream Data Source Identifier"
@@ -2906,7 +2890,6 @@ children:
         prefLabel: "Data Stream Data Source Identifier"
     configuration:
       multiple: true
-      minItems: 0
   - key: "Data File Creation Processes"
     type: element
     name: "Data File Creation Processes"
@@ -2940,7 +2923,6 @@ children:
         prefLabel: "Process Execution Identifier"
     configuration:
       multiple: true
-      minItems: 0
   - key: "Data File Temporal Coverage"
     type: element
     name: "Data File Temporal Coverage"
@@ -2978,7 +2960,6 @@ children:
         prefLabel: "Duration"
     configuration:
       multiple: true
-      minItems: 0
   - key: "Data File Spatial Coverage"
     type: element
     name: "Data File Spatial Coverage"
@@ -3019,7 +3000,6 @@ children:
             prefLabel: "Maximum Longitude"
         configuration:
           multiple: true
-          minItems: 0
       - key: "Bounding Shapes"
         type: element
         name: "Bounding Shapes"
@@ -3034,7 +3014,6 @@ children:
             identifier: "point_number"
             prefLabel: "Point Number"
             datatype: xsd:int
-            unit: ""
           - key: "Latitude"
             type: numeric-field
             name: "Latitude"
@@ -3042,7 +3021,6 @@ children:
             identifier: "latitude"
             prefLabel: "Latitude"
             datatype: xsd:float
-            unit: ""
           - key: "Longitude"
             type: numeric-field
             name: "Longitude"
@@ -3050,10 +3028,8 @@ children:
             identifier: "longitude"
             prefLabel: "Longitude"
             datatype: xsd:float
-            unit: ""
         configuration:
           multiple: true
-          minItems: 0
       - key: "Data File Geopolitical Coverage"
         type: element
         name: "Data File Geopolitical Coverage"
@@ -3069,13 +3045,10 @@ children:
             prefLabel: "Geopolitical region"
             configuration:
               multiple: true
-              minItems: 0
         configuration:
           multiple: true
-          minItems: 0
     configuration:
       multiple: true
-      minItems: 0
   - key: "Data File Elevation Coverage"
     type: element
     name: "Data File Elevation Coverage"
@@ -3090,7 +3063,6 @@ children:
         identifier: "vertical_extent_minimum_value"
         prefLabel: "Vertical Extent Minimum Value"
         datatype: xsd:float
-        unit: ""
       - key: "Vertical Extent Maximum Value"
         type: numeric-field
         name: "Vertical Extent Maximum Value"
@@ -3098,7 +3070,6 @@ children:
         identifier: "vertical_extent_maximum_value"
         prefLabel: "Vertical Extent Maximum Value"
         datatype: xsd:float
-        unit: ""
       - key: "Vertical Extent Datum"
         type: text-field
         name: "Vertical Extent Datum"
@@ -3113,7 +3084,6 @@ children:
         prefLabel: "Vertical Extent Datum IRI"
     configuration:
       multiple: true
-      minItems: 0
   - key: "Auxiliary Metadata"
     type: element
     name: "Auxiliary Metadata"
@@ -3127,8 +3097,6 @@ children:
         description: "This field supports entry of both the metadata attribute name (in the first field), and the value for that attribute (in the second field). Note this is a repeating field and so can support multiple key-value pairs."
         identifier: "data_file_descriptive_key-value_pairs"
         prefLabel: "Data File Descriptive Key-Value Pairs"
-        configuration:
-          minItems: 0
       - key: "Additional Commentary"
         type: text-area-field
         name: "Additional Commentary"
@@ -3137,4 +3105,3 @@ children:
         prefLabel: "Additional Commentary"
         configuration:
           multiple: true
-          minItems: 0

@@ -10,9 +10,9 @@ children:
       - "Alt label 1"
       - "Alt label 2"
     datatype: xsd:decimal
+    unit: "um."
     minValue: 32
     maxValue: 1024
     decimalPlaces: 3
-    unit: "um."
     configuration:
       required: true

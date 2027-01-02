@@ -50,11 +50,11 @@ children:
     status: draft
     version: 0.0.1
     modelVersion: 1.6.0
+    prefLabel: "Creators"
     createdOn: "2023-11-16T12:33:43-08:00"
     createdBy: "https://metadatacenter.org/users/68d898fd-2b81-492c-b68c-a80c8283fd8a"
     modifiedOn: "2023-11-16T12:33:43-08:00"
     modifiedBy: "https://metadatacenter.org/users/68d898fd-2b81-492c-b68c-a80c8283fd8a"
-    prefLabel: "Creators"
     children:
       - key: "creatorName"
         type: text-field
@@ -138,11 +138,11 @@ children:
         status: draft
         version: 0.0.1
         modelVersion: 1.6.0
+        prefLabel: "Affiliations"
         createdOn: "2023-08-09T11:44:35-07:00"
         createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
         modifiedOn: "2023-08-09T11:44:35-07:00"
         modifiedBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
-        prefLabel: "Affiliations"
         children:
           - key: "name"
             type: text-field
@@ -205,7 +205,6 @@ children:
         configuration:
           propertyIri: "https://schema.metadatacenter.org/properties/2a2341d0-4936-4dce-bdf4-deb6a6544fa2"
           multiple: true
-          minItems: 0
       - key: "nameIdentifier"
         type: element
         name: "nameIdentifier"
@@ -213,11 +212,11 @@ children:
         status: draft
         version: 0.0.1
         modelVersion: 1.6.0
+        prefLabel: "Name Identifiers"
         createdOn: "2023-08-09T11:44:35-07:00"
         createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
         modifiedOn: "2023-08-09T11:44:35-07:00"
         modifiedBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
-        prefLabel: "Name Identifiers"
         children:
           - key: "name"
             type: text-field
@@ -267,7 +266,6 @@ children:
         configuration:
           propertyIri: "https://schema.metadatacenter.org/properties/54d8ce77-6c50-4e77-b2b7-8bd33c846d1d"
           multiple: true
-          minItems: 0
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/cc36ca34-bc4d-4afc-9eb8-06512f052086"
       multiple: true
@@ -279,11 +277,11 @@ children:
     status: draft
     version: 0.0.1
     modelVersion: 1.6.0
+    prefLabel: "Titles"
     createdOn: "2023-11-16T12:33:43-08:00"
     createdBy: "https://metadatacenter.org/users/68d898fd-2b81-492c-b68c-a80c8283fd8a"
     modifiedOn: "2023-11-16T12:33:43-08:00"
     modifiedBy: "https://metadatacenter.org/users/68d898fd-2b81-492c-b68c-a80c8283fd8a"
-    prefLabel: "Titles"
     children:
       - key: "title"
         type: text-field
@@ -319,7 +317,6 @@ children:
               acronym: "DATACITE-VOCAB"
               system: "bioportal"
               name: "DATACITE V4.4 (DATACITE-VOCAB)"
-            termMaxDepth: 0
         createdOn: "2023-08-09T11:19:01-07:00"
         createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
         modifiedOn: "2023-08-09T11:19:01-07:00"
@@ -390,11 +387,11 @@ children:
     status: draft
     version: 0.0.1
     modelVersion: 1.6.0
+    prefLabel: "Subjects"
     createdOn: "2023-11-16T12:33:43-08:00"
     createdBy: "https://metadatacenter.org/users/68d898fd-2b81-492c-b68c-a80c8283fd8a"
     modifiedOn: "2023-11-16T12:33:43-08:00"
     modifiedBy: "https://metadatacenter.org/users/68d898fd-2b81-492c-b68c-a80c8283fd8a"
-    prefLabel: "Subjects"
     children:
       - key: "subject"
         type: text-field
@@ -474,7 +471,6 @@ children:
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/bb0781d6-ef8c-4760-a5e9-00eaf9d16c63"
       multiple: true
-      minItems: 0
   - key: "contributor"
     type: element
     name: "contributor"
@@ -482,11 +478,11 @@ children:
     status: draft
     version: 0.0.1
     modelVersion: 1.6.0
+    prefLabel: "Contributors"
     createdOn: "2023-11-16T12:33:43-08:00"
     createdBy: "https://metadatacenter.org/users/68d898fd-2b81-492c-b68c-a80c8283fd8a"
     modifiedOn: "2023-11-16T12:33:43-08:00"
     modifiedBy: "https://metadatacenter.org/users/68d898fd-2b81-492c-b68c-a80c8283fd8a"
-    prefLabel: "Contributors"
     children:
       - key: "contributorName"
         type: text-field
@@ -577,7 +573,6 @@ children:
               acronym: "DATACITE-VOCAB"
               system: "bioportal"
               name: "undefined (DATACITE-VOCAB)"
-            termMaxDepth: 0
         createdOn: "2023-08-09T11:44:56-07:00"
         createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
         modifiedOn: "2023-08-09T11:44:56-07:00"
@@ -591,11 +586,11 @@ children:
         status: draft
         version: 0.0.1
         modelVersion: 1.6.0
+        prefLabel: "Affiliations"
         createdOn: "2023-08-09T11:44:56-07:00"
         createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
         modifiedOn: "2023-08-09T11:44:56-07:00"
         modifiedBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
-        prefLabel: "Affiliations"
         children:
           - key: "name"
             type: text-field
@@ -658,7 +653,6 @@ children:
         configuration:
           propertyIri: "https://schema.metadatacenter.org/properties/ac1b30da-6f91-4b09-aa91-cecb68eef98d"
           multiple: true
-          minItems: 0
       - key: "nameIdentifier"
         type: element
         name: "nameIdentifier"
@@ -666,11 +660,11 @@ children:
         status: draft
         version: 0.0.1
         modelVersion: 1.6.0
+        prefLabel: "Name Identifiers"
         createdOn: "2023-08-09T11:44:56-07:00"
         createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
         modifiedOn: "2023-08-09T11:44:56-07:00"
         modifiedBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
-        prefLabel: "Name Identifiers"
         children:
           - key: "name"
             type: text-field
@@ -720,11 +714,9 @@ children:
         configuration:
           propertyIri: "https://schema.metadatacenter.org/properties/348f45aa-f191-43e4-bfed-a3dfb69502ae"
           multiple: true
-          minItems: 0
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/dc039c7c-04d1-4fa1-bf93-9edc5a817d6e"
       multiple: true
-      minItems: 0
   - key: "date"
     type: element
     name: "date"
@@ -732,11 +724,11 @@ children:
     status: draft
     version: 0.0.1
     modelVersion: 1.6.0
+    prefLabel: "Dates"
     createdOn: "2023-11-16T12:33:43-08:00"
     createdBy: "https://metadatacenter.org/users/68d898fd-2b81-492c-b68c-a80c8283fd8a"
     modifiedOn: "2023-11-16T12:33:43-08:00"
     modifiedBy: "https://metadatacenter.org/users/68d898fd-2b81-492c-b68c-a80c8283fd8a"
-    prefLabel: "Dates"
     children:
       - key: "date"
         type: temporal-field
@@ -773,7 +765,6 @@ children:
               acronym: "DATACITE-VOCAB"
               system: "bioportal"
               name: "undefined (DATACITE-VOCAB)"
-            termMaxDepth: 0
         createdOn: "2023-08-09T11:50:18-07:00"
         createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
         modifiedOn: "2023-08-09T11:50:18-07:00"
@@ -798,7 +789,6 @@ children:
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/ead63a8f-4995-4f78-84b7-696c03489966"
       multiple: true
-      minItems: 0
   - key: "language"
     type: single-select-list-field
     name: "language"
@@ -1315,11 +1305,11 @@ children:
     status: draft
     version: 0.0.1
     modelVersion: 1.6.0
+    prefLabel: "Alternate Identifiers"
     createdOn: "2023-11-16T12:33:43-08:00"
     createdBy: "https://metadatacenter.org/users/68d898fd-2b81-492c-b68c-a80c8283fd8a"
     modifiedOn: "2023-11-16T12:33:43-08:00"
     modifiedBy: "https://metadatacenter.org/users/68d898fd-2b81-492c-b68c-a80c8283fd8a"
-    prefLabel: "Alternate Identifiers"
     children:
       - key: "alternateIdentifier"
         type: text-field
@@ -1354,7 +1344,6 @@ children:
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/d18a391b-c0af-47da-b188-afe5c97e50ab"
       multiple: true
-      minItems: 0
   - key: "relatedIdentifier"
     type: element
     name: "relatedIdentifier"
@@ -1362,11 +1351,11 @@ children:
     status: draft
     version: 0.0.1
     modelVersion: 1.6.0
+    prefLabel: "Related Identifiers"
     createdOn: "2023-11-16T12:33:43-08:00"
     createdBy: "https://metadatacenter.org/users/68d898fd-2b81-492c-b68c-a80c8283fd8a"
     modifiedOn: "2023-11-16T12:33:43-08:00"
     modifiedBy: "https://metadatacenter.org/users/68d898fd-2b81-492c-b68c-a80c8283fd8a"
-    prefLabel: "Related Identifiers"
     children:
       - key: "relatedIdentifier"
         type: text-field
@@ -1401,7 +1390,6 @@ children:
               acronym: "DATACITE-VOCAB"
               system: "bioportal"
               name: "DATACITE V4.4 (DATACITE-VOCAB)"
-            termMaxDepth: 0
         createdOn: "2023-08-09T12:12:49-07:00"
         createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
         modifiedOn: "2023-08-09T12:12:49-07:00"
@@ -1426,7 +1414,6 @@ children:
               acronym: "DATACITE-VOCAB"
               system: "bioportal"
               name: "undefined (DATACITE-VOCAB)"
-            termMaxDepth: 0
         createdOn: "2023-08-09T12:12:49-07:00"
         createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
         modifiedOn: "2023-08-09T12:12:49-07:00"
@@ -1496,7 +1483,6 @@ children:
               acronym: "DATACITE-VOCAB"
               system: "bioportal"
               name: "undefined (DATACITE-VOCAB)"
-            termMaxDepth: 0
         createdOn: "2023-08-09T12:12:49-07:00"
         createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
         modifiedOn: "2023-08-09T12:12:49-07:00"
@@ -1506,7 +1492,6 @@ children:
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/eab1d09a-4235-4863-bbd5-4f43d273da85"
       multiple: true
-      minItems: 0
   - key: "size"
     type: text-field
     name: "size"
@@ -1523,7 +1508,6 @@ children:
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/9d4bb27e-e036-4e90-8c00-3629943f1d7b"
       multiple: true
-      minItems: 0
   - key: "format"
     type: text-field
     name: "format"
@@ -1540,7 +1524,6 @@ children:
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/77e2965e-26d7-4a57-a9dc-6f98b59eefab"
       multiple: true
-      minItems: 0
   - key: "version"
     type: text-field
     name: "version"
@@ -1563,11 +1546,11 @@ children:
     status: draft
     version: 0.0.1
     modelVersion: 1.6.0
+    prefLabel: "Rights"
     createdOn: "2023-11-16T12:33:43-08:00"
     createdBy: "https://metadatacenter.org/users/68d898fd-2b81-492c-b68c-a80c8283fd8a"
     modifiedOn: "2023-11-16T12:33:43-08:00"
     modifiedBy: "https://metadatacenter.org/users/68d898fd-2b81-492c-b68c-a80c8283fd8a"
-    prefLabel: "Rights"
     children:
       - key: "rights"
         type: text-field
@@ -1647,7 +1630,6 @@ children:
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/10ff1a36-73b8-4364-9edb-c30f8de4c7fe"
       multiple: true
-      minItems: 0
   - key: "description"
     type: element
     name: "description"
@@ -1655,11 +1637,11 @@ children:
     status: draft
     version: 0.0.1
     modelVersion: 1.6.0
+    prefLabel: "Descriptions"
     createdOn: "2023-11-16T12:33:43-08:00"
     createdBy: "https://metadatacenter.org/users/68d898fd-2b81-492c-b68c-a80c8283fd8a"
     modifiedOn: "2023-11-16T12:33:43-08:00"
     modifiedBy: "https://metadatacenter.org/users/68d898fd-2b81-492c-b68c-a80c8283fd8a"
-    prefLabel: "Descriptions"
     children:
       - key: "description"
         type: text-field
@@ -1694,7 +1676,6 @@ children:
               acronym: "DATACITE-VOCAB"
               system: "bioportal"
               name: "undefined (DATACITE-VOCAB)"
-            termMaxDepth: 0
         createdOn: "2023-08-09T12:29:20-07:00"
         createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
         modifiedOn: "2023-08-09T12:29:20-07:00"
@@ -1704,7 +1685,6 @@ children:
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/4eec3604-47d3-4d19-b976-459945630c4a"
       multiple: true
-      minItems: 0
   - key: "geoLocation"
     type: element
     name: "geoLocation"
@@ -1712,11 +1692,11 @@ children:
     status: draft
     version: 0.0.1
     modelVersion: 1.6.0
+    prefLabel: "Geographic Location"
     createdOn: "2023-11-16T12:33:43-08:00"
     createdBy: "https://metadatacenter.org/users/68d898fd-2b81-492c-b68c-a80c8283fd8a"
     modifiedOn: "2023-11-16T12:33:43-08:00"
     modifiedBy: "https://metadatacenter.org/users/68d898fd-2b81-492c-b68c-a80c8283fd8a"
-    prefLabel: "Geographic Location"
     children:
       - key: "geoLocationPlace"
         type: text-field
@@ -1739,11 +1719,11 @@ children:
         status: draft
         version: 0.0.1
         modelVersion: 1.6.0
+        prefLabel: "Geographic Location Point"
         createdOn: "2023-08-09T12:34:21-07:00"
         createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
         modifiedOn: "2023-08-09T12:34:21-07:00"
         modifiedBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
-        prefLabel: "Geographic Location Point"
         children:
           - key: "pointLongitude"
             type: numeric-field
@@ -1790,11 +1770,11 @@ children:
         status: draft
         version: 0.0.1
         modelVersion: 1.6.0
+        prefLabel: "Geographic Location Box"
         createdOn: "2023-08-09T12:34:21-07:00"
         createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
         modifiedOn: "2023-08-09T12:34:21-07:00"
         modifiedBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
-        prefLabel: "Geographic Location Box"
         children:
           - key: "westBoundLongitude"
             type: numeric-field
@@ -1873,7 +1853,6 @@ children:
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/0477e239-366c-4ba2-8f55-fe4611fbf58b"
       multiple: true
-      minItems: 0
   - key: "fundingReference"
     type: element
     name: "fundingReference"
@@ -1881,11 +1860,11 @@ children:
     status: draft
     version: 0.0.1
     modelVersion: 1.6.0
+    prefLabel: "Funding References"
     createdOn: "2023-11-16T12:33:43-08:00"
     createdBy: "https://metadatacenter.org/users/68d898fd-2b81-492c-b68c-a80c8283fd8a"
     modifiedOn: "2023-11-16T12:33:43-08:00"
     modifiedBy: "https://metadatacenter.org/users/68d898fd-2b81-492c-b68c-a80c8283fd8a"
-    prefLabel: "Funding References"
     children:
       - key: "funderName"
         type: text-field
@@ -2021,7 +2000,6 @@ children:
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/18bca250-d1fb-48e2-ab7b-915e43d80bcb"
       multiple: true
-      minItems: 0
   - key: "relatedItem"
     type: element
     name: "relatedItem"
@@ -2029,11 +2007,11 @@ children:
     status: draft
     version: 0.0.1
     modelVersion: 1.6.0
+    prefLabel: "Related Items"
     createdOn: "2023-11-16T12:33:43-08:00"
     createdBy: "https://metadatacenter.org/users/68d898fd-2b81-492c-b68c-a80c8283fd8a"
     modifiedOn: "2023-11-16T12:33:43-08:00"
     modifiedBy: "https://metadatacenter.org/users/68d898fd-2b81-492c-b68c-a80c8283fd8a"
-    prefLabel: "Related Items"
     children:
       - key: "relatedItemType"
         type: controlled-term-field
@@ -2053,7 +2031,6 @@ children:
               acronym: "DATACITE-VOCAB"
               system: "bioportal"
               name: "DATACITE V4.4 (DATACITE-VOCAB)"
-            termMaxDepth: 0
         createdOn: "2023-08-10T11:25:24-07:00"
         createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
         modifiedOn: "2023-08-10T11:25:24-07:00"
@@ -2078,7 +2055,6 @@ children:
               acronym: "DATACITE-VOCAB"
               system: "bioportal"
               name: "undefined (DATACITE-VOCAB)"
-            termMaxDepth: 0
         createdOn: "2023-08-10T11:25:24-07:00"
         createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
         modifiedOn: "2023-08-10T11:25:24-07:00"
@@ -2118,7 +2094,6 @@ children:
               acronym: "DATACITE-VOCAB"
               system: "bioportal"
               name: "DATACITE V4.4 (DATACITE-VOCAB)"
-            termMaxDepth: 0
         createdOn: "2023-08-10T11:25:24-07:00"
         createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
         modifiedOn: "2023-08-10T11:25:24-07:00"
@@ -2177,11 +2152,11 @@ children:
         status: draft
         version: 0.0.1
         modelVersion: 1.6.0
+        prefLabel: "Titles"
         createdOn: "2023-08-10T11:25:24-07:00"
         createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
         modifiedOn: "2023-08-10T11:25:24-07:00"
         modifiedBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
-        prefLabel: "Titles"
         children:
           - key: "title"
             type: text-field
@@ -2217,7 +2192,6 @@ children:
                   acronym: "DATACITE-VOCAB"
                   system: "bioportal"
                   name: "DATACITE V4.4 (DATACITE-VOCAB)"
-                termMaxDepth: 0
             createdOn: "2023-08-09T11:19:01-07:00"
             createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
             modifiedOn: "2023-08-09T11:19:01-07:00"
@@ -2227,7 +2201,6 @@ children:
         configuration:
           propertyIri: "https://schema.metadatacenter.org/properties/60a7b270-006a-4964-aea8-e314131c19b4"
           multiple: true
-          minItems: 0
       - key: "relatedItemCreator"
         type: element
         name: "relatedItemCreator"
@@ -2235,11 +2208,11 @@ children:
         status: draft
         version: 0.0.1
         modelVersion: 1.6.0
+        prefLabel: "Creators"
         createdOn: "2023-08-10T11:25:24-07:00"
         createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
         modifiedOn: "2023-08-10T11:25:24-07:00"
         modifiedBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
-        prefLabel: "Creators"
         children:
           - key: "creatorName"
             type: text-field
@@ -2318,7 +2291,6 @@ children:
         configuration:
           propertyIri: "https://schema.metadatacenter.org/properties/cbf702a6-dd73-434b-97d7-6bdb2e30b2ed"
           multiple: true
-          minItems: 0
       - key: "number"
         type: text-field
         name: "number"
@@ -2487,11 +2459,11 @@ children:
         status: draft
         version: 0.0.1
         modelVersion: 1.6.0
+        prefLabel: "Contributors"
         createdOn: "2023-08-10T11:25:24-07:00"
         createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
         modifiedOn: "2023-08-10T11:25:24-07:00"
         modifiedBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
-        prefLabel: "Contributors"
         children:
           - key: "contributorType"
             type: controlled-term-field
@@ -2511,7 +2483,6 @@ children:
                   acronym: "DATACITE-VOCAB"
                   system: "bioportal"
                   name: "undefined (DATACITE-VOCAB)"
-                termMaxDepth: 0
             createdOn: "2023-08-10T11:02:56-07:00"
             createdBy: "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44"
             modifiedOn: "2023-08-10T11:02:56-07:00"
@@ -2595,8 +2566,6 @@ children:
         configuration:
           propertyIri: "https://schema.metadatacenter.org/properties/c7ef98c4-bd86-4f97-a052-224bfdf80974"
           multiple: true
-          minItems: 0
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/9454a8c9-9e97-4707-a816-76bafa70bacc"
       multiple: true
-      minItems: 0

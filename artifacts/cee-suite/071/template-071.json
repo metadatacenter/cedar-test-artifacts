@@ -113,7 +113,10 @@
         },
         "@id": {
           "format": "uri",
-          "type": [ "string", "null" ]
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "@type": {
           "oneOf": [
@@ -143,7 +146,6 @@
           "pav:version": "1.0.0",
           "bibo:status": "bibo:draft",
           "_valueConstraints": {
-            "defaultValue": "",
             "requiredValue": false,
             "multipleChoice": false
           },
@@ -235,7 +237,6 @@
           "pav:version": "1.0.0",
           "bibo:status": "bibo:draft",
           "_valueConstraints": {
-            "defaultValue": "",
             "requiredValue": false,
             "multipleChoice": false
           },
@@ -388,7 +389,6 @@
           "pav:version": "1.0.0",
           "bibo:status": "bibo:draft",
           "_valueConstraints": {
-            "defaultValue": "",
             "requiredValue": false,
             "multipleChoice": false
           },
@@ -600,7 +600,10 @@
           },
           "@id": {
             "format": "uri",
-            "type": [ "string", "null" ]
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "@type": {
             "oneOf": [
@@ -633,7 +636,6 @@
               "pav:version": "1.0.0",
               "bibo:status": "bibo:draft",
               "_valueConstraints": {
-                "defaultValue": "",
                 "requiredValue": false,
                 "multipleChoice": true
               },
@@ -726,7 +728,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -818,7 +819,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -1012,7 +1012,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -1208,7 +1207,10 @@
         },
         "@id": {
           "format": "uri",
-          "type": [ "string", "null" ]
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "@type": {
           "oneOf": [
@@ -1340,7 +1342,6 @@
           "pav:version": "1.0.0",
           "bibo:status": "bibo:draft",
           "_valueConstraints": {
-            "defaultValue": "",
             "requiredValue": false,
             "multipleChoice": false
           },
@@ -1432,7 +1433,6 @@
           "pav:version": "1.0.0",
           "bibo:status": "bibo:draft",
           "_valueConstraints": {
-            "defaultValue": "",
             "requiredValue": false,
             "multipleChoice": false
           },
@@ -1524,7 +1524,6 @@
           "pav:version": "1.0.0",
           "bibo:status": "bibo:draft",
           "_valueConstraints": {
-            "defaultValue": "",
             "requiredValue": false,
             "multipleChoice": false
           },
@@ -1616,7 +1615,6 @@
           "pav:version": "1.0.0",
           "bibo:status": "bibo:draft",
           "_valueConstraints": {
-            "defaultValue": "",
             "requiredValue": false,
             "multipleChoice": false
           },
@@ -1796,7 +1794,10 @@
         },
         "@id": {
           "format": "uri",
-          "type": [ "string", "null" ]
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "@type": {
           "oneOf": [
@@ -1829,7 +1830,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": true
             },
@@ -2124,7 +2124,10 @@
           },
           "@id": {
             "format": "uri",
-            "type": [ "string", "null" ]
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "@type": {
             "oneOf": [
@@ -2154,7 +2157,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -2246,7 +2248,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -2338,7 +2339,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -2430,7 +2430,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -2813,7 +2812,10 @@
         },
         "@id": {
           "format": "uri",
-          "type": [ "string", "null" ]
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "@type": {
           "oneOf": [
@@ -5091,7 +5093,10 @@
           },
           "@id": {
             "format": "uri",
-            "type": [ "string", "null" ]
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "@type": {
             "oneOf": [
@@ -5121,7 +5126,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -5517,7 +5521,10 @@
           },
           "@id": {
             "format": "uri",
-            "type": [ "string", "null" ]
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "@type": {
             "oneOf": [
@@ -5655,7 +5662,6 @@
             },
             "_ui": {
               "temporalGranularity": "day",
-              "valueRecommendationEnabled": true,
               "inputType": "temporal"
             },
             "pav:createdOn": null,
@@ -5749,7 +5755,6 @@
             },
             "_ui": {
               "temporalGranularity": "day",
-              "valueRecommendationEnabled": true,
               "inputType": "temporal"
             },
             "pav:createdOn": null,
@@ -5837,7 +5842,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -5929,7 +5933,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": true,
               "multipleChoice": false
             },
@@ -6021,7 +6024,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -6216,7 +6218,10 @@
           },
           "@id": {
             "format": "uri",
-            "type": [ "string", "null" ]
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "@type": {
             "oneOf": [
@@ -7326,7 +7331,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": true,
               "multipleChoice": false
             },
@@ -7508,7 +7512,10 @@
           },
           "@id": {
             "format": "uri",
-            "type": [ "string", "null" ]
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "@type": {
             "oneOf": [
@@ -7539,7 +7546,6 @@
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
               "numberType": "xsd:float",
-              "unitOfMeasure": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -7631,7 +7637,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -7813,7 +7818,6 @@
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
               "numberType": "xsd:float",
-              "unitOfMeasure": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -8008,7 +8012,10 @@
           },
           "@id": {
             "format": "uri",
-            "type": [ "string", "null" ]
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "@type": {
             "oneOf": [
@@ -8038,7 +8045,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -8232,7 +8238,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -8426,7 +8431,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -8615,7 +8619,10 @@
           },
           "@id": {
             "format": "uri",
-            "type": [ "string", "null" ]
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "@type": {
             "oneOf": [
@@ -8752,7 +8759,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -10008,7 +10014,10 @@
           },
           "@id": {
             "format": "uri",
-            "type": [ "string", "null" ]
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "@type": {
             "oneOf": [
@@ -10140,7 +10149,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -10357,7 +10365,10 @@
           },
           "@id": {
             "format": "uri",
-            "type": [ "string", "null" ]
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "@type": {
             "oneOf": [
@@ -10489,7 +10500,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -10581,7 +10591,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -10673,7 +10682,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -10856,7 +10864,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -11156,7 +11163,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -11350,7 +11356,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -11563,7 +11568,10 @@
           },
           "@id": {
             "format": "uri",
-            "type": [ "string", "null" ]
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "@type": {
             "oneOf": [
@@ -11593,7 +11601,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -11787,7 +11794,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -12013,7 +12019,10 @@
           },
           "@id": {
             "format": "uri",
-            "type": [ "string", "null" ]
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "@type": {
             "oneOf": [
@@ -12145,7 +12154,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -12352,7 +12360,10 @@
               },
               "@id": {
                 "format": "uri",
-                "type": [ "string", "null" ]
+                "type": [
+                  "string",
+                  "null"
+                ]
               },
               "@type": {
                 "oneOf": [
@@ -12388,7 +12399,6 @@
                 },
                 "_ui": {
                   "temporalGranularity": "day",
-                  "valueRecommendationEnabled": true,
                   "inputType": "temporal"
                 },
                 "pav:createdOn": null,
@@ -12632,7 +12642,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -12826,7 +12835,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -12918,7 +12926,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -13010,7 +13017,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -13204,7 +13210,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -13296,7 +13301,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -13518,7 +13522,10 @@
           },
           "@id": {
             "format": "uri",
-            "type": [ "string", "null" ]
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "@type": {
             "oneOf": [
@@ -13554,7 +13561,6 @@
             },
             "_ui": {
               "temporalGranularity": "day",
-              "valueRecommendationEnabled": true,
               "inputType": "temporal"
             },
             "pav:createdOn": null,
@@ -13648,7 +13654,6 @@
             },
             "_ui": {
               "temporalGranularity": "day",
-              "valueRecommendationEnabled": true,
               "inputType": "temporal"
             },
             "pav:createdOn": null,
@@ -13736,7 +13741,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -13828,7 +13832,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -14308,7 +14311,10 @@
           },
           "@id": {
             "format": "uri",
-            "type": [ "string", "null" ]
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "@type": {
             "oneOf": [
@@ -14446,7 +14452,6 @@
             },
             "_ui": {
               "temporalGranularity": "day",
-              "valueRecommendationEnabled": true,
               "inputType": "temporal"
             },
             "pav:createdOn": null,
@@ -14619,7 +14624,10 @@
           },
           "@id": {
             "format": "uri",
-            "type": [ "string", "null" ]
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "@type": {
             "oneOf": [
@@ -14675,7 +14683,10 @@
                 },
                 "@id": {
                   "format": "uri",
-                  "type": [ "string", "null" ]
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 },
                 "@type": {
                   "oneOf": [
@@ -14705,7 +14716,6 @@
                   "pav:version": "1.0.0",
                   "bibo:status": "bibo:draft",
                   "_valueConstraints": {
-                    "defaultValue": "",
                     "requiredValue": false,
                     "multipleChoice": false
                   },
@@ -14797,7 +14807,6 @@
                   "pav:version": "1.0.0",
                   "bibo:status": "bibo:draft",
                   "_valueConstraints": {
-                    "defaultValue": "",
                     "requiredValue": false,
                     "multipleChoice": false
                   },
@@ -14889,7 +14898,6 @@
                   "pav:version": "1.0.0",
                   "bibo:status": "bibo:draft",
                   "_valueConstraints": {
-                    "defaultValue": "",
                     "requiredValue": false,
                     "multipleChoice": false
                   },
@@ -14981,7 +14989,6 @@
                   "pav:version": "1.0.0",
                   "bibo:status": "bibo:draft",
                   "_valueConstraints": {
-                    "defaultValue": "",
                     "requiredValue": false,
                     "multipleChoice": false
                   },
@@ -15166,7 +15173,10 @@
                 },
                 "@id": {
                   "format": "uri",
-                  "type": [ "string", "null" ]
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 },
                 "@type": {
                   "oneOf": [
@@ -15197,7 +15207,6 @@
                   "bibo:status": "bibo:draft",
                   "_valueConstraints": {
                     "numberType": "xsd:int",
-                    "unitOfMeasure": "",
                     "requiredValue": false,
                     "multipleChoice": false
                   },
@@ -15290,7 +15299,6 @@
                   "bibo:status": "bibo:draft",
                   "_valueConstraints": {
                     "numberType": "xsd:float",
-                    "unitOfMeasure": "",
                     "requiredValue": false,
                     "multipleChoice": false
                   },
@@ -15383,7 +15391,6 @@
                   "bibo:status": "bibo:draft",
                   "_valueConstraints": {
                     "numberType": "xsd:float",
-                    "unitOfMeasure": "",
                     "requiredValue": false,
                     "multipleChoice": false
                   },
@@ -15554,7 +15561,10 @@
                 },
                 "@id": {
                   "format": "uri",
-                  "type": [ "string", "null" ]
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 },
                 "@type": {
                   "oneOf": [
@@ -15587,7 +15597,6 @@
                     "pav:version": "1.0.0",
                     "bibo:status": "bibo:draft",
                     "_valueConstraints": {
-                      "defaultValue": "",
                       "requiredValue": false,
                       "multipleChoice": true
                     },
@@ -15869,7 +15878,10 @@
           },
           "@id": {
             "format": "uri",
-            "type": [ "string", "null" ]
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "@type": {
             "oneOf": [
@@ -15899,7 +15911,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -16093,7 +16104,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -16382,7 +16392,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -16474,7 +16483,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -16566,7 +16574,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -16760,7 +16767,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -17062,7 +17068,10 @@
         },
         "@id": {
           "format": "uri",
-          "type": [ "string", "null" ]
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "@type": {
           "oneOf": [
@@ -17092,7 +17101,6 @@
           "pav:version": "1.0.0",
           "bibo:status": "bibo:draft",
           "_valueConstraints": {
-            "defaultValue": "",
             "requiredValue": false,
             "multipleChoice": false
           },
@@ -17287,7 +17295,10 @@
           },
           "@id": {
             "format": "uri",
-            "type": [ "string", "null" ]
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "@type": {
             "oneOf": [
@@ -17317,7 +17328,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -17409,7 +17419,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -17501,7 +17510,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },
@@ -17593,7 +17601,6 @@
             "pav:version": "1.0.0",
             "bibo:status": "bibo:draft",
             "_valueConstraints": {
-              "defaultValue": "",
               "requiredValue": false,
               "multipleChoice": false
             },

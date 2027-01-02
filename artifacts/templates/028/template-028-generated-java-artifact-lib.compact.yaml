@@ -72,7 +72,6 @@ children:
           acronym: "FDC-GDMT"
           system: "bioportal"
           name: "Ontology for Generic Dataset Metadata Template (FDC-GDMT)"
-        termMaxDepth: 0
   - key: "datasetMetadataInstanceIDRT"
     type: static-rich-text
     name: "datasetMetadataInstanceIDRT"

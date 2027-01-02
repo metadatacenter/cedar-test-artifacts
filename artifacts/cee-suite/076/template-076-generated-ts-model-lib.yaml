@@ -19,11 +19,11 @@ children:
     status: draft
     version: 0.0.1
     modelVersion: 1.6.0
+    prefLabel: "Dataset name"
     createdOn: "2024-02-05T10:35:11-08:00"
     createdBy: "https://metadatacenter.org/users/dc97235e-b510-4f0c-b416-c9e76b280f74"
     modifiedOn: "2024-02-05T10:35:11-08:00"
     modifiedBy: "https://metadatacenter.org/users/dc97235e-b510-4f0c-b416-c9e76b280f74"
-    prefLabel: "Dataset name"
     children:
       - key: "resolvableDatasetID"
         type: text-field
@@ -81,6 +81,9 @@ children:
     description: "Type of injury associated with the field"
     id: "https://repo.metadatacenter.net/template-fields/06294f54-d1fa-440e-b014-7330f4644193"
     modelVersion: 1.6.0
+    instanceType:
+      - "http://data.bioontology.org/ontologies/LOINC/classes/http%3A%2F%2Fpurl.bioontology.org%2Fontology%2FLNC%2FLA17713-1"
+      - "http://data.bioontology.org/ontologies/NCIT/classes/http%3A%2F%2Fncicb.nci.nih.gov%2Fxml%2Fowl%2FEVS%2FThesaurus.owl%23C3671"
     datatype: iri
     values:
       - type: branch
@@ -90,7 +93,6 @@ children:
           acronym: "NCIT"
           system: "bioportal"
           name: "National Cancer Institute Thesaurus (NCIT)"
-        termMaxDepth: 0
     createdOn: "2024-02-05T10:35:11-08:00"
     createdBy: "https://metadatacenter.org/users/dc97235e-b510-4f0c-b416-c9e76b280f74"
     modifiedOn: "2024-02-05T10:35:11-08:00"
@@ -157,7 +159,6 @@ children:
           acronym: "EFO"
           system: "bioportal"
           name: "Experimental Factor Ontology (EFO)"
-        termMaxDepth: 0
     createdOn: "2024-02-05T10:35:11-08:00"
     createdBy: "https://metadatacenter.org/users/dc97235e-b510-4f0c-b416-c9e76b280f74"
     modifiedOn: "2024-02-05T10:35:11-08:00"

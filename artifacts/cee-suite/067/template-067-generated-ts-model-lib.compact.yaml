@@ -7,4 +7,3 @@ children:
     name: "Simple link"
     configuration:
       multiple: true
-      minItems: 0

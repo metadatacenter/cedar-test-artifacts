@@ -13,7 +13,7 @@ children:
     type: multi-select-list-field
     name: "Favorite Bands"
     description: "Help Text"
-    id: "tmp-1693502284602-60874"
+    id: "https://repo.metadatacenter.org/template-fields/tmp-1693502284602-60874"
     modelVersion: 1.6.0
     values:
       - label: "AC/DC"

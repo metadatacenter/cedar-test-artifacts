@@ -46,7 +46,6 @@ children:
               acronym: "NCIT"
               system: "bioportal"
               name: "National Cancer Institute Thesaurus (NCIT)"
-            termMaxDepth: 0
         createdOn: "2022-01-05T19:56:45-08:00"
         createdBy: "https://metadatacenter.org/users/5db4afaf-aef3-476c-ae29-01676e1ceb15"
         modifiedOn: "2022-01-05T19:56:45-08:00"

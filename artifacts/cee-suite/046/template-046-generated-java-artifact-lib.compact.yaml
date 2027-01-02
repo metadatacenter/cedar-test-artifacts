@@ -27,7 +27,6 @@ children:
                       acronym: "NCIT"
                       system: "bioportal"
                       name: "undefined (NCIT)"
-                    termMaxDepth: 0
                 configuration:
                   multiple: true
                   minItems: 1
@@ -63,8 +62,6 @@ children:
                 type: attribute-value-field
                 name: "Sample Attribute Value"
                 description: "Help Text"
-                configuration:
-                  minItems: 0
             configuration:
               multiple: true
               minItems: 1
@@ -81,14 +78,12 @@ children:
               minItems: 1
         configuration:
           multiple: true
-          minItems: 0
       - key: "Multiple Text in Element 1"
         type: text-field
         name: "Multiple Text in Element 1"
         description: "Help Text"
         configuration:
           multiple: true
-          minItems: 0
   - key: "Numeric Field in Template"
     type: numeric-field
     name: "Numeric Field in Template"

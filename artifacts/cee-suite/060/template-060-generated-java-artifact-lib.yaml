@@ -31,9 +31,6 @@ children:
         createdBy: "https://metadatacenter.org/users/68d898fd-2b81-492c-b68c-a80c8283fd8a"
         modifiedOn: "2023-08-31T14:52:25-07:00"
         modifiedBy: "https://metadatacenter.org/users/68d898fd-2b81-492c-b68c-a80c8283fd8a"
-        configuration:
-          minItems: 0
     configuration:
       propertyIri: "https://schema.metadatacenter.orgx/properties/bbd2e7ca-88bb-4dbe-958c-06ec81b6ee2d"
       multiple: true
-      minItems: 0

@@ -44,7 +44,6 @@ children:
           acronym: "MESH"
           system: "bioportal"
           name: "Medical Subject Headings (MESH)"
-        termMaxDepth: 0
     createdOn: "2024-03-11T15:26:26-07:00"
     createdBy: "https://metadatacenter.org/users/c7dcc3ca-55fe-4ca8-b448-ab110bfe4c95"
     modifiedOn: "2024-03-11T15:26:26-07:00"

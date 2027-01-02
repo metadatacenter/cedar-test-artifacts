@@ -34,6 +34,5 @@ children:
         configuration:
           propertyIri: "https://schema.metadatacenter.orgx/properties/fcb69fb2-189a-479e-8261-1985141737b3"
           multiple: true
-          minItems: 0
     configuration:
       propertyIri: "https://schema.metadatacenter.orgx/properties/6df2f604-96bf-42e0-982c-bee09ba60318"

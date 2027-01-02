@@ -25,7 +25,6 @@ children:
         description: "Help Text"
         configuration:
           multiple: true
-          minItems: 0
     configuration:
       multiple: true
       minItems: 2

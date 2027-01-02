@@ -6,8 +6,6 @@ children:
     type: attribute-value-field
     name: "Attribute Value Field Root"
     description: "Help Text"
-    configuration:
-      minItems: 0
   - key: "Attribute Value Element Multiple"
     type: element
     name: "Attribute Value Element Multiple"
@@ -16,8 +14,6 @@ children:
         type: attribute-value-field
         name: "Attribute Value Field From Multiple"
         description: "Help Text"
-        configuration:
-          minItems: 0
       - key: "Checkbox Field in Attribute Value"
         type: checkbox-field
         name: "Checkbox Field in Attribute Value"
@@ -50,8 +46,6 @@ children:
         type: attribute-value-field
         name: "Attribute Value Field From Single"
         description: "Help Text"
-        configuration:
-          minItems: 0
   - key: "Page Break"
     type: static-page-break
     name: "Page Break"

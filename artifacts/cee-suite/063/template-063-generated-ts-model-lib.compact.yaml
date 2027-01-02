@@ -28,7 +28,6 @@ children:
               acronym: "NCIT"
               system: "bioportal"
               name: "National Cancer Institute Thesaurus (NCIT)"
-            termMaxDepth: 0
         configuration:
           multiple: true
           minItems: 1

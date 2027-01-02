@@ -61,4 +61,3 @@ children:
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/64430aef-327f-48f5-a7fa-1750e0f92582"
       multiple: true
-      minItems: 0

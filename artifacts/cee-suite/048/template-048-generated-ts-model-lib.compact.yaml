@@ -71,7 +71,6 @@ children:
                 prefLabel: "Affiliation Identifier Scheme URI"
             configuration:
               multiple: true
-              minItems: 0
           - key: "nameIdentifier"
             type: element
             name: "nameIdentifier"
@@ -93,7 +92,6 @@ children:
                 prefLabel: "Name Identifier Scheme URI"
             configuration:
               multiple: true
-              minItems: 0
         configuration:
           multiple: true
           minItems: 1
@@ -125,7 +123,6 @@ children:
                   acronym: "DATACITE-VOCAB"
                   system: "bioportal"
                   name: "DATACITE V4.4 (DATACITE-VOCAB)"
-                termMaxDepth: 0
           - key: "language"
             type: text-field
             name: "language"
@@ -182,7 +179,6 @@ children:
               acronym: "DATACITE-VOCAB"
               system: "bioportal"
               name: "undefined (DATACITE-VOCAB)"
-            termMaxDepth: 0
         configuration:
           required: true
   - key: "SubjectElement"
@@ -220,7 +216,6 @@ children:
             prefLabel: "Classification Code"
         configuration:
           multiple: true
-          minItems: 0
   - key: "ContributorElement"
     type: element
     name: "ContributorElement"
@@ -274,7 +269,6 @@ children:
                   acronym: "DATACITE-VOCAB"
                   system: "bioportal"
                   name: "undefined (DATACITE-VOCAB)"
-                termMaxDepth: 0
           - key: "Affiliation"
             type: element
             name: "Affiliation"
@@ -296,7 +290,6 @@ children:
                 prefLabel: "Affiliation Identifier Scheme URI"
             configuration:
               multiple: true
-              minItems: 0
           - key: "nameIdentifier"
             type: element
             name: "nameIdentifier"
@@ -318,10 +311,8 @@ children:
                 prefLabel: "Name Identifier Scheme URI"
             configuration:
               multiple: true
-              minItems: 0
         configuration:
           multiple: true
-          minItems: 0
   - key: "DateElement"
     type: element
     name: "DateElement"
@@ -351,7 +342,6 @@ children:
                   acronym: "DATACITE-VOCAB"
                   system: "bioportal"
                   name: "undefined (DATACITE-VOCAB)"
-                termMaxDepth: 0
           - key: "dateInformation"
             type: text-field
             name: "dateInformation"
@@ -360,7 +350,6 @@ children:
         configuration:
           overrideLabel: "DateElement"
           multiple: true
-          minItems: 0
   - key: "Language"
     type: controlled-term-field
     name: "Language"
@@ -395,7 +384,6 @@ children:
             prefLabel: "Alternate Identifier Type"
         configuration:
           multiple: true
-          minItems: 0
   - key: "RelatedIdentifierElement"
     type: element
     name: "RelatedIdentifierElement"
@@ -423,7 +411,6 @@ children:
                   acronym: "DATACITE-VOCAB"
                   system: "bioportal"
                   name: "DATACITE V4.4 (DATACITE-VOCAB)"
-                termMaxDepth: 0
           - key: "relationType"
             type: controlled-term-field
             name: "relationType"
@@ -438,7 +425,6 @@ children:
                   acronym: "DATACITE-VOCAB"
                   system: "bioportal"
                   name: "undefined (DATACITE-VOCAB)"
-                termMaxDepth: 0
           - key: "relatedMetadataScheme"
             type: text-field
             name: "relatedMetadataScheme"
@@ -468,10 +454,8 @@ children:
                   acronym: "DATACITE-VOCAB"
                   system: "bioportal"
                   name: "undefined (DATACITE-VOCAB)"
-                termMaxDepth: 0
         configuration:
           multiple: true
-          minItems: 0
   - key: "SizeElement"
     type: element
     name: "SizeElement"
@@ -483,7 +467,6 @@ children:
         prefLabel: "Size"
         configuration:
           multiple: true
-          minItems: 0
   - key: "FormatElement"
     type: element
     name: "FormatElement"
@@ -495,7 +478,6 @@ children:
         prefLabel: "Format"
         configuration:
           multiple: true
-          minItems: 0
   - key: "Version"
     type: text-field
     name: "Version"
@@ -536,7 +518,6 @@ children:
             prefLabel: "Rights Identifier Scheme URI"
         configuration:
           multiple: true
-          minItems: 0
   - key: "DescriptionElement"
     type: element
     name: "DescriptionElement"
@@ -564,7 +545,6 @@ children:
                   acronym: "DATACITE-VOCAB"
                   system: "bioportal"
                   name: "undefined (DATACITE-VOCAB)"
-                termMaxDepth: 0
           - key: "Language"
             type: text-field
             name: "Language"
@@ -572,7 +552,6 @@ children:
             prefLabel: "Language"
         configuration:
           multiple: true
-          minItems: 0
   - key: "FundingReferenceElement"
     type: element
     name: "FundingReferenceElement"
@@ -652,7 +631,6 @@ children:
             prefLabel: "Award Title"
         configuration:
           multiple: true
-          minItems: 0
   - key: "GeoLocationElement"
     type: element
     name: "GeoLocationElement"
@@ -749,7 +727,6 @@ children:
                 configuration:
                   overrideDescription: "There must be at least 4 non-aligned points to make a closed curve, with the last point described the same as the first point"
                   multiple: true
-                  minItems: 0
               - key: "inPolygenPoint"
                 type: element
                 name: "inPolygenPoint"
@@ -775,10 +752,8 @@ children:
                   overrideLabel: "inPolygonPoint"
             configuration:
               multiple: true
-              minItems: 0
         configuration:
           multiple: true
-          minItems: 0
   - key: "RelatedItemElement"
     type: element
     name: "RelatedItemElement"
@@ -801,7 +776,6 @@ children:
                   acronym: "DATACITE-VOCAB"
                   system: "bioportal"
                   name: "DATACITE V4.4 (DATACITE-VOCAB)"
-                termMaxDepth: 0
           - key: "relationType"
             type: controlled-term-field
             name: "relationType"
@@ -816,7 +790,6 @@ children:
                   acronym: "DATACITE-VOCAB"
                   system: "bioportal"
                   name: "undefined (DATACITE-VOCAB)"
-                termMaxDepth: 0
           - key: "Related Item Identifier Element"
             type: element
             name: "Related Item Identifier Element"
@@ -840,7 +813,6 @@ children:
                       acronym: "DATACITE-VOCAB"
                       system: "bioportal"
                       name: "DATACITE V4.4 (DATACITE-VOCAB)"
-                    termMaxDepth: 0
               - key: "relatedMetadataScheme"
                 type: text-field
                 name: "relatedMetadataScheme"
@@ -895,7 +867,6 @@ children:
                 prefLabel: "Last Name of Creator"
             configuration:
               multiple: true
-              minItems: 0
           - key: "Title"
             type: element
             name: "Title"
@@ -919,10 +890,8 @@ children:
                       acronym: "DATACITE-VOCAB"
                       system: "bioportal"
                       name: "DATACITE V4.4 (DATACITE-VOCAB)"
-                    termMaxDepth: 0
             configuration:
               multiple: true
-              minItems: 0
           - key: "number"
             type: text-field
             name: "number"
@@ -1011,7 +980,6 @@ children:
                       acronym: "DATACITE-VOCAB"
                       system: "bioportal"
                       name: "undefined (DATACITE-VOCAB)"
-                    termMaxDepth: 0
               - key: "contributorName"
                 type: text-field
                 name: "contributorName"
@@ -1047,7 +1015,5 @@ children:
                 prefLabel: "Last Name of Contributor"
             configuration:
               multiple: true
-              minItems: 0
         configuration:
           multiple: true
-          minItems: 0

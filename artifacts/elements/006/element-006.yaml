@@ -24,7 +24,6 @@ children:
           acronym: "PMO"
           system: "bioportal"
           name: "undefined (PMO)"
-        termMaxDepth: 0
     createdOn: "2018-01-18T20:39:45-08:00"
     createdBy: "https://metadatacenter.org/users/8348c43f-19fd-41ad-aafb-a5b70c278679"
     modifiedOn: "2018-01-18T20:39:45-08:00"

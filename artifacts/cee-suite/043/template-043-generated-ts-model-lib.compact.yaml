@@ -39,7 +39,6 @@ children:
               acronym: "NCIT"
               system: "bioportal"
               name: "National Cancer Institute Thesaurus (NCIT)"
-            termMaxDepth: 0
         configuration:
           required: true
       - key: "Study Criteria"
@@ -100,6 +99,7 @@ children:
         type: controlled-term-field
         name: "Organism"
         description: "Binomial designation of experimental subject's species (Example: 'Homo sapiens')"
+        instanceType: "http://data.bioontology.org/ontologies/NCIT/classes/http%3A%2F%2Fncicb.nci.nih.gov%2Fxml%2Fowl%2FEVS%2FThesaurus.owl%23C70713"
         datatype: iri
         values:
           - type: branch
@@ -111,7 +111,6 @@ children:
               name: "NCBI organismal classification"
               version:
                 id: "0075bf9505ffab5467144b98f37694fcf17873a30ce0cc48b02b7546ea709fc7"
-            termMaxDepth: 0
             operator: is-a
         configuration:
           required: true
@@ -198,7 +197,6 @@ children:
               acronym: "DOID"
               system: "bioportal"
               name: "Human Disease Ontology (DOID)"
-            termMaxDepth: 0
         configuration:
           required: true
       - key: "Length of Disease"
@@ -266,7 +264,6 @@ children:
               acronym: "BTO"
               system: "bioportal"
               name: "BRENDA Tissue and Enzyme Source Ontology (BTO)"
-            termMaxDepth: 0
         configuration:
           required: true
       - key: "Anatomic Site"
@@ -322,7 +319,6 @@ children:
               acronym: "CL"
               system: "bioportal"
               name: "Cell Ontology (CL)"
-            termMaxDepth: 0
         configuration:
           required: true
       - key: "Cell Subset Phenotype"
@@ -383,8 +379,6 @@ children:
         type: attribute-value-field
         name: "Optional BioSample Attribute"
         description: "Enter the name of the optional attribute, followed by the value of that attribute. Add additional attributes as needed."
-        configuration:
-          minItems: 0
     configuration:
       multiple: true
       minItems: 1
@@ -651,8 +645,6 @@ children:
         type: attribute-value-field
         name: "filename"
         description: "Enter the name of the raw data file into the Value field of each attribute-value pair. Each name must match the name of a file selected for upload. (The attributes are automatically named as 'filename1', 'filename2', etc..)"
-        configuration:
-          minItems: 0
     configuration:
       multiple: true
       minItems: 1

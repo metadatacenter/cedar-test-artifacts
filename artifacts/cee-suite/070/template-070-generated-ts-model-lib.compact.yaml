@@ -84,7 +84,6 @@ children:
             prefLabel: "Scheme URI"
         configuration:
           multiple: true
-          minItems: 0
       - key: "nameIdentifier"
         type: element
         name: "nameIdentifier"
@@ -107,7 +106,6 @@ children:
             prefLabel: "Scheme URI"
         configuration:
           multiple: true
-          minItems: 0
     configuration:
       multiple: true
       minItems: 1
@@ -137,7 +135,6 @@ children:
               acronym: "DATACITE-VOCAB"
               system: "bioportal"
               name: "DATACITE V4.4 (DATACITE-VOCAB)"
-            termMaxDepth: 0
     configuration:
       multiple: true
       minItems: 1
@@ -200,7 +197,6 @@ children:
         prefLabel: "Classification Code"
     configuration:
       multiple: true
-      minItems: 0
   - key: "contributor"
     type: element
     name: "contributor"
@@ -251,7 +247,6 @@ children:
               acronym: "DATACITE-VOCAB"
               system: "bioportal"
               name: "undefined (DATACITE-VOCAB)"
-            termMaxDepth: 0
       - key: "affiliation"
         type: element
         name: "affiliation"
@@ -279,7 +274,6 @@ children:
             prefLabel: "Scheme URI"
         configuration:
           multiple: true
-          minItems: 0
       - key: "nameIdentifier"
         type: element
         name: "nameIdentifier"
@@ -302,10 +296,8 @@ children:
             prefLabel: "Scheme URI"
         configuration:
           multiple: true
-          minItems: 0
     configuration:
       multiple: true
-      minItems: 0
   - key: "date"
     type: element
     name: "date"
@@ -332,7 +324,6 @@ children:
               acronym: "DATACITE-VOCAB"
               system: "bioportal"
               name: "undefined (DATACITE-VOCAB)"
-            termMaxDepth: 0
       - key: "dateInformation"
         type: text-field
         name: "dateInformation"
@@ -340,7 +331,6 @@ children:
         prefLabel: "Date Information"
     configuration:
       multiple: true
-      minItems: 0
   - key: "language"
     type: single-select-list-field
     name: "language"
@@ -732,7 +722,6 @@ children:
         prefLabel: "Alternate Identifier Type"
     configuration:
       multiple: true
-      minItems: 0
   - key: "relatedIdentifier"
     type: element
     name: "relatedIdentifier"
@@ -757,7 +746,6 @@ children:
               acronym: "DATACITE-VOCAB"
               system: "bioportal"
               name: "DATACITE V4.4 (DATACITE-VOCAB)"
-            termMaxDepth: 0
       - key: "relationType"
         type: controlled-term-field
         name: "relationType"
@@ -772,7 +760,6 @@ children:
               acronym: "DATACITE-VOCAB"
               system: "bioportal"
               name: "undefined (DATACITE-VOCAB)"
-            termMaxDepth: 0
       - key: "relatedMetadataScheme"
         type: text-field
         name: "relatedMetadataScheme"
@@ -802,10 +789,8 @@ children:
               acronym: "DATACITE-VOCAB"
               system: "bioportal"
               name: "undefined (DATACITE-VOCAB)"
-            termMaxDepth: 0
     configuration:
       multiple: true
-      minItems: 0
   - key: "size"
     type: text-field
     name: "size"
@@ -813,7 +798,6 @@ children:
     prefLabel: "Size"
     configuration:
       multiple: true
-      minItems: 0
   - key: "format"
     type: text-field
     name: "format"
@@ -821,7 +805,6 @@ children:
     prefLabel: "Format"
     configuration:
       multiple: true
-      minItems: 0
   - key: "version"
     type: text-field
     name: "version"
@@ -859,7 +842,6 @@ children:
         prefLabel: "Rights Identifier Scheme URI"
     configuration:
       multiple: true
-      minItems: 0
   - key: "description"
     type: element
     name: "description"
@@ -884,10 +866,8 @@ children:
               acronym: "DATACITE-VOCAB"
               system: "bioportal"
               name: "undefined (DATACITE-VOCAB)"
-            termMaxDepth: 0
     configuration:
       multiple: true
-      minItems: 0
   - key: "geoLocation"
     type: element
     name: "geoLocation"
@@ -957,7 +937,6 @@ children:
             maxValue: 90
     configuration:
       multiple: true
-      minItems: 0
   - key: "fundingReference"
     type: element
     name: "fundingReference"
@@ -1026,7 +1005,6 @@ children:
         prefLabel: "Award Title"
     configuration:
       multiple: true
-      minItems: 0
   - key: "relatedItem"
     type: element
     name: "relatedItem"
@@ -1046,7 +1024,6 @@ children:
               acronym: "DATACITE-VOCAB"
               system: "bioportal"
               name: "DATACITE V4.4 (DATACITE-VOCAB)"
-            termMaxDepth: 0
       - key: "relatedIdentifier"
         type: text-field
         name: "relatedIdentifier"
@@ -1066,7 +1043,6 @@ children:
               acronym: "DATACITE-VOCAB"
               system: "bioportal"
               name: "DATACITE V4.4 (DATACITE-VOCAB)"
-            termMaxDepth: 0
       - key: "relationType"
         type: controlled-term-field
         name: "relationType"
@@ -1081,7 +1057,6 @@ children:
               acronym: "DATACITE-VOCAB"
               system: "bioportal"
               name: "undefined (DATACITE-VOCAB)"
-            termMaxDepth: 0
       - key: "relatedMetadataScheme"
         type: text-field
         name: "relatedMetadataScheme"
@@ -1123,10 +1098,8 @@ children:
                   acronym: "DATACITE-VOCAB"
                   system: "bioportal"
                   name: "DATACITE V4.4 (DATACITE-VOCAB)"
-                termMaxDepth: 0
         configuration:
           multiple: true
-          minItems: 0
       - key: "relatedItemCreator"
         type: element
         name: "relatedItemCreator"
@@ -1168,7 +1141,6 @@ children:
             prefLabel: "Last Name of Creator"
         configuration:
           multiple: true
-          minItems: 0
       - key: "number"
         type: text-field
         name: "number"
@@ -1259,7 +1231,6 @@ children:
                   acronym: "DATACITE-VOCAB"
                   system: "bioportal"
                   name: "undefined (DATACITE-VOCAB)"
-                termMaxDepth: 0
           - key: "contributorName"
             type: text-field
             name: "contributorName"
@@ -1296,7 +1267,5 @@ children:
             prefLabel: "Last Name of Contributor"
         configuration:
           multiple: true
-          minItems: 0
     configuration:
       multiple: true
-      minItems: 0

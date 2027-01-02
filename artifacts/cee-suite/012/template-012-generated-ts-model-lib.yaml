@@ -51,7 +51,7 @@ children:
     type: multi-select-list-field
     name: "Multi Select Standalone"
     description: "Help Text"
-    id: "tmp-1640541717484-3551439"
+    id: "https://repo.metadatacenter.org/template-fields/tmp-1640541717484-3551439"
     modelVersion: 1.6.0
     values:
       - label: "Option 1"

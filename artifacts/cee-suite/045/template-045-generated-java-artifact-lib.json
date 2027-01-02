@@ -2049,8 +2049,27 @@
             },
             "properties": {
               "@type": {
-                "type": "string",
-                "format": "uri"
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "format": "uri",
+                    "enum": [
+                      "http://data.bioontology.org/ontologies/NCIT/classes/http%3A%2F%2Fncicb.nci.nih.gov%2Fxml%2Fowl%2FEVS%2FThesaurus.owl%23C70713"
+                    ]
+                  },
+                  {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "format": "uri",
+                      "enum": [
+                        "http://data.bioontology.org/ontologies/NCIT/classes/http%3A%2F%2Fncicb.nci.nih.gov%2Fxml%2Fowl%2FEVS%2FThesaurus.owl%23C70713"
+                      ]
+                    },
+                    "uniqueItems": true
+                  }
+                ]
               },
               "@id": {
                 "type": "string",

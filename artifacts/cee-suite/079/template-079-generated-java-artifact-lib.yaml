@@ -122,7 +122,6 @@ children:
           required: true
           propertyIri: "https://schema.metadatacenter.org/properties/18803b0a-9b3b-4bee-b244-2ea00e0a7957"
           multiple: true
-          minItems: 0
           maxItems: 3
     configuration:
       propertyIri: "https://schema.metadatacenter.org/properties/e3b46188-7320-4c63-984e-bec753d85528"

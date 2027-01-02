@@ -2902,8 +2902,6 @@ children:
         description: "Enter the name of the characteristic being described in the first (key) field, and the value for that characteristic in the second (value) field. Note this is a repeating field and so can support multiple key-value pairs."
         identifier: "data_characteristics_table_in_key-value_pairs"
         prefLabel: "Data Characteristics Table in Key-Value Pairs"
-        configuration:
-          minItems: 0
   - key: "Data Source"
     type: element
     name: "Data Source"
@@ -3139,7 +3137,6 @@ children:
             identifier: "point_number"
             prefLabel: "Point Number"
             datatype: xsd:int
-            unit: ""
           - key: "Latitude"
             type: numeric-field
             name: "Latitude"
@@ -3147,7 +3144,6 @@ children:
             identifier: "latitude"
             prefLabel: "Latitude"
             datatype: xsd:float
-            unit: ""
           - key: "Longitude"
             type: numeric-field
             name: "Longitude"
@@ -3155,7 +3151,6 @@ children:
             identifier: "longitude"
             prefLabel: "Longitude"
             datatype: xsd:float
-            unit: ""
         configuration:
           multiple: true
           minItems: 1
@@ -3195,7 +3190,6 @@ children:
         identifier: "vertical_extent_minimum_value"
         prefLabel: "Vertical Extent Minimum Value"
         datatype: xsd:float
-        unit: ""
       - key: "Vertical Extent Maximum Value"
         type: numeric-field
         name: "Vertical Extent Maximum Value"
@@ -3203,7 +3197,6 @@ children:
         identifier: "vertical_extent_maximum_value"
         prefLabel: "Vertical Extent Maximum Value"
         datatype: xsd:float
-        unit: ""
       - key: "Vertical Extent Datum"
         type: text-field
         name: "Vertical Extent Datum"
@@ -3232,8 +3225,6 @@ children:
         description: "This field supports entry of both the metadata attribute name (in the first field), and the value for that attribute (in the second field). Note this is a repeating field and so can support multiple key-value pairs."
         identifier: "data_file_descriptive_key-value_pair"
         prefLabel: "Data File Descriptive Key-Value Pair"
-        configuration:
-          minItems: 0
       - key: "Additional Commentary"
         type: text-area-field
         name: "Additional Commentary"

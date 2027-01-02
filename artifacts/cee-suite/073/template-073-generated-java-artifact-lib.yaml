@@ -100,7 +100,6 @@ children:
         configuration:
           required: true
           propertyIri: "https://schema.metadatacenter.org/properties/f97893ad-c52e-45f3-9734-f03be7081e40"
-          valueRecommendation: true
           multiple: true
           minItems: 1
       - key: "data acqusition technique instruction"
@@ -495,7 +494,6 @@ children:
               acronym: "NIFSTD"
               system: "bioportal"
               name: "undefined (NIFSTD)"
-            termMaxDepth: 0
         createdOn: "2024-01-22T04:16:42-08:00"
         createdBy: "https://metadatacenter.org/users/25812a28-7019-4f23-8a16-23bf249e4f66"
         modifiedOn: "2024-01-22T04:16:42-08:00"
@@ -636,7 +634,6 @@ children:
                   acronym: "COGPO"
                   system: "bioportal"
                   name: "Cognitive Paradigm Ontology (COGPO)"
-                termMaxDepth: 0
             createdOn: "2024-01-22T04:11:21-08:00"
             createdBy: "https://metadatacenter.org/users/25812a28-7019-4f23-8a16-23bf249e4f66"
             modifiedOn: "2024-01-22T04:11:21-08:00"
@@ -673,7 +670,6 @@ children:
                   acronym: "COGPO"
                   system: "bioportal"
                   name: "Cognitive Paradigm Ontology (COGPO)"
-                termMaxDepth: 0
             createdOn: "2024-01-22T04:11:21-08:00"
             createdBy: "https://metadatacenter.org/users/25812a28-7019-4f23-8a16-23bf249e4f66"
             modifiedOn: "2024-01-22T04:11:21-08:00"
@@ -712,7 +708,6 @@ children:
                   acronym: "COGPO"
                   system: "bioportal"
                   name: "undefined (COGPO)"
-                termMaxDepth: 0
             createdOn: "2024-01-22T04:11:21-08:00"
             createdBy: "https://metadatacenter.org/users/25812a28-7019-4f23-8a16-23bf249e4f66"
             modifiedOn: "2024-01-22T04:11:21-08:00"
@@ -749,7 +744,6 @@ children:
                   acronym: "COGPO"
                   system: "bioportal"
                   name: "Cognitive Paradigm Ontology (COGPO)"
-                termMaxDepth: 0
             createdOn: "2024-01-22T04:11:21-08:00"
             createdBy: "https://metadatacenter.org/users/25812a28-7019-4f23-8a16-23bf249e4f66"
             modifiedOn: "2024-01-22T04:11:21-08:00"
@@ -786,7 +780,6 @@ children:
                   acronym: "COGPO"
                   system: "bioportal"
                   name: "Cognitive Paradigm Ontology (COGPO)"
-                termMaxDepth: 0
             createdOn: "2024-01-22T04:11:21-08:00"
             createdBy: "https://metadatacenter.org/users/25812a28-7019-4f23-8a16-23bf249e4f66"
             modifiedOn: "2024-01-22T04:11:21-08:00"
@@ -823,7 +816,6 @@ children:
                   acronym: "BRCT"
                   system: "bioportal"
                   name: "Brain Region & Cell Type terminology (BRCT)"
-                termMaxDepth: 0
             createdOn: "2024-01-22T04:11:21-08:00"
             createdBy: "https://metadatacenter.org/users/25812a28-7019-4f23-8a16-23bf249e4f66"
             modifiedOn: "2024-01-22T04:11:21-08:00"
@@ -971,7 +963,6 @@ children:
                   acronym: "NIFSTD"
                   system: "bioportal"
                   name: "undefined (NIFSTD)"
-                termMaxDepth: 0
             createdOn: "2024-01-22T04:12:16-08:00"
             createdBy: "https://metadatacenter.org/users/25812a28-7019-4f23-8a16-23bf249e4f66"
             modifiedOn: "2024-01-22T04:12:16-08:00"
@@ -1008,7 +999,6 @@ children:
                   acronym: "APAOCUEMPLOY"
                   system: "bioportal"
                   name: "APA Occupational and Employment cluster (APAOCUEMPLOY)"
-                termMaxDepth: 0
             createdOn: "2024-01-22T04:12:16-08:00"
             createdBy: "https://metadatacenter.org/users/25812a28-7019-4f23-8a16-23bf249e4f66"
             modifiedOn: "2024-01-22T04:12:16-08:00"
@@ -1052,7 +1042,6 @@ children:
                   acronym: "ONL-TASKS"
                   system: "bioportal"
                   name: "Cognitive Reserves Assessment Tasks (ONL-TASKS)"
-                termMaxDepth: 0
             createdOn: "2024-01-22T04:12:16-08:00"
             createdBy: "https://metadatacenter.org/users/25812a28-7019-4f23-8a16-23bf249e4f66"
             modifiedOn: "2024-01-22T04:12:16-08:00"
@@ -1306,7 +1295,6 @@ children:
               acronym: "NIDM-RESULTS"
               system: "bioportal"
               name: "undefined (NIDM-RESULTS)"
-            termMaxDepth: 0
         createdOn: "2024-01-22T04:05:00-08:00"
         createdBy: "https://metadatacenter.org/users/25812a28-7019-4f23-8a16-23bf249e4f66"
         modifiedOn: "2024-01-22T04:05:00-08:00"
@@ -1345,7 +1333,6 @@ children:
               acronym: "SWO"
               system: "bioportal"
               name: "undefined (SWO)"
-            termMaxDepth: 0
         createdOn: "2024-01-22T04:05:00-08:00"
         createdBy: "https://metadatacenter.org/users/25812a28-7019-4f23-8a16-23bf249e4f66"
         modifiedOn: "2024-01-22T04:05:00-08:00"

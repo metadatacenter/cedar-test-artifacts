@@ -7,7 +7,7 @@ children:
     name: "Double"
     description: "Help Text"
     datatype: xsd:double
+    unit: "measure"
     minValue: -102.5
     maxValue: 10.67
     decimalPlaces: 3
-    unit: "measure"

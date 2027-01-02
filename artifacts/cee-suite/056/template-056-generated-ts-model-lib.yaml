@@ -128,7 +128,6 @@ children:
         modifiedBy: "https://metadatacenter.org/users/5eed13e5-437f-4e3a-a3a9-384be17074f1"
         configuration:
           propertyIri: "https://schema.metadatacenter.org/properties/c3e4e4c5-bc8a-4418-b2af-e8b9e4909429"
-          valueRecommendation: true
       - key: "data acqusition technique instruction"
         type: static-rich-text
         name: "data acqusition technique instruction"
@@ -281,11 +280,11 @@ children:
         status: draft
         version: 0.0.1
         modelVersion: 1.6.0
+        prefLabel: "Standard"
         createdOn: "2023-02-09T03:07:23-08:00"
         createdBy: "https://metadatacenter.org/users/5eed13e5-437f-4e3a-a3a9-384be17074f1"
         modifiedOn: "2023-02-09T03:07:23-08:00"
         modifiedBy: "https://metadatacenter.org/users/5eed13e5-437f-4e3a-a3a9-384be17074f1"
-        prefLabel: "Standard"
         children:
           - key: "data standard instruction"
             type: static-rich-text
@@ -358,11 +357,11 @@ children:
         status: draft
         version: 0.0.1
         modelVersion: 1.6.0
+        prefLabel: "Source dataset"
         createdOn: "2023-02-09T03:07:23-08:00"
         createdBy: "https://metadatacenter.org/users/5eed13e5-437f-4e3a-a3a9-384be17074f1"
         modifiedOn: "2023-02-09T03:07:23-08:00"
         modifiedBy: "https://metadatacenter.org/users/5eed13e5-437f-4e3a-a3a9-384be17074f1"
-        prefLabel: "Source dataset"
         children:
           - key: "Source Dataset Identifier instruction"
             type: static-rich-text

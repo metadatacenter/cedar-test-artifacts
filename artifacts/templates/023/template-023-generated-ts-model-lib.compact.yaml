@@ -35,4 +35,3 @@ children:
           acronym: "MESH"
           system: "bioportal"
           name: "Medical Subject Headings (MESH)"
-        termMaxDepth: 0
