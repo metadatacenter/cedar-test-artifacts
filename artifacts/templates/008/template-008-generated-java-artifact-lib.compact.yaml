@@ -14,5 +14,3 @@ children:
     minLength: 10
     maxLength: 100
     regex: "^[A-Z][^A-Z]*$"
-    configuration:
-      valueRecommendation: true
