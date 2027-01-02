@@ -21,7 +21,7 @@ children:
   - key: "Radio"
     type: radio-field
     name: "Radio"
-    default: "Alpha"
+    default: "Beta"
     values:
       - label: "Alpha"
       - label: "Beta"

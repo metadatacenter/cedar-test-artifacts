@@ -909,7 +909,7 @@
         "inputType": "radio"
       },
       "_valueConstraints": {
-        "defaultValue": "Alpha",
+        "defaultValue": "Beta",
         "literals": [
           {
             "label": "Alpha"

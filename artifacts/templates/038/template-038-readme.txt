@@ -10,6 +10,7 @@ all of them at once:
 
 The two choice fields and the two lists also mark an option selected by default,
 which is the second way CEDAR states a default and is kept alongside the first.
+A field that takes one answer states the same option both ways.
 
 Authored with the Java artifact library's builders rather than by hand, so the
 source is what CEDAR's canonical implementation writes.

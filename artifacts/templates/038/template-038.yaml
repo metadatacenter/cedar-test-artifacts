@@ -51,7 +51,7 @@ children:
     status: draft
     version: 0.0.1
     modelVersion: 1.6.0
-    default: "Alpha"
+    default: "Beta"
     values:
       - label: "Alpha"
       - label: "Beta"
